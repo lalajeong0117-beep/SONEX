@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap');
+
+/*
+ * 로컬 Pretendard 폰트 파일(src/assets/fonts/PretendardVariable.woff2)이 준비되면
+ * 아래 @font-face를 활성화하여 로컬 폰트를 우선 적용하세요.
+ *
+ * @font-face {
+ *   font-family: 'Pretendard';
+ *   font-weight: 45 920;
+ *   font-style: normal;
+ *   font-display: swap;
+ *   src: url('../assets/fonts/PretendardVariable.woff2') format('woff2-variations');
+ * }
+ */
+
+:root {
+  --font-title: 'Pretendard', sans-serif;
+  --font-body: 'Noto Sans KR', sans-serif;
+  --font-size-body: 26px;
+  --font-weight-body: 200;
+
+  --main-font-color: #202020;
+  --bg-color: #FAFAFA;
+  --color-background: var(--bg-color);
+  --color-text: var(--main-font-color);
+
+  /* 기본 레이아웃 그리드 기준 */
+  --layout-max-width: 1920px;
+  --layout-padding-x: 160px;
+  --layout-grid-columns: 12;
+  --layout-grid-gap: 24px;
+
+  /* Header & Mega Menu 레이아웃 변수 */
+  --header-height: 100px;
+
+  /* Mega Menu 배경(#FFF 50%) 및 크기(1920*539) */
+  --color-mega-menu-bg: rgba(255, 255, 255, 0.5);
+  --mega-menu-height: 539px;
+  --mega-menu-padding-top: 60px;
+  --mega-menu-item-gap: 15px;
+  --mega-menu-font-size: 20px;
+  --mega-menu-font-weight: 300;
+  --gnb-column-widths: 112px 96px 136px 114px;
+  --gnb-column-gap: 72px;
+}
+
+@media (max-width: 1279px) {
+  :root {
+    --layout-padding-x: clamp(32px, 6vw, 120px);
+    --gnb-column-gap: clamp(24px, 4vw, 56px);
+    --font-size-body: clamp(18px, 1.8vw, 24px);
+  }
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --header-height: 84px;
+    --layout-padding-x: 32px;
+    --gnb-column-gap: 28px;
+    --font-size-body: 18px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --header-height: 72px;
+    --layout-padding-x: 24px;
+    --layout-grid-gap: 16px;
+    --font-size-body: 16px;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: var(--font-weight-body);
+  background-color: var(--color-background);
+  color: var(--color-text);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-title);
+}

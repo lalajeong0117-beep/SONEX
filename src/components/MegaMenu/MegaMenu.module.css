@@ -1,0 +1,68 @@
+.megaMenu {
+  position: absolute;
+  top: var(--header-height);
+  left: 0;
+  width: 100%;
+  height: var(--mega-menu-height);
+  background-color: var(--color-mega-menu-bg);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.inner {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  height: 100%;
+  margin: 0 auto;
+  padding: var(--mega-menu-padding-top) var(--layout-padding-x) 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+}
+
+.columns {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: var(--gnb-column-widths);
+  column-gap: var(--gnb-column-gap);
+  align-items: start;
+}
+
+.column {
+  text-align: left;
+}
+
+.submenuList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mega-menu-item-gap);
+}
+
+.submenuItem {
+  text-align: left;
+}
+
+.submenuLink {
+  display: inline-block;
+  font-family: var(--font-title);
+  font-weight: var(--mega-menu-font-weight);
+  font-size: var(--mega-menu-font-size);
+  line-height: 1.2;
+  color: var(--color-text);
+  text-align: left;
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .megaMenu {
+    display: none;
+  }
+}

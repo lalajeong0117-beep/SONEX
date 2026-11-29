@@ -1,0 +1,18 @@
+.page {
+  min-height: 100vh;
+  padding-top: var(--header-height);
+}
+
+.inner {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: clamp(32px, 3.125vw, 60px) var(--layout-padding-x) 48px;
+}
+
+.title {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: clamp(28px, 2.5vw, 40px);
+  color: var(--color-text);
+}
