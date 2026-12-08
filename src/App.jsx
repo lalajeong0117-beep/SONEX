@@ -1,6 +1,6 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import Header from './components/Header/Header';
-import Footer from './components/Footer/Footer';
+import Header from './components/Header';
+import Footer from './components/Footer';
 import Home from './pages/Home/Home';
 import Brand from './pages/Brand/Brand';
 import ESG from './pages/ESG/ESG';

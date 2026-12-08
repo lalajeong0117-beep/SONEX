@@ -1,15 +1,43 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { NAVIGATION_ITEMS } from '../../data/navigation';
-import shopIcon from '../../assets/images/icon/shop-icon.svg';
-import MegaMenu from '../MegaMenu/MegaMenu';
+import { NAVIGATION_ITEMS } from '../data/navigation';
+import MegaMenu from './MegaMenu';
 import styles from './Header.module.css';
 
 function Header() {
   const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeMenuId, setActiveMenuId] = useState(null);
+  const [columnOffsets, setColumnOffsets] = useState([]);
+  const headerInnerRef = useRef(null);
+  const gnbItemRefs = useRef([]);
   const location = useLocation();
+
+  const updateColumnOffsets = useCallback(() => {
+    const innerEl = headerInnerRef.current;
+    if (!innerEl) return;
+
+    const innerLeft = innerEl.getBoundingClientRect().left;
+    const offsets = NAVIGATION_ITEMS.map((_, index) => {
+      const itemEl = gnbItemRefs.current[index];
+      if (!itemEl) return 0;
+      return itemEl.getBoundingClientRect().left - innerLeft;
+    });
+    setColumnOffsets(offsets);
+  }, []);
+
+  useEffect(() => {
+    updateColumnOffsets();
+    window.addEventListener('resize', updateColumnOffsets);
+    document.fonts?.ready?.then(updateColumnOffsets);
+    return () => window.removeEventListener('resize', updateColumnOffsets);
+  }, [updateColumnOffsets]);
+
+  useEffect(() => {
+    if (isMegaMenuOpen) {
+      updateColumnOffsets();
+    }
+  }, [isMegaMenuOpen, updateColumnOffsets]);
 
   useEffect(() => {
     setIsMegaMenuOpen(false);
@@ -53,8 +81,8 @@ function Header() {
       onMouseLeave={handleCloseMenu}
     >
       <header className={styles.header}>
-        <div className={styles.inner}>
-          <Link to="/" className={styles.logo} onClick={handleCloseAllMenus}>
+        <div ref={headerInnerRef} className={styles.inner}>
+          <Link to="/" className={`${styles.logo} roboto-gnb-button`} onClick={handleCloseAllMenus}>
             SONEX
           </Link>
 
@@ -64,15 +92,18 @@ function Header() {
             onMouseEnter={() => setIsMegaMenuOpen(true)}
           >
             <ul className={styles.gnbList}>
-              {NAVIGATION_ITEMS.map((item) => (
+              {NAVIGATION_ITEMS.map((item, index) => (
                 <li
                   key={item.id}
+                  ref={(el) => {
+                    gnbItemRefs.current[index] = el;
+                  }}
                   className={styles.gnbItem}
                   onMouseEnter={() => handleOpenMenu(item.id)}
                 >
                   <button
                     type="button"
-                    className={styles.gnbButton}
+                    className={`${styles.gnbButton} roboto-gnb-button`}
                     aria-expanded={isMegaMenuOpen}
                     aria-controls="sonex-mega-menu"
                     onFocus={() => handleOpenMenu(item.id)}
@@ -86,16 +117,8 @@ function Header() {
           </nav>
 
           <div className={styles.utility}>
-            <button type="button" className={styles.utilityButton}>
+            <button type="button" className={`${styles.utilityButton} roboto-gnb-button`}>
               <span className={styles.utilityLabel}>Shop</span>
-              <img
-                src={shopIcon}
-                alt=""
-                aria-hidden="true"
-                className={styles.shopIcon}
-                width={25}
-                height={28}
-              />
             </button>
 
             <button
@@ -116,6 +139,7 @@ function Header() {
       <MegaMenu
         isOpen={isMegaMenuOpen}
         activeMenuId={activeMenuId}
+        columnOffsets={columnOffsets}
         onNavigate={handleCloseMenu}
       />
 

@@ -1,12 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
-import starIcon from '../../assets/images/icon/star-icon.svg';
-import mainAbout1 from '../../assets/images/main-about-1.jpg';
-import mainAbout2 from '../../assets/images/main-about-2.jpg';
-import mainAbout3 from '../../assets/images/main-about-3.jpg';
+import { Link } from 'react-router-dom';
+import mainAbout1 from '../../../assets/images/main-about-1.jpg';
+import mainAbout2 from '../../../assets/images/main-about-2.jpg';
+import mainAbout3 from '../../../assets/images/main-about-3.jpg';
+import mainProductIvory from '../../../assets/images/main-product-ivory.png';
+import mainProductSlateblue from '../../../assets/images/main-product-slateblue.png';
+import mainProductStonetaupe from '../../../assets/images/main-product-stonetaupe.png';
+import mainProductGraphite from '../../../assets/images/graphite-black.png';
+import mainIvoryFold from '../../../assets/images/main-ivory-fold.png';
+import mainSonexDriver from '../../../assets/images/main-sonex-driver.png';
+import mainSonexHalf from '../../../assets/images/main-sonex-half.png';
+import leftIcon from '../../../assets/images/icon/left-icon.svg';
+import rightIcon from '../../../assets/images/icon/right-icon.svg';
+import rightUpIcon from '../../../assets/images/icon/right-up-icon.svg';
 import { initHomeAnimations } from './Home.animations';
 import styles from './Home.module.css';
-
-const STAR_COUNT = 5;
 
 const ABOUT_IMAGES = [
   { src: mainAbout1, alt: 'SONEX design and acoustic engineering' },
@@ -14,110 +22,77 @@ const ABOUT_IMAGES = [
   { src: mainAbout3, alt: 'SONEX immersive listening experience' },
 ];
 
-const PRODUCT_COLORS = [
-  'Deep Blue',
-  'Soft Sliver',
-  'Sage Green',
-  'Midnight Black',
+const PRODUCT_ITEMS = [
+  { name: 'Ivory Rose', image: mainProductIvory },
+  { name: 'Stone Taupe', image: mainProductStonetaupe },
+  { name: 'Graphite Black', image: mainProductGraphite },
+  { name: 'Slate Blue', image: mainProductSlateblue },
 ];
-
-function StarRating() {
-  return (
-    <div className={styles.stars} aria-label="5 out of 5 stars">
-      {Array.from({ length: STAR_COUNT }, (_, index) => (
-        <img
-          key={index}
-          src={starIcon}
-          alt=""
-          aria-hidden="true"
-          className={styles.starIcon}
-          width={15}
-          height={14}
-        />
-      ))}
-    </div>
-  );
-}
 
 function Home() {
   const pageRef = useRef(null);
-  const productSectionRef = useRef(null);
-  const [activeColorIndex, setActiveColorIndex] = useState(0);
+  const foldSectionRef = useRef(null);
+  const [activeProductIndex, setActiveProductIndex] = useState(0);
+  const [slideDirection, setSlideDirection] = useState(null);
+  const [activeFoldStep, setActiveFoldStep] = useState(0);
+  const activeProduct = PRODUCT_ITEMS[activeProductIndex];
+  const prevProduct =
+    PRODUCT_ITEMS[(activeProductIndex - 1 + PRODUCT_ITEMS.length) % PRODUCT_ITEMS.length];
+  const nextProduct = PRODUCT_ITEMS[(activeProductIndex + 1) % PRODUCT_ITEMS.length];
 
   useEffect(() => {
     const cleanup = initHomeAnimations({
       container: pageRef.current,
-      productSection: productSectionRef.current,
-      colorCount: PRODUCT_COLORS.length,
-      onActiveColorChange: setActiveColorIndex,
+      foldSection: foldSectionRef.current,
+      onFoldStepChange: setActiveFoldStep,
     });
     return cleanup;
   }, []);
+
+  const handlePrevProduct = () => {
+    setSlideDirection('prev');
+    setActiveProductIndex(
+      (prev) => (prev - 1 + PRODUCT_ITEMS.length) % PRODUCT_ITEMS.length
+    );
+  };
+
+  const handleNextProduct = () => {
+    setSlideDirection('next');
+    setActiveProductIndex((prev) => (prev + 1) % PRODUCT_ITEMS.length);
+  };
+
+  const handleSelectProduct = (index) => {
+    if (index === activeProductIndex) return;
+    setSlideDirection(index > activeProductIndex ? 'next' : 'prev');
+    setActiveProductIndex(index);
+  };
 
   return (
     <div ref={pageRef} className={styles.page}>
       <section className={styles.kvSection} aria-label="SONEX Main Visual">
         <div className={styles.kvUpper}>
           <div className={styles.kvUpperInner}>
-            <div className={styles.quoteUpper}>
-              <p className={styles.quoteText}>
-                “ Lose yourself in every note.
-                <br />
-                Feel the depth of every beat.
-                <br />
-                Discover a sound that brings
-                <br />
-                every moment to life ”
-              </p>
-              <StarRating />
-            </div>
-
             <h1 className={styles.visualTitleTop}>SONEX</h1>
-          </div>
-        </div>
-
-        <div className={styles.kvLowerBand}>
-          <div className={styles.kvLowerInner}>
-            <span className={styles.visualTitleBottom} aria-hidden="true">
-              SONEX
-            </span>
-
-            <div className={styles.quoteLower}>
-              <p className={styles.quoteText}>
-                “ We believe sound is more
-                <br />
-                than something you hear.
-                <br />
-                It&apos;s something you feel,
-                <br />
-                remember, and live ”
-              </p>
-              <StarRating />
-            </div>
           </div>
         </div>
       </section>
 
       <section className={styles.aboutSection} aria-labelledby="home-about-title">
         <div className={styles.aboutInner}>
-          <h2 id="home-about-title" className={styles.aboutTitle}>
+          <h2 id="home-about-title" className={`${styles.aboutTitle} montserrat-h1`}>
             ABOUT US
           </h2>
 
           <div className={styles.aboutGrid}>
-            <p className={styles.aboutTextKo}>
-              SONEX는 좋은 소리가 세심한 설계와 깊은 고민에서 시작된<br className={styles.desktopBreak} />
-              다고 믿습니다. 정밀한 음향 기술과 사용자 중심의 설계를 바<br className={styles.desktopBreak} />
-              탕으로, 일상 속 작은 소리까지 섬세하게 전달하며 누구나 자<br className={styles.desktopBreak} />
-              연스럽고 편안하게 몰입할 수 있는 새로운 청취 경험을 만들어<br className={styles.desktopBreak} />
-              갑니다.
+            <p className={`${styles.aboutTextKo} pretendard-body-ko`}>
+              SONEX는 좋은 소리가 세심한 설계와 깊은 고민에서 비롯된다고 믿습니다.<br className={styles.desktopBreak} />
+              정밀한 음향 기술과 사용자 중심의 디자인을 바탕으로, 일상의 작은 울림까지 섬세하게<br className={styles.desktopBreak} />
+              전달하며 누구나 자연스럽고 깊이 몰입할 수 있는 새로운 청취의 기준을 만들어갑니다.
             </p>
-            <p className={styles.aboutTextEn}>
-              SONEX believes great sound begins with thoughtful <br className={styles.desktopBreak} />
-              design. We bring together precise audio technology and <br className={styles.desktopBreak} />
-              human-centered engineering to create listening <br className={styles.desktopBreak} />
-              experiences that feel natural, comfortable, and deeply <br className={styles.desktopBreak} />
-              immersive.
+            <p className={`${styles.aboutTextEn} roboto-body-en`}>
+              SONEX believes great sound begins with thoughtful design. By uniting precise acoustic<br className={styles.desktopBreak} />
+              engineering with human-centered form, we deliver subtle details and natural, deeply<br className={styles.desktopBreak} />
+              immersive listening experiences.
             </p>
           </div>
         </div>
@@ -130,8 +105,8 @@ function Home() {
                   src={image.src}
                   alt={image.alt}
                   className={styles.aboutImage}
-                  width={517}
-                  height={237}
+                  width={411}
+                  height={320}
                 />
               </div>
             ))}
@@ -140,39 +115,277 @@ function Home() {
       </section>
 
       <section
-        ref={productSectionRef}
         className={styles.productSection}
         aria-labelledby="home-product-title"
       >
         <div className={styles.productInner}>
-          <div className={styles.productContent}>
-            <h2 id="home-product-title" className={styles.productTitle}>
-              OUR
-              <br />
-              PRODUCT
-            </h2>
+          <h2 id="home-product-title" className={`${styles.productTitle} montserrat-h1`}>
+            OUR PRODUCT
+          </h2>
 
-            <p className={styles.productDesc}>
-              SONEX는 정밀한 음향 기술과 편안한 착용감, 직관적<br className={styles.desktopBreak} />
-              인 디자인을 하나의 헤드폰에 담았습니다. 일상의 모든 <br className={styles.desktopBreak} />
-              순간에 자연스럽게 스며드는 사운드를 경험해 보세요.
-            </p>
+          <p className={`${styles.productDesc} pretendard-body-kr`}>
+            절제된 실루엣 위에 섬세한 메탈과 매트한 질감을 더해 감각적인 무드를 완성했습니다.
+            <br className={styles.desktopBreak} />
+            일상의 모든 순간에 자연스러운 깊이를 더하는 네 가지 컬러의 조형을 만나보세요.
+          </p>
+
+          <div className={styles.productShowcase}>
+            <div className={`${styles.productSideBox} ${styles.productSideBoxLeft}`}>
+              <button
+                type="button"
+                className={`${styles.mainProductLeftBtn} roboto-gnb-button`}
+                onClick={handlePrevProduct}
+                aria-label="Previous product"
+              >
+                <span>LEFT</span>
+                <img
+                  src={leftIcon}
+                  alt=""
+                  aria-hidden="true"
+                  className={styles.productSideIcon}
+                />
+              </button>
+              <img
+                src={prevProduct.image}
+                alt={`SONEX ${prevProduct.name}`}
+                className={styles.productSideImage}
+              />
+            </div>
+
+            <div className={styles.productMedia}>
+              <img
+                key={`${activeProduct.name}-${activeProductIndex}`}
+                src={activeProduct.image}
+                alt={`SONEX ${activeProduct.name}`}
+                className={`${styles.productImage} ${slideDirection === 'prev'
+                    ? styles.productImageFromLeft
+                    : slideDirection === 'next'
+                      ? styles.productImageFromRight
+                      : ''
+                  }`}
+                width={411}
+                height={600}
+              />
+            </div>
+
+            <div className={`${styles.productSideBox} ${styles.productSideBoxRight}`}>
+              <img
+                src={nextProduct.image}
+                alt={`SONEX ${nextProduct.name}`}
+                className={styles.productSideImage}
+              />
+              <button
+                type="button"
+                className={`${styles.mainProductRightBtn} roboto-gnb-button`}
+                onClick={handleNextProduct}
+                aria-label="Next product"
+              >
+                <img
+                  src={rightIcon}
+                  alt=""
+                  aria-hidden="true"
+                  className={styles.productSideIcon}
+                />
+                <span>RIGHT</span>
+              </button>
+            </div>
           </div>
 
-          <ul className={styles.productColorList} aria-label="SONEX Product Colors">
-            {PRODUCT_COLORS.map((colorName, index) => {
-              const isActive = index === activeColorIndex;
+          <p className={`${styles.productLabel} roboto-section-label`}>
+            {activeProduct.name}
+          </p>
+
+          <div className={styles.productDots} role="tablist" aria-label="SONEX Product Colors">
+            {PRODUCT_ITEMS.map((item, index) => {
+              const isActive = index === activeProductIndex;
               return (
-                <li
-                  key={colorName}
-                  className={`${styles.productColorItem} ${isActive ? styles.productColorItemActive : ''}`}
-                  aria-current={isActive ? 'true' : undefined}
-                >
-                  <span className={styles.productColorText}>{colorName}</span>
-                </li>
+                <button
+                  key={item.name}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-label={item.name}
+                  className={`${styles.productDot} ${isActive ? styles.productDotActive : ''}`}
+                  onClick={() => handleSelectProduct(index)}
+                />
               );
             })}
-          </ul>
+          </div>
+        </div>
+      </section>
+
+      <section
+        ref={foldSectionRef}
+        className={styles.foldSection}
+        aria-labelledby="home-fold-title"
+      >
+        <div className={styles.foldBgText} aria-hidden="true">
+          BEST
+          <br />
+          QUALITY
+        </div>
+
+        <div className={styles.foldInner}>
+          <div
+            className={`${styles.foldSlide} ${
+              activeFoldStep === 0 ? styles.foldSlideActive : styles.foldSlideHidden
+            }`}
+            aria-hidden={activeFoldStep !== 0}
+          >
+            <div className={styles.foldMedia}>
+              <img
+                src={mainIvoryFold}
+                alt="SONEX folding architecture detail"
+                className={styles.foldImage}
+              />
+            </div>
+
+            <div className={styles.foldContent}>
+              <h2 id="home-fold-title" className={`${styles.foldTitle} montserrat-h1`}>
+                Precision in
+                <br />
+                Every Curve
+              </h2>
+              <p className={`${styles.foldDesc} pretendard-body-kr`}>
+                불필요한 유격 없이 하나의 선으로 맞물리는 폴딩 아키텍처. 착용 시에는 머리를
+                감싸는 최적의 장력을 유지하고, 접었을 때는 가장 콤팩트한 부피로 수납되는
+                인체공학적 설계를 구현했습니다.
+              </p>
+            </div>
+          </div>
+
+          <div
+            className={`${styles.foldSlide} ${styles.foldSlideReversed} ${
+              activeFoldStep === 1 ? styles.foldSlideActive : styles.foldSlideHidden
+            }`}
+            aria-hidden={activeFoldStep !== 1}
+          >
+            <div className={styles.foldContent}>
+              <h2 className={`${styles.foldTitle} montserrat-h1`}>
+                The Heart of
+                <br />
+                Sound
+              </h2>
+              <p className={`${styles.foldDesc} pretendard-body-kr`}>
+                모든 소리의 중심에는 정교하게 설계된 드라이버가 있습니다. SONEX는 진동판과
+                내부 음향 구조를 세밀하게 조율하여 작은 소리까지 섬세하게 표현하고,
+                선명한 고음부터 깊은 저음까지 균형 잡힌 사운드를 구현합니다.
+              </p>
+              <Link
+                to="/the-sound"
+                className={`${styles.foldButton} roboto-gnb-button`}
+                tabIndex={activeFoldStep === 1 ? 0 : -1}
+              >
+                Explore The Sound
+              </Link>
+            </div>
+
+            <div className={styles.foldMedia}>
+              <img
+                src={mainSonexDriver}
+                alt="SONEX acoustic driver unit"
+                className={styles.foldDriverImage}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.contactSection} aria-labelledby="home-contact-title">
+        <div className={styles.contactInner}>
+          <h2 id="home-contact-title" className={`${styles.contactTitle} montserrat-h1`}>
+            Beyond The Sound
+          </h2>
+          <p className={`${styles.contactDesc} pretendard-body-kr`}>
+            정교한 음향 공학이 빚어낸 순수한 울림,
+            <br />
+            지금 SONEX와 함께 온전한 사운드의 세계를 경험하세요.
+          </p>
+
+          <form
+            className={styles.contactBody}
+            onSubmit={(event) => event.preventDefault()}
+          >
+            <div className={styles.contactFormFields}>
+              <div className={styles.contactField}>
+                <label htmlFor="contact-name" className={`${styles.contactLabel} pretendard-body-kr`}>
+                  이름
+                </label>
+                <input
+                  id="contact-name"
+                  type="text"
+                  placeholder="이름을 작성해주세요."
+                  className={`${styles.contactInput} pretendard-spec-dec`}
+                />
+              </div>
+
+              <div className={styles.contactField}>
+                <label htmlFor="contact-phone" className={`${styles.contactLabel} pretendard-body-kr`}>
+                  전화번호
+                </label>
+                <input
+                  id="contact-phone"
+                  type="tel"
+                  placeholder="전화번호를 작성해주세요."
+                  className={`${styles.contactInput} pretendard-spec-dec`}
+                />
+              </div>
+
+              <div className={styles.contactField}>
+                <label htmlFor="contact-email-id" className={`${styles.contactLabel} pretendard-body-kr`}>
+                  이메일
+                </label>
+                <div className={styles.contactEmailRow}>
+                  <input
+                    id="contact-email-id"
+                    type="text"
+                    aria-label="이메일 아이디"
+                    className={`${styles.contactEmailLocal} pretendard-spec-dec`}
+                  />
+                  <span className={`${styles.contactEmailAt} pretendard-body-kr`}>@</span>
+                  <input
+                    type="text"
+                    aria-label="이메일 도메인"
+                    className={`${styles.contactEmailDomain} pretendard-spec-dec`}
+                  />
+                </div>
+              </div>
+
+              <div className={styles.contactField}>
+                <label htmlFor="contact-message" className={`${styles.contactLabel} pretendard-body-kr`}>
+                  문의내용
+                </label>
+                <textarea
+                  id="contact-message"
+                  placeholder="문의 내용을 자유롭게 입력해주세요."
+                  className={`${styles.contactTextarea} pretendard-spec-dec`}
+                />
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              className={`${styles.contactCircleBtn} roboto-gnb-button`}
+            >
+              <span>CONTACT WITH US</span>
+              <img
+                src={rightUpIcon}
+                alt=""
+                aria-hidden="true"
+                className={styles.contactCircleIcon}
+                width={13}
+                height={13}
+              />
+            </button>
+          </form>
+
+          <img
+            src={mainSonexHalf}
+            alt="SONEX headphone side profile"
+            className={styles.contactHalfImage}
+            width={380}
+            height={875}
+          />
         </div>
       </section>
     </div>

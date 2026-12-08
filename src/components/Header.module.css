@@ -20,36 +20,28 @@
   height: 100%;
   margin: 0 auto;
   padding: 0 var(--layout-padding-x);
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
+  justify-content: space-between;
   align-items: center;
 }
 
 .logo {
-  grid-column: 1;
-  justify-self: start;
-  font-family: var(--font-title);
-  font-weight: 700;
-  font-size: 35px;
-  line-height: 1;
+  flex-shrink: 0;
   color: var(--color-text);
   text-align: left;
   white-space: nowrap;
 }
 
 .gnb {
-  grid-column: 2;
-  justify-self: center;
   height: 100%;
   display: flex;
   align-items: center;
 }
 
 .gnbList {
-  display: grid;
-  grid-template-columns: var(--gnb-column-widths);
-  column-gap: var(--gnb-column-gap);
+  display: flex;
   align-items: center;
+  gap: 40px;
 }
 
 .gnbItem {
@@ -58,18 +50,13 @@
 
 .gnbButton {
   display: block;
-  font-family: var(--font-title);
-  font-weight: 200;
-  font-size: 26px;
-  line-height: 1;
   color: var(--color-text);
   text-align: left;
   white-space: nowrap;
 }
 
 .utility {
-  grid-column: 3;
-  justify-self: end;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: 20px;
@@ -79,23 +66,12 @@
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  font-family: var(--font-title);
-  font-weight: 200;
-  font-size: 26px;
-  line-height: 1;
   color: var(--color-text);
   white-space: nowrap;
 }
 
 .utilityLabel {
   display: inline-block;
-}
-
-.shopIcon {
-  display: block;
-  width: 25px;
-  height: 28px;
-  flex-shrink: 0;
 }
 
 .mobileMenuButton {
@@ -129,16 +105,8 @@
 }
 
 @media (max-width: 960px) {
-  .inner {
-    grid-template-columns: auto 1fr;
-  }
-
   .gnb {
     display: none;
-  }
-
-  .utility {
-    grid-column: 2;
   }
 
   .mobileMenuButton {

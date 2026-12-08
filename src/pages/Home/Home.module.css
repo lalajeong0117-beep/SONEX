@@ -5,7 +5,14 @@
 
 .kvSection {
   width: 100%;
+  max-width: 1920px;
+  height: 100vh;
+  margin: 0 auto;
   padding-top: var(--header-height);
+  background-image: url('../../../assets/images/main-hero-kv.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   overflow: hidden;
 }
 
@@ -25,15 +32,6 @@
   align-items: flex-start;
 }
 
-.quoteUpper {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  text-align: right;
-  margin-right: 52px;
-  flex-shrink: 0;
-}
-
 .visualTitleTop {
   margin: 56px 0 0;
   font-family: var(--font-title);
@@ -46,82 +44,6 @@
   white-space: nowrap;
 }
 
-/* 하단 회색 박스(#E7E7E7, 1920 * 323) */
-.kvLowerBand {
-  width: 100%;
-  background-color: #E7E7E7;
-}
-
-.kvLowerInner {
-  position: relative;
-  width: 100%;
-  max-width: var(--layout-max-width);
-  height: 323px;
-  margin: 0 auto;
-  padding: 0 var(--layout-padding-x) 0 0;
-  display: flex;
-  align-items: flex-end;
-  justify-content: flex-start;
-  gap: 94px;
-}
-
-.visualTitleBottom {
-  flex-shrink: 0;
-  margin-left: -48px;
-  margin-bottom: 26px;
-  font-family: var(--font-title);
-  font-weight: 700;
-  font-size: 350px;
-  line-height: 0.725;
-  letter-spacing: 0.03em;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: 1px rgba(0, 0, 0, 0.2);
-  user-select: none;
-  pointer-events: none;
-  white-space: nowrap;
-}
-
-.quoteLower {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  padding-bottom: 8px;
-  flex-shrink: 0;
-}
-
-.quoteLower .stars {
-  margin-top: 7px;
-}
-
-/* 공통 인용 텍스트 & 별점 */
-.quoteText {
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: var(--font-size-body);
-  font-weight: var(--font-weight-body);
-  line-height: 1.42;
-  color: var(--color-text);
-  white-space: nowrap;
-}
-
-.stars {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  margin-top: 10px;
-}
-
-.starIcon {
-  display: block;
-  width: 15px;
-  height: 14px;
-  flex-shrink: 0;
-}
-
 /* ABOUT US 섹션 (메인 KV 하단으로부터 80px, 좌 295px / 우 296px 여백, 사진 하단 아래 OUR PRODUCT까지 120px) */
 .aboutSection {
   width: 100%;
@@ -132,39 +54,29 @@
 .aboutInner {
   width: 100%;
   max-width: var(--layout-max-width);
-  min-height: 287px;
   margin: 0 auto;
-  padding: 0 296px 0 295px;
+  padding: 0 var(--grid-margin);
   text-align: center;
 }
 
 .aboutTitle {
   margin: 0;
-  font-family: var(--font-title);
-  font-weight: 600;
-  font-size: 50px;
-  line-height: 1.2;
-  color: #000000;
+  color: var(--main-font-color);
   text-align: center;
 }
 
 .aboutGrid {
   margin-top: 40px;
   display: grid;
-  grid-template-columns: repeat(2, max-content);
-  justify-content: center;
-  column-gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
   align-items: start;
 }
 
 .aboutTextKo,
 .aboutTextEn {
   margin: 0;
-  font-family: var(--font-body);
-  font-size: var(--font-size-body);
-  font-weight: var(--font-weight-body);
-  line-height: 1.44;
-  color: var(--color-text);
+  color: var(--main-font-color);
   white-space: nowrap;
 }
 
@@ -180,22 +92,22 @@
 .aboutGallery {
   width: 100%;
   max-width: var(--layout-max-width);
-  margin: 80px auto 0;
-  padding: 0 var(--layout-padding-x);
+  margin: 50px auto 0;
+  padding: 0 var(--grid-margin);
 }
 
 .aboutImageGrid {
   width: 100%;
-  max-width: 1599px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: 24px;
+  grid-template-columns: repeat(3, minmax(0, 411px));
+  justify-content: center;
+  column-gap: var(--grid-gutter);
 }
 
 .aboutImageItem {
   width: 100%;
-  aspect-ratio: 517 / 237;
+  aspect-ratio: 411 / 320;
   overflow: hidden;
 }
 
@@ -206,97 +118,507 @@
   object-fit: cover;
 }
 
-/* OUR PRODUCT 섹션 (ABOUT 사진 하단으로부터 120px, 1920 * 578) */
+/* OUR PRODUCT 섹션 */
 .productSection {
   width: 100%;
-  min-height: 578px;
+  padding-bottom: 120px;
 }
 
 .productInner {
   width: 100%;
   max-width: var(--layout-max-width);
-  min-height: 578px;
   margin: 0 auto;
-  padding: 0 var(--layout-padding-x);
-  display: flex;
-  flex-direction: row;
-  justify-content: flex-start;
-  align-items: flex-start;
-  gap: 159px;
-}
-
-.productContent {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  flex-shrink: 0;
+  align-items: center;
+  text-align: center;
 }
 
 .productTitle {
   margin: 0;
-  font-family: var(--font-title);
-  font-weight: 600;
-  font-size: 100px;
-  line-height: 1.08;
+  padding: 0 var(--grid-margin);
   color: var(--main-font-color);
-  text-align: right;
+  text-align: center;
 }
 
 .productDesc {
-  margin: 80px 0 0;
-  font-family: var(--font-body);
-  font-weight: var(--font-weight-body);
-  font-size: var(--font-size-body);
-  line-height: 1.44;
+  margin: 40px 0 0;
+  padding: 0 var(--grid-margin);
   color: var(--main-font-color);
+  text-align: center;
+}
+
+.productShowcase {
+  width: 100%;
+  margin-top: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.productSideBox {
+  width: 513px;
+  height: 250px;
+  background-color: var(--main-font-color);
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  flex-shrink: 0;
+}
+
+.productSideBoxLeft {
+  border-radius: 0 183px 183px 0;
+  padding: 0 64px 0 90px;
+}
+
+.productSideBoxRight {
+  border-radius: 183px 0 0 183px;
+  padding: 0 90px 0 64px;
+}
+
+.mainProductLeftBtn,
+.mainProductRightBtn {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #FFFFFF;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.productSideIcon {
+  display: block;
+  flex-shrink: 0;
+}
+
+.productSideImage {
+  display: block;
+  height: 170px;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.productMedia {
+  width: 100%;
+  max-width: 411px;
+  height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.productImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.productImageFromLeft {
+  animation: productSlideFromLeft 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.productImageFromRight {
+  animation: productSlideFromRight 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes productSlideFromLeft {
+  from {
+    opacity: 0.4;
+    transform: translateX(-220px) scale(0.45);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes productSlideFromRight {
+  from {
+    opacity: 0.4;
+    transform: translateX(220px) scale(0.45);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.productLabel {
+  margin: 30px 0 0;
+  color: var(--main-font-color);
+  text-align: center;
+}
+
+.productDots {
+  margin-top: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.productDot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: #D9D9D9;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.productDotActive {
+  background-color: var(--main-font-color);
+}
+
+/* Precision in Every Curve 섹션 (1920 * 100vh) */
+.foldSection {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-color: var(--main-font-color);
+  overflow: hidden;
+}
+
+.foldBgText {
+  position: absolute;
+  right: 16px;
+  bottom: 12px;
+  z-index: 0;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 800;
+  font-size: 200px;
+  line-height: 105%;
+  letter-spacing: 0.02em;
+  color: var(--main-font-color);
+  -webkit-text-fill-color: var(--main-font-color);
+  -webkit-text-stroke: 2px rgba(250, 250, 250, 0.06);
+  paint-order: stroke fill;
   text-align: right;
+  user-select: none;
+  pointer-events: none;
   white-space: nowrap;
 }
 
-.productColorList {
-  flex: 1;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 43px;
+.foldInner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--layout-max-width);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 var(--grid-margin);
 }
 
-.productColorItem {
+.foldSlide {
+  position: absolute;
+  inset: 0;
+  padding: 0 var(--grid-margin);
+  display: flex;
+  align-items: center;
+  gap: 109px;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.foldSlideReversed {
+  justify-content: space-between;
+  gap: 80px;
+}
+
+.foldSlideActive {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.foldSlideHidden {
+  opacity: 0;
+  transform: translateY(24px);
+  pointer-events: none;
+}
+
+.foldMedia {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.foldImage {
+  display: block;
+  max-height: 82vh;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.foldDriverImage {
+  display: block;
   width: 100%;
-  padding: 10px;
+  max-width: 620px;
+  height: auto;
+  object-fit: contain;
+}
+
+.foldContent {
+  flex: 1;
+  min-width: 0;
   text-align: left;
+}
+
+.foldTitle {
+  margin: 0;
+  color: var(--bg-color);
+  text-align: left;
+}
+
+.foldDesc {
+  margin: 40px 0 0;
+  max-width: 580px;
+  color: var(--bg-color);
+  text-align: left;
+  word-break: keep-all;
+}
+
+.foldButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 182px;
+  height: 50px;
+  margin-top: 60px;
+  padding: 10px 25px;
+  border-radius: 999px;
+  background-color: var(--bg-color);
+  color: var(--main-font-color);
+  white-space: nowrap;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.foldButton:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* Beyond The Sound 섹션 (1920 * 984) */
+.contactSection {
+  width: 100%;
+  min-height: 984px;
+  background-color: var(--bg-color);
+  overflow: hidden;
+}
+
+.contactInner {
+  position: relative;
+  width: 100%;
+  max-width: var(--layout-max-width);
+  min-height: 984px;
+  margin: 0 auto;
+  padding: 160px var(--grid-margin) 120px;
+  text-align: center;
+}
+
+.contactTitle {
+  margin: 0;
+  color: var(--main-font-color);
+  text-align: center;
+}
+
+.contactDesc {
+  margin: 24px 0 0;
+  color: var(--main-font-color);
+  text-align: center;
+}
+
+.contactBody {
+  margin-top: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 116px;
+  gap: 241px;
+}
+
+.contactHalfImage {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 380px;
+  height: 875px;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.contactFormFields {
+  width: 519px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  text-align: left;
+}
+
+.contactField {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contactLabel {
+  color: var(--main-font-color);
+  text-align: left;
+}
+
+.contactInput,
+.contactEmailLocal,
+.contactEmailDomain,
+.contactTextarea {
+  width: 100%;
+  padding: 0 0 6px;
+  border: none;
+  border-bottom: 1px solid var(--main-font-color);
+  background: transparent;
+  color: var(--main-font-color);
+  outline: none;
+  border-radius: 0;
+}
+
+.contactInput::placeholder,
+.contactTextarea::placeholder {
+  color: var(--sub-font-color);
+}
+
+.contactInput {
+  height: 32px;
+}
+
+.contactEmailRow {
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.contactEmailLocal {
+  width: 193px;
+  height: 47px;
+  flex-shrink: 0;
+}
+
+.contactEmailAt {
+  color: var(--main-font-color);
+  line-height: 47px;
+  flex-shrink: 0;
+}
+
+.contactEmailDomain {
+  flex: 1;
+  min-width: 0;
+  max-width: 320px;
+  height: 47px;
+}
+
+.contactTextarea {
+  height: 122px;
+  resize: none;
+  padding-top: 6px;
+}
+
+.contactCircleBtn {
+  width: 302px;
+  height: 294px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid var(--main-font-color);
   background-color: transparent;
   color: var(--main-font-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-.productColorItemActive {
-  background-color: #272727;
+.contactCircleIcon {
+  display: block;
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  filter: invert(0.83);
+  transition: filter 0.25s ease;
+}
+
+.contactCircleBtn:hover {
+  background-color: var(--main-font-color);
   color: var(--bg-color);
 }
 
-.productColorText {
-  display: block;
-  font-family: var(--font-title);
-  font-weight: 300;
-  font-size: 80px;
-  line-height: 1.15;
-  color: inherit;
-  text-align: left;
-  white-space: nowrap;
+.contactCircleBtn:hover .contactCircleIcon {
+  filter: none;
 }
 
 @media (max-width: 1919px) {
-  .aboutInner {
-    padding: 0 clamp(32px, 15.417vw, 296px) 0 clamp(32px, 15.365vw, 295px);
+  .aboutInner,
+  .aboutGallery,
+  .productTitle,
+  .productDesc,
+  .foldInner,
+  .foldSlide,
+  .contactInner {
+    padding: 0 clamp(32px, 16.667vw, var(--grid-margin));
   }
 
-  .aboutTextKo,
-  .aboutTextEn,
-  .productDesc {
-    font-size: clamp(15px, 1.3vw, var(--font-size-body));
+  .contactInner {
+    padding-top: 160px;
+    padding-bottom: 120px;
+  }
+
+  .contactBody {
+    padding-right: clamp(0px, 6.042vw, 116px);
+    gap: clamp(48px, 12.552vw, 241px);
+  }
+
+  .contactHalfImage {
+    width: clamp(220px, 19.792vw, 380px);
+    height: auto;
+    max-height: 875px;
+  }
+
+  .foldSlide {
+    gap: clamp(40px, 5.677vw, 109px);
+  }
+
+  .foldBgText {
+    font-size: clamp(100px, 10.417vw, 200px);
+  }
+
+  .productSideBox {
+    width: clamp(280px, 26.719vw, 513px);
+    height: clamp(160px, 13.021vw, 250px);
+    gap: clamp(20px, 3.125vw, 60px);
+  }
+
+  .productSideBoxLeft {
+    padding: 0 clamp(28px, 3.333vw, 64px) 0 clamp(28px, 4.688vw, 90px);
+  }
+
+  .productSideBoxRight {
+    padding: 0 clamp(28px, 4.688vw, 90px) 0 clamp(28px, 3.333vw, 64px);
+  }
+
+  .productSideImage {
+    height: clamp(100px, 8.854vw, 170px);
   }
 }
 
@@ -311,60 +633,12 @@
     font-size: clamp(120px, 15.625vw, 300px);
   }
 
-  .visualTitleBottom {
-    margin-left: clamp(-48px, -2.5vw, -24px);
-    margin-bottom: clamp(16px, 1.354vw, 26px);
-    font-size: clamp(140px, 18.229vw, 350px);
-  }
-
-  .kvLowerInner {
-    height: clamp(200px, 16.823vw, 323px);
-    gap: clamp(32px, 4.896vw, 94px);
-  }
-
-  .quoteUpper {
-    margin-right: clamp(24px, 2.708vw, 52px);
-  }
-
-  .quoteText {
-    font-size: clamp(18px, 1.354vw, var(--font-size-body));
-  }
-
-  .aboutTitle {
-    font-size: clamp(36px, 2.604vw, 50px);
-  }
-
   .aboutGallery {
-    margin-top: clamp(48px, 4.167vw, 80px);
+    margin-top: 50px;
   }
 
   .aboutSection {
     padding-bottom: clamp(72px, 6.25vw, 120px);
-  }
-
-  .productSection {
-    min-height: clamp(360px, 30.104vw, 578px);
-  }
-
-  .productInner {
-    min-height: clamp(360px, 30.104vw, 578px);
-    gap: clamp(48px, 8.281vw, 159px);
-  }
-
-  .productTitle {
-    font-size: clamp(56px, 5.208vw, 100px);
-  }
-
-  .productDesc {
-    margin-top: clamp(48px, 4.167vw, 80px);
-  }
-
-  .productColorList {
-    gap: clamp(16px, 2.24vw, 43px);
-  }
-
-  .productColorText {
-    font-size: clamp(38px, 4.167vw, 80px);
   }
 }
 
@@ -377,40 +651,9 @@
     padding-top: 48px;
   }
 
-  .quoteUpper {
-    margin-right: 0;
-    margin-bottom: 0;
-  }
-
   .visualTitleTop {
     margin-top: 0;
     font-size: clamp(104px, 17vw, 180px);
-  }
-
-  .kvLowerInner {
-    height: auto;
-    min-height: 220px;
-    padding: 36px var(--layout-padding-x) 29px 0;
-    gap: 40px;
-  }
-
-  .visualTitleBottom {
-    margin-left: -12px;
-    margin-bottom: -29px;
-    font-size: clamp(104px, 17vw, 180px);
-  }
-
-  .quoteLower {
-    padding-bottom: 0;
-  }
-
-  .quoteText {
-    font-size: var(--font-size-body);
-  }
-
-  .aboutTextKo,
-  .aboutTextEn {
-    font-size: clamp(12px, 1.55vw, var(--font-size-body));
   }
 
   .aboutSection {
@@ -421,10 +664,6 @@
   .aboutInner {
     min-height: 0;
     padding: 0 var(--layout-padding-x);
-  }
-
-  .aboutTitle {
-    font-size: clamp(32px, 4vw, 40px);
   }
 
   .aboutGrid {
@@ -439,34 +678,65 @@
     column-gap: 16px;
   }
 
-  .productSection {
-    min-height: 0;
+  .productShowcase {
+    margin-top: 80px;
   }
 
-  .productInner {
-    min-height: 0;
+  .productSideBox {
+    display: none;
+  }
+
+  .productShowcase {
+    justify-content: center;
+  }
+
+  .foldSection {
+    height: auto;
+    min-height: 100vh;
+    padding: 80px 0;
+  }
+
+  .foldInner {
+    position: relative;
+  }
+
+  .foldSlide {
+    flex-direction: column;
+    justify-content: center;
     gap: 48px;
   }
 
-  .productTitle {
-    font-size: clamp(44px, 6vw, 64px);
+  .foldContent {
+    width: 100%;
+    text-align: center;
   }
 
-  .productDesc {
+  .foldTitle,
+  .foldDesc {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .foldButton {
     margin-top: 40px;
-    font-size: clamp(14px, 1.8vw, var(--font-size-body));
   }
 
-  .productColorList {
-    gap: 20px;
+  .contactBody {
+    flex-direction: column;
+    justify-content: center;
+    padding-right: 0;
+    gap: 56px;
+    margin-top: 56px;
   }
 
-  .productColorItem {
-    padding: 8px 10px;
+  .contactHalfImage {
+    display: none;
   }
 
-  .productColorText {
-    font-size: clamp(32px, 4.5vw, 48px);
+  .contactCircleBtn {
+    width: 240px;
+    height: 234px;
   }
 }
 
@@ -477,33 +747,10 @@
     padding-top: 32px;
   }
 
-  .quoteUpper {
-    max-width: 100%;
-  }
-
   .visualTitleTop {
     font-size: clamp(68px, 20vw, 112px);
   }
 
-  .kvLowerInner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 20px;
-    min-height: 0;
-    padding: 28px var(--layout-padding-x) 29px;
-  }
-
-  .visualTitleBottom {
-    margin-bottom: 0;
-    font-size: clamp(68px, 20vw, 112px);
-    margin-left: calc(var(--layout-padding-x) * -0.5);
-  }
-
-  .quoteLower {
-    width: 100%;
-  }
-
-  .quoteText,
   .aboutTextKo,
   .aboutTextEn,
   .productDesc {
@@ -545,41 +792,15 @@
   }
 
   .productSection {
-    min-height: 0;
     padding-bottom: 56px;
   }
 
-  .productInner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 32px;
+  .productShowcase {
+    margin-top: 64px;
   }
 
-  .productContent {
-    width: 100%;
-    align-items: flex-start;
-  }
-
-  .productTitle {
-    font-size: 36px;
-    text-align: left;
-  }
-
-  .productDesc {
-    margin-top: 24px;
-    text-align: left;
-  }
-
-  .productColorList {
-    width: 100%;
-    gap: 14px;
-  }
-
-  .productColorItem {
-    padding: 8px 10px;
-  }
-
-  .productColorText {
-    font-size: clamp(28px, 8vw, 38px);
+  .productMedia {
+    height: auto;
+    aspect-ratio: 411 / 600;
   }
 }

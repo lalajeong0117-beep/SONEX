@@ -5,53 +5,36 @@ gsap.registerPlugin(ScrollTrigger);
 
 /**
  * Home 페이지 GSAP ScrollTrigger 애니메이션 초기화.
- * OUR PRODUCT 섹션을 스크롤에 맞춰 핀 고정하고 색상 목록을 순차 선택합니다.
+ * Precision in Every Curve / The Heart of Sound 섹션을 핀 고정하고 스크롤에 따라 콘텐츠를 전환합니다.
  */
 export function initHomeAnimations({
   container,
-  productSection,
-  colorCount,
-  onActiveColorChange,
+  foldSection,
+  onFoldStepChange,
 }) {
-  if (!container || !productSection || !colorCount) {
+  if (!container || !foldSection || !onFoldStepChange) {
     return () => {};
   }
 
-  let currentIndex = 0;
+  let currentStep = 0;
 
-  const updateActiveByProgress = (progress) => {
-    const nextIndex = Math.min(colorCount - 1, Math.floor(progress * colorCount));
-    if (nextIndex !== currentIndex) {
-      currentIndex = nextIndex;
-      onActiveColorChange(nextIndex);
+  const updateStepByProgress = (progress) => {
+    const nextStep = progress >= 0.5 ? 1 : 0;
+    if (nextStep !== currentStep) {
+      currentStep = nextStep;
+      onFoldStepChange(nextStep);
     }
   };
 
   const ctx = gsap.context(() => {
-    const mm = gsap.matchMedia();
-
-    mm.add('(min-width: 768px)', () => {
-      ScrollTrigger.create({
-        trigger: productSection,
-        start: 'center center',
-        end: '+=1200',
-        pin: true,
-        anticipatePin: 1,
-        scrub: true,
-        onUpdate: (self) => updateActiveByProgress(self.progress),
-      });
-    });
-
-    mm.add('(max-width: 767px)', () => {
-      ScrollTrigger.create({
-        trigger: productSection,
-        start: 'top 96px',
-        end: '+=800',
-        pin: true,
-        anticipatePin: 1,
-        scrub: true,
-        onUpdate: (self) => updateActiveByProgress(self.progress),
-      });
+    ScrollTrigger.create({
+      trigger: foldSection,
+      start: 'top top',
+      end: '+=900',
+      pin: true,
+      anticipatePin: 1,
+      scrub: true,
+      onUpdate: (self) => updateStepByProgress(self.progress),
     });
   }, container);
 

@@ -19,7 +19,8 @@
   --font-size-body: 26px;
   --font-weight-body: 200;
 
-  --main-font-color: #202020;
+  --main-font-color: #2C2C2C;
+  --sub-font-color: #7D7D7D;
   --bg-color: #FAFAFA;
   --color-background: var(--bg-color);
   --color-text: var(--main-font-color);
@@ -29,6 +30,8 @@
   --layout-padding-x: 160px;
   --layout-grid-columns: 12;
   --layout-grid-gap: 24px;
+  --grid-margin: 320px;
+  --grid-gutter: 24px;
 
   /* Header & Mega Menu 레이아웃 변수 */
   --header-height: 100px;

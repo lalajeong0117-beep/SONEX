@@ -23,8 +23,8 @@ export const NAVIGATION_ITEMS = [
     ],
   },
   {
-    id: 'reviews',
-    label: 'Reviews',
+    id: 'contact',
+    label: 'Contact',
     subItems: [
       { label: 'Experiences', path: '/experiences' },
     ],
