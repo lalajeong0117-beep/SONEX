@@ -1,3 +1,164 @@
 .footer {
   width: 100%;
+  background-color: var(--main-font-color);
+}
+
+.inner {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  min-height: 200px;
+  margin: 0 auto;
+  padding: 0 var(--grid-margin);
+  display: flex;
+  align-items: stretch;
+}
+
+.brandBlock {
+  padding: 62px 0 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.brandTitle {
+  color: var(--bg-color);
+  white-space: nowrap;
+}
+
+.brandSubtitle {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 300;
+  font-size: 14px;
+  line-height: normal;
+  letter-spacing: -0.02em;
+  color: var(--bg-color);
+  white-space: nowrap;
+}
+
+.infoBlock {
+  margin-left: 178px;
+  padding: 62px 0 65px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 20px;
+  flex-shrink: 0;
+}
+
+.infoRow {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.infoLabel,
+.infoValue {
+  color: #fff;
+  white-space: nowrap;
+}
+
+.copyright {
+  margin: 0;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 150%;
+  letter-spacing: 0.04em;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.rightBlock {
+  margin-left: auto;
+  padding: 55px 0 69px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.socialList {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.socialItem {
+  display: flex;
+  align-items: center;
+}
+
+.socialLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s ease;
+}
+
+.socialLink:hover {
+  opacity: 0.75;
+}
+
+.socialIcon {
+  display: block;
+  width: auto;
+  height: auto;
+}
+
+.policyList {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.policyLink {
+  color: #fff;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+
+.policyLink:hover {
+  opacity: 0.75;
+}
+
+.policyLinkBold {
+  font-weight: 600;
+}
+
+@media (max-width: 1919px) {
+  .inner {
+    padding: 0 clamp(32px, 16.667vw, var(--grid-margin));
+  }
+
+  .infoBlock {
+    margin-left: clamp(40px, 9.271vw, 178px);
+  }
+}
+
+@media (max-width: 1024px) {
+  .inner {
+    height: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .brandBlock,
+  .infoBlock,
+  .rightBlock {
+    padding: 0;
+    margin-left: 0;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .policyList {
+    flex-wrap: wrap;
+  }
 }

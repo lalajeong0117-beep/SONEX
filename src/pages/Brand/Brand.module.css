@@ -1,18 +1,710 @@
 .page {
+  width: 100%;
   min-height: 100vh;
-  padding-top: var(--header-height);
 }
 
-.inner {
+.kvSection {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  height: 100vh;
+  margin: 0 auto;
+  background-image: url('../../../assets/images/brand-kv.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--grid-margin);
+}
+
+.kvTitle {
+  margin: 0;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 800;
+  font-size: 140px;
+  line-height: 100%;
+  letter-spacing: -0.02em;
+  color: var(--bg-color);
+  text-align: center;
+  user-select: none;
+}
+
+/* Our Brand Story 섹션 (1920 * 978, height 100vh) */
+.storySection {
+  width: 100%;
+  height: 100vh;
+  min-height: 760px;
+  background-color: var(--main-font-color);
+  overflow: hidden;
+}
+
+.storyInner {
+  position: relative;
+  width: 100%;
+  max-width: var(--layout-max-width);
+  height: 100%;
+  margin: 0 auto;
+  padding: 97px var(--grid-margin) 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.storyTitle {
+  margin: 0;
+  color: var(--bg-color);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.storyTimeline {
+  position: relative;
+  z-index: 1;
+  margin-top: 72px;
+  width: 100%;
+  height: 460px;
+  display: grid;
+  grid-template-columns: auto 10px minmax(0, 360px);
+  grid-template-rows: auto 1fr auto;
+  justify-content: start;
+}
+
+.storyRight {
+  position: absolute;
+  top: 97px;
+  right: 231px;
+  width: 510px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.storyHeadphoneImage {
+  display: block;
+  width: 510px;
+  height: 619px;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.storyHeadphoneFadeUp {
+  animation: headphoneFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes headphoneFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.storySwatches {
+  margin-top: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.storySwatchBtn {
+  width: 29px;
+  height: 29px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  overflow: hidden;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.storySwatchBtnActive {
+  border-color: var(--bg-color);
+  transform: scale(1.08);
+}
+
+.storySwatchImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.heritageBarContent {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  height: 100%;
+  padding: 12px 0 68px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.heritageDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #D9D9D9;
+  flex-shrink: 0;
+}
+
+.heritageTrack {
+  position: relative;
+  flex: 1;
+  width: 2px;
+  background-color: #D9D9D9;
+}
+
+.heritageThumb {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 80px;
+  border-radius: 999px;
+  background-color: #D9D9D9;
+}
+
+.storyRow {
+  display: contents;
+}
+
+.storyItemTitle {
+  grid-column: 1;
+  margin: 0 103px 0 0;
+  color: var(--sub-font-color);
+  text-align: left;
+  white-space: nowrap;
+  transition: color 0.4s ease;
+}
+
+.storyItemDesc {
+  grid-column: 3;
+  margin: 0 0 0 57px;
+  color: var(--sub-font-color);
+  text-align: left;
+  word-break: keep-all;
+  opacity: 0.35;
+  transform: translateY(14px);
+  transition: color 0.45s ease, opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.storyRowActive .storyItemTitle,
+.storyRowActive .storyItemDesc {
+  color: var(--bg-color);
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.storyRowPassed .storyItemTitle,
+.storyRowPassed .storyItemDesc {
+  color: var(--sub-font-color);
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.storyRowTop .storyItemTitle,
+.storyRowTop .storyItemDesc {
+  grid-row: 1;
+  align-self: start;
+}
+
+.storyRowMiddle .storyItemTitle,
+.storyRowMiddle .storyItemDesc {
+  grid-row: 2;
+  align-self: center;
+}
+
+.storyRowBottom .storyItemTitle,
+.storyRowBottom .storyItemDesc {
+  grid-row: 3;
+  align-self: start;
+}
+
+/* Behind the Design 섹션 (1920 * 100vh) */
+.designSection {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--bg-color);
+}
+
+.designInner {
   width: 100%;
   max-width: var(--layout-max-width);
   margin: 0 auto;
-  padding: clamp(32px, 3.125vw, 60px) var(--layout-padding-x) 48px;
+  padding: 120px var(--grid-margin) 120px;
 }
 
-.title {
-  font-family: var(--font-title);
+.designTitle {
+  margin: 0;
+  color: var(--main-font-color);
+  text-align: center;
+}
+
+.designGrid {
+  margin-top: 80px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 411px));
+  justify-content: center;
+  column-gap: var(--grid-gutter);
+}
+
+.designCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.designImageWrap {
+  width: 100%;
+  aspect-ratio: 411 / 356;
+  overflow: hidden;
+  background-color: #E7E7E7;
+}
+
+.designImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.designDivider {
+  display: block;
+  width: 100%;
+  max-width: 411px;
+  height: 3px;
+  margin-top: 36px;
+  background-color: var(--main-font-color);
+}
+
+.designCardText {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.designCardTitle {
+  margin: 0;
+  color: var(--main-font-color);
+  text-align: center;
+}
+
+.designCardDesc {
+  margin: 0;
+  color: var(--main-font-color);
+  text-align: center;
+  word-break: keep-all;
+}
+
+/* Quote 섹션 (1920 * 100vh) */
+.quoteSection {
+  width: 100%;
+  height: 100vh;
+  background-color: var(--main-font-color);
+}
+
+.quoteInner {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 var(--grid-margin);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.quoteEn {
+  margin: 0;
+  font-family: "Roboto", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-style: normal;
+  font-variation-settings: "wdth" 100;
+  font-size: 32px;
+  line-height: 140%;
+  letter-spacing: 0em;
+  color: var(--bg-color);
+  text-align: center;
+}
+
+.quoteKo {
+  margin: 40px 0 0;
+  color: var(--bg-color);
+  text-align: center;
+  word-break: keep-all;
+}
+
+.quoteAuthor {
+  margin: 60px 0 0;
+  color: var(--bg-color);
+  text-align: center;
+}
+
+/* Our Core Value 섹션 (1920 * 100vh) */
+.valueSection {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--bg-color);
+}
+
+.valueInner {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: 120px var(--grid-margin) 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.valueTitle {
+  margin: 0;
+  color: var(--main-font-color);
+  text-align: center;
+}
+
+.valueDiagram {
+  position: relative;
+  width: 820px;
+  height: 794px;
+  margin-top: 80px;
+}
+
+.valueDiagramSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.valueCenterBrand {
+  position: absolute;
+  top: 481px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: "Montserrat", sans-serif;
   font-weight: 700;
-  font-size: clamp(28px, 2.5vw, 40px);
-  color: var(--color-text);
+  font-size: 24px;
+  line-height: 135%;
+  letter-spacing: 0.06em;
+  color: var(--main-font-color);
+  user-select: none;
+}
+
+.valueLabelGroup {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.valueLabelTop {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.valueLabelLeft {
+  top: 730px;
+  right: calc(100% - 62px);
+  white-space: nowrap;
+}
+
+.valueLabelRight {
+  top: 730px;
+  left: calc(100% - 62px);
+  white-space: nowrap;
+}
+
+.valueLabelTitle {
+  margin: 0;
+  color: var(--main-font-color);
+  text-align: center;
+}
+
+.valueLabelDesc {
+  margin: 0;
+  color: var(--main-font-color);
+  text-align: center;
+}
+
+/* Resonance Beyond Time 섹션 (1920 * 100vh) */
+.resonanceSection {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--bg-color);
+}
+
+.resonanceInner {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: 120px var(--grid-margin) 160px;
+}
+
+.resonanceTitle {
+  margin: 0;
+  color: var(--main-font-color);
+  text-align: center;
+}
+
+.resonanceDesc {
+  margin: 24px 0 0;
+  color: var(--main-font-color);
+  text-align: center;
+  word-break: keep-all;
+}
+
+.resonanceGrid {
+  margin: 80px auto 0;
+  width: 100%;
+  max-width: 1280px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--grid-gutter);
+}
+
+.resonanceCard {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--main-font-color);
+}
+
+.resonanceCard_wideTall {
+  grid-column: span 2;
+  height: 533px;
+}
+
+.resonanceCard_narrowTall {
+  grid-column: span 1;
+  height: 533px;
+}
+
+.resonanceCard_narrowShort {
+  grid-column: span 1;
+  height: 285px;
+}
+
+.resonanceCard_wideShort {
+  grid-column: span 2;
+  height: 285px;
+}
+
+.resonanceImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.resonanceOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.55) 100%);
+  pointer-events: none;
+}
+
+.resonanceCardText {
+  position: absolute;
+  left: 30px;
+  bottom: 30px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  text-align: left;
+}
+
+.resonanceCardTitle {
+  margin: 0;
+  color: var(--bg-color);
+  text-align: left;
+}
+
+.resonanceCardDesc {
+  margin: 0;
+  color: var(--bg-color);
+  text-align: left;
+}
+
+@media (max-width: 1919px) {
+  .kvSection,
+  .storyInner,
+  .designInner,
+  .quoteInner,
+  .valueInner,
+  .resonanceInner {
+    padding-left: clamp(32px, 16.667vw, var(--grid-margin));
+    padding-right: clamp(32px, 16.667vw, var(--grid-margin));
+  }
+
+  .resonanceCard_wideTall,
+  .resonanceCard_narrowTall {
+    height: clamp(320px, 27.76vw, 533px);
+  }
+
+  .resonanceCard_narrowShort,
+  .resonanceCard_wideShort {
+    height: clamp(200px, 14.844vw, 285px);
+  }
+
+  .kvTitle {
+    font-size: clamp(48px, 7.292vw, 140px);
+  }
+
+  .storyRight {
+    right: clamp(32px, 12.031vw, 231px);
+    width: clamp(280px, 26.563vw, 510px);
+  }
+
+  .storyHeadphoneImage {
+    width: 100%;
+    height: auto;
+    max-height: 619px;
+  }
+}
+
+@media (max-width: 1279px) {
+  .storyRight {
+    display: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .storyItemTitle {
+    margin-right: 48px;
+  }
+
+  .storyItemDesc {
+    margin-left: 32px;
+  }
+}
+
+@media (max-width: 767px) {
+  .storySection {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .storyInner {
+    padding-top: 96px;
+    padding-bottom: 64px;
+  }
+
+  .storyTitle {
+    font-size: 36px;
+    white-space: normal;
+  }
+
+  .storyTimeline {
+    margin-top: 40px;
+    max-height: none;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .heritageBarContent {
+    display: none;
+  }
+
+  .storyRow {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .storyItemTitle,
+  .storyItemDesc {
+    margin: 0;
+  }
+
+  .designInner {
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+
+  .designTitle {
+    font-size: 36px;
+  }
+
+  .designGrid {
+    margin-top: 40px;
+    grid-template-columns: 1fr;
+    row-gap: 40px;
+  }
+
+  .quoteEn {
+    font-size: 22px;
+  }
+
+  .quoteKo,
+  .quoteAuthor {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 1279px) {
+  .valueDiagram {
+    width: 100%;
+    height: auto;
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .valueDiagramSvg,
+  .valueCenterBrand {
+    display: none;
+  }
+
+  .valueLabelGroup {
+    position: static;
+    transform: none;
+    white-space: normal;
+  }
+
+  .resonanceInner {
+    padding-top: 72px;
+    padding-bottom: 96px;
+  }
+
+  .resonanceTitle {
+    font-size: 36px;
+  }
+
+  .resonanceGrid {
+    margin-top: 48px;
+    grid-template-columns: 1fr;
+  }
+
+  .resonanceCard_wideTall,
+  .resonanceCard_narrowTall,
+  .resonanceCard_narrowShort,
+  .resonanceCard_wideShort {
+    grid-column: span 1;
+    height: 280px;
+  }
 }

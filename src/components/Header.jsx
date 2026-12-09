@@ -12,6 +12,8 @@ function Header() {
   const headerInnerRef = useRef(null);
   const gnbItemRefs = useRef([]);
   const location = useLocation();
+  const isLightHeader =
+    location.pathname === '/brand' || location.pathname === '/collection';
 
   const updateColumnOffsets = useCallback(() => {
     const innerEl = headerInnerRef.current;
@@ -80,7 +82,7 @@ function Header() {
       className={styles.headerWrapper}
       onMouseLeave={handleCloseMenu}
     >
-      <header className={styles.header}>
+      <header className={`${styles.header} ${isLightHeader ? styles.headerLight : ''}`}>
         <div ref={headerInnerRef} className={styles.inner}>
           <Link to="/" className={`${styles.logo} roboto-gnb-button`} onClick={handleCloseAllMenus}>
             SONEX

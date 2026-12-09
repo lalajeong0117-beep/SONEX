@@ -11,7 +11,7 @@ export const NAVIGATION_ITEMS = [
     id: 'product',
     label: 'Product',
     subItems: [
-      { label: 'Collection', path: '/collection' },
+      { label: 'The archive', path: '/collection' },
     ],
   },
   {
@@ -19,14 +19,13 @@ export const NAVIGATION_ITEMS = [
     label: 'Technology',
     subItems: [
       { label: 'The Sound', path: '/the-sound' },
-      { label: 'Design Lab', path: '/design-lab' },
     ],
   },
   {
     id: 'contact',
     label: 'Contact',
     subItems: [
-      { label: 'Experiences', path: '/experiences' },
+      { label: 'Contact SONEX', path: '/experiences' },
     ],
   },
 ];

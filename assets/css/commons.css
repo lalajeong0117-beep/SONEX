@@ -1,73 +1,73 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 
 @font-face {
-  font-family: 'Pretendard';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Thin.woff2') format('woff2');
-  font-weight: 100;
-  font-display: swap;
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Thin.woff2') format('woff2');
+    font-weight: 100;
+    font-display: swap;
 }
 
 @font-face {
-  font-family: 'Pretendard';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraLight.woff2') format('woff2');
-  font-weight: 200;
-  font-display: swap;
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraLight.woff2') format('woff2');
+    font-weight: 200;
+    font-display: swap;
 }
 
 @font-face {
-  font-family: 'Pretendard';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Light.woff2') format('woff2');
-  font-weight: 300;
-  font-display: swap;
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Light.woff2') format('woff2');
+    font-weight: 300;
+    font-display: swap;
 }
 
 @font-face {
-  font-family: 'Pretendard';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
 }
 
 @font-face {
-  font-family: 'Pretendard';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Medium.woff2') format('woff2');
-  font-weight: 500;
-  font-display: swap;
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-display: swap;
 }
 
 @font-face {
-  font-family: 'Pretendard';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-SemiBold.woff2') format('woff2');
-  font-weight: 600;
-  font-display: swap;
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-SemiBold.woff2') format('woff2');
+    font-weight: 600;
+    font-display: swap;
 }
 
 @font-face {
-  font-family: 'Pretendard';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Bold.woff2') format('woff2');
-  font-weight: 700;
-  font-display: swap;
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
 }
 
 @font-face {
-  font-family: 'Pretendard';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraBold.woff2') format('woff2');
-  font-weight: 800;
-  font-display: swap;
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraBold.woff2') format('woff2');
+    font-weight: 800;
+    font-display: swap;
 }
 
 @font-face {
-  font-family: 'Pretendard';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Black.woff2') format('woff2');
-  font-weight: 900;
-  font-display: swap;
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Black.woff2') format('woff2');
+    font-weight: 900;
+    font-display: swap;
 }
 
 @font-face {
-  font-family: 'PretendardVariable';
-  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611030106@font-variable-694/variable-694/PretendardVariable.woff2') format('woff2');
-  font-weight: 45 930;
-  font-display: swap;
+    font-family: 'PretendardVariable';
+    src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611030106@font-variable-694/variable-694/PretendardVariable.woff2') format('woff2');
+    font-weight: 45 930;
+    font-display: swap;
 }
 
 /* 가변: font-family: 'PretendardVariable'; font-variation-settings: "wght" 400; */
@@ -76,14 +76,25 @@
    Montserrat Typography Presets (Fixed Values)
    ========================================================================== */
 
+/* hero-kv */
+.montserrat-hero-kv {
+    font-family: "Montserrat", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 800;
+    font-style: normal;
+    font-size: 140px;
+    line-height: 100%;
+    letter-spacing: -0.02em;
+}
+
 /* H1 */
 .montserrat-h1 {
     font-family: "Montserrat", sans-serif;
     font-optical-sizing: auto;
-    font-weight: 700;
+    font-weight: 600;
     font-style: normal;
     font-size: 64px;
-    line-height: 120%;
+    line-height: 140%;
     letter-spacing: -0.01em;
 }
 
@@ -98,8 +109,13 @@
     letter-spacing: -0.01em;
 }
 
-/* gnb & button */
-.roboto-gnb-button {
+/* ==========================================================================
+   Roboto Typography Presets (Fixed Values)
+   ========================================================================== */
+
+/* gnb&button */
+.roboto-gnb-button,
+.montserrat-gnb-button {
     font-family: "Roboto", sans-serif;
     font-optical-sizing: auto;
     font-weight: 600;
@@ -111,70 +127,53 @@
 }
 
 /* body-en */
-.montserrat-body-en {
-    font-family: "Montserrat", sans-serif;
+.roboto-body-en {
+    font-family: "Roboto", sans-serif;
     font-optical-sizing: auto;
     font-weight: 400;
     font-style: normal;
+    font-variation-settings: "wdth" 100;
     font-size: 14px;
     line-height: 170%;
     letter-spacing: 0em;
 }
 
-/* section label */
+/* section-label */
+.roboto-section-label,
 .montserrat-section-label {
-    font-family: "Montserrat", sans-serif;
+    font-family: "Roboto", sans-serif;
     font-optical-sizing: auto;
     font-weight: 700;
     font-style: normal;
+    font-variation-settings: "wdth" 100;
     font-size: 28px;
-    line-height: 135%;
-    letter-spacing: 0.06em;
+    line-height: 140%;
+    letter-spacing: -0.01em;
 }
 
-/* spec title */
+/* spec-title */
+.roboto-spec-title,
 .montserrat-spec-title {
-    font-family: "Montserrat", sans-serif;
+    font-family: "Roboto", sans-serif;
     font-optical-sizing: auto;
     font-weight: 600;
     font-style: normal;
+    font-variation-settings: "wdth" 100;
     font-size: 24px;
     line-height: 140%;
-    letter-spacing: 0.06em;
-}
-
-/* body-ko (Pretendard Regular 18px) */
-.pretendard-body-ko {
-    font-family: 'Pretendard', sans-serif;
-    font-weight: 400;
-    font-style: normal;
-    font-size: 18px;
-    line-height: 162.5%;
-    letter-spacing: -0.015em;
-}
-
-/* body-en (Roboto Regular 16px) */
-.roboto-body-en {
-    font-family: "Roboto", sans-serif;
-    font-optical-sizing: auto;
-    font-weight: 400;
-    font-style: normal;
-    font-variation-settings: "wdth" 100;
-    font-size: 16px;
-    line-height: 185.7%;
-    letter-spacing: 0em;
-}
-
-/* section-label (Roboto Bold 28px) */
-.roboto-section-label {
-    font-family: "Roboto", sans-serif;
-    font-optical-sizing: auto;
-    font-weight: 700;
-    font-style: normal;
-    font-variation-settings: "wdth" 100;
-    font-size: 28px;
-    line-height: 140%;
     letter-spacing: -0.01em;
+}
+
+/* acent-body-en */
+.roboto-acent-body-en {
+    font-family: "Roboto", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-variation-settings: "wdth" 100;
+    font-size: 24px;
+    line-height: 160%;
+    letter-spacing: -0.015em;
 }
 
 /* ==========================================================================
@@ -191,91 +190,13 @@
     letter-spacing: -0.015em;
 }
 
-/* spec-dec */
-.pretendard-spec-dec {
-    font-family: 'Pretendard', sans-serif;
-    font-weight: 400;
-    font-style: normal;
-    font-size: 16px;
-    line-height: 155%;
-    letter-spacing: -0.01em;
-}
-
-/* acent-body-kr */
-.pretendard-acent-body-kr {
-    font-family: 'Pretendard', sans-serif;
-    font-weight: 400;
-    font-style: normal;
-    font-size: 24px;
-    line-height: 160%;
-    letter-spacing: -0.015em;
-}
-
-/* body-point */
-.pretendard-body-point {
-    font-family: 'Pretendard', sans-serif;
-    font-weight: 600;
-    font-style: normal;
-    font-size: 20px;
-    line-height: normal;
-    letter-spacing: 0em;
-}
-
-/* sec-title-kr */
-.pretendard-sec-title-kr {
-    font-family: 'Pretendard', sans-serif;
-    font-weight: 600;
-    font-style: normal;
-    font-size: 28px;
-    line-height: 140%;
-    letter-spacing: -0.015em;
-}
-
-/* body-ko (Pretendard Regular 18px) */
+/* body-ko (ABOUT US 한글 본문) */
 .pretendard-body-ko {
     font-family: 'Pretendard', sans-serif;
     font-weight: 400;
     font-style: normal;
     font-size: 18px;
     line-height: 162.5%;
-    letter-spacing: -0.015em;
-}
-
-/* body-en (Roboto Regular 16px) */
-.roboto-body-en {
-    font-family: "Roboto", sans-serif;
-    font-optical-sizing: auto;
-    font-weight: 400;
-    font-style: normal;
-    font-variation-settings: "wdth" 100;
-    font-size: 16px;
-    line-height: 185.7%;
-    letter-spacing: 0em;
-}
-
-/* section-label (Roboto Bold 28px) */
-.roboto-section-label {
-    font-family: "Roboto", sans-serif;
-    font-optical-sizing: auto;
-    font-weight: 700;
-    font-style: normal;
-    font-variation-settings: "wdth" 100;
-    font-size: 28px;
-    line-height: 140%;
-    letter-spacing: -0.01em;
-}
-
-/* ==========================================================================
-   Pretendard Typography Presets (Fixed Values)
-   ========================================================================== */
-
-/* body-kr */
-.pretendard-body-kr {
-    font-family: 'Pretendard', sans-serif;
-    font-weight: 400;
-    font-style: normal;
-    font-size: 18px;
-    line-height: 160%;
     letter-spacing: -0.015em;
 }
 
