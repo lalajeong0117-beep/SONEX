@@ -256,12 +256,153 @@
   transform: scale(1.25);
 }
 
+/* THE OBJECT 섹션 */
+.objectSection {
+  width: 100%;
+  background-color: var(--bg-color);
+}
+
+.objectInner {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: 120px var(--grid-margin) 160px;
+}
+
+.objectHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+  text-align: left;
+}
+
+.objectTitle {
+  margin: 0;
+  color: var(--main-font-color);
+  text-align: left;
+}
+
+.objectSubtitle {
+  margin: 0;
+  color: var(--main-font-color);
+  text-align: left;
+}
+
+.objectGrid {
+  margin-top: 80px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 302px));
+  justify-content: center;
+  gap: var(--grid-gutter);
+}
+
+.objectCard {
+  width: 100%;
+  aspect-ratio: 302 / 277;
+  border-radius: 10px;
+  border: 1px solid #F2F2F2;
+  overflow: hidden;
+}
+
+.objectImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Form Follows Pure Sound 배너 (1920 * 445) */
+.bannerSection {
+  width: 100%;
+  background-color: var(--main-font-color);
+}
+
+.bannerInner {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  min-height: 445px;
+  margin: 0 auto;
+  padding: 64px 320px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 131px;
+}
+
+.bannerText {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 30px;
+  text-align: left;
+}
+
+.bannerTitle {
+  margin: 0;
+  color: var(--bg-color);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.bannerSubtitle {
+  margin: 0;
+  color: var(--bg-color);
+  text-align: left;
+  word-break: keep-all;
+}
+
+.bannerButton {
+  width: 302px;
+  height: 294px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid var(--bg-color);
+  background-color: var(--bg-color);
+  color: var(--main-font-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  text-align: center;
+  white-space: nowrap;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.bannerButton:hover {
+  background-color: transparent;
+  color: var(--bg-color);
+  transform: scale(1.03);
+}
+
+.bannerIcon {
+  display: block;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.bannerButton:hover .bannerIcon {
+  transform: translateX(4px);
+}
+
 @media (max-width: 1919px) {
   .kvSection,
   .detailsInner,
-  .colorInner {
+  .colorInner,
+  .objectInner,
+  .bannerInner {
     padding-left: clamp(32px, 16.667vw, var(--grid-margin));
     padding-right: clamp(32px, 16.667vw, var(--grid-margin));
+  }
+
+  .bannerInner {
+    gap: clamp(40px, 6.823vw, 131px);
+  }
+
+  .bannerTitle {
+    font-size: clamp(32px, 3.333vw, 64px);
   }
 
   .kvTitle {
@@ -278,6 +419,11 @@
 }
 
 @media (max-width: 1024px) {
+  .detailsSection {
+    height: auto;
+    overflow: visible;
+  }
+
   .detailRow,
   .detailRowReverse {
     flex-direction: column;
@@ -302,6 +448,16 @@
   .colorRight {
     width: 100%;
     justify-content: center;
+  }
+
+  .objectGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bannerInner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 48px;
   }
 }
 
@@ -353,5 +509,38 @@
 
   .colorMedia {
     height: 400px;
+  }
+
+  .objectInner {
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+
+  .objectTitle {
+    font-size: 36px;
+  }
+
+  .objectSubtitle {
+    font-size: 18px;
+  }
+
+  .objectGrid {
+    margin-top: 40px;
+    grid-template-columns: 1fr;
+  }
+
+  .bannerTitle {
+    font-size: 36px;
+    white-space: normal;
+  }
+
+  .bannerSubtitle {
+    font-size: 18px;
+  }
+
+  .bannerButton {
+    width: 240px;
+    height: 234px;
+    align-self: center;
   }
 }

@@ -4,16 +4,30 @@ import { NAVIGATION_ITEMS } from '../data/navigation';
 import MegaMenu from './MegaMenu';
 import styles from './Header.module.css';
 
+function isDarkColor(bgColor) {
+  const match = bgColor.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+  if (!match) return null;
+  const alpha = match[4] !== undefined ? parseFloat(match[4]) : 1;
+  if (alpha < 0.1) return null;
+  const r = Number(match[1]);
+  const g = Number(match[2]);
+  const b = Number(match[3]);
+  const luminance = 0.299 * r + 0.587 * g + 0.114 * b;
+  return luminance < 220;
+}
+
 function Header() {
   const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeMenuId, setActiveMenuId] = useState(null);
   const [columnOffsets, setColumnOffsets] = useState([]);
+  const [isHeaderHidden, setIsHeaderHidden] = useState(false);
+  const [isLightHeader, setIsLightHeader] = useState(false);
+  const headerWrapperRef = useRef(null);
   const headerInnerRef = useRef(null);
   const gnbItemRefs = useRef([]);
+  const lastScrollY = useRef(0);
   const location = useLocation();
-  const isLightHeader =
-    location.pathname === '/brand' || location.pathname === '/collection';
 
   const updateColumnOffsets = useCallback(() => {
     const innerEl = headerInnerRef.current;
@@ -40,6 +54,61 @@ function Header() {
       updateColumnOffsets();
     }
   }, [isMegaMenuOpen, updateColumnOffsets]);
+
+  const detectHeaderContrast = useCallback(() => {
+    const wrapperEl = headerWrapperRef.current;
+    const x = Math.floor(window.innerWidth / 2);
+    const y = 50;
+    const elements = document.elementsFromPoint(x, y);
+
+    for (const el of elements) {
+      if (wrapperEl && wrapperEl.contains(el)) continue;
+      const computed = window.getComputedStyle(el);
+
+      if (computed.backgroundImage && computed.backgroundImage !== 'none') {
+        const hasBrightKv =
+          location.pathname === '/' || location.pathname === '/the-sound';
+        setIsLightHeader(!hasBrightKv);
+        return;
+      }
+
+      const dark = isDarkColor(computed.backgroundColor);
+      if (dark !== null) {
+        setIsLightHeader(dark);
+        return;
+      }
+    }
+
+    setIsLightHeader(
+      location.pathname !== '/' && location.pathname !== '/the-sound'
+    );
+  }, [location.pathname]);
+
+  useEffect(() => {
+    lastScrollY.current = window.scrollY;
+    setIsHeaderHidden(false);
+    detectHeaderContrast();
+  }, [location.pathname, detectHeaderContrast]);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentY = window.scrollY;
+
+      if (currentY <= 10 || isMegaMenuOpen || isMobileMenuOpen) {
+        setIsHeaderHidden(false);
+      } else if (currentY > lastScrollY.current + 4) {
+        setIsHeaderHidden(true);
+      } else if (currentY < lastScrollY.current - 4) {
+        setIsHeaderHidden(false);
+      }
+
+      lastScrollY.current = currentY;
+      detectHeaderContrast();
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [isMegaMenuOpen, isMobileMenuOpen, detectHeaderContrast]);
 
   useEffect(() => {
     setIsMegaMenuOpen(false);
@@ -79,7 +148,10 @@ function Header() {
 
   return (
     <div
-      className={styles.headerWrapper}
+      ref={headerWrapperRef}
+      className={`${styles.headerWrapper} ${
+        isHeaderHidden ? styles.headerWrapperHidden : ''
+      }`}
       onMouseLeave={handleCloseMenu}
     >
       <header className={`${styles.header} ${isLightHeader ? styles.headerLight : ''}`}>

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import sec02Image1 from '../../../assets/images/thearchive-sec02-image1.jpg';
@@ -8,9 +9,20 @@ import sec03IvoryRose from '../../../assets/images/thearchive-sec03-ivory-rose.p
 import sec03StoneTaupe from '../../../assets/images/thearchive-sec03-stone-taupe.png';
 import sec03SlateBlue from '../../../assets/images/thearchive-sec03-slate-blue.png';
 import sec03GraphiteBlack from '../../../assets/images/thearchive-sec03-graphite-black.png';
+import sec04Image1 from '../../../assets/images/thearchive-sec04-image1.jpg';
+import sec04Image2 from '../../../assets/images/thearchive-sec04-image2.jpg';
+import sec04Image3 from '../../../assets/images/thearchive-sec04-image3.jpg';
+import sec04Image4 from '../../../assets/images/thearchive-sec04-image4.jpg';
 import styles from './Product.module.css';
 
 gsap.registerPlugin(ScrollTrigger);
+
+const OBJECT_IMAGES = [
+  { src: sec04Image1, alt: 'SONEX Object 1' },
+  { src: sec04Image2, alt: 'SONEX Object 2' },
+  { src: sec04Image3, alt: 'SONEX Object 3' },
+  { src: sec04Image4, alt: 'SONEX Object 4' },
+];
 
 const COLOR_ARCHIVE_ITEMS = [
   { name: 'Ivory Rose', image: sec03IvoryRose },
@@ -50,18 +62,25 @@ function Product() {
   const pageRef = useRef(null);
   const detailsSectionRef = useRef(null);
   const detailsHeaderRef = useRef(null);
+  const detailsListRef = useRef(null);
   const detailRowRefs = useRef([]);
   const [activeColorIndex, setActiveColorIndex] = useState(0);
 
   useEffect(() => {
     const sectionEl = detailsSectionRef.current;
     const headerEl = detailsHeaderRef.current;
+    const listEl = detailsListRef.current;
     const rows = detailRowRefs.current.filter(Boolean);
     if (!sectionEl) return undefined;
 
     const ctx = gsap.context(() => {
-      const masterTl = gsap.timeline({ paused: true });
-      let lastDirection = 0;
+      const masterTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionEl,
+          start: 'top 75%',
+          toggleActions: 'play none none reverse',
+        },
+      });
 
       if (headerEl) {
         masterTl.fromTo(
@@ -70,7 +89,7 @@ function Product() {
           {
             opacity: 1,
             y: 0,
-            duration: 0.75,
+            duration: 0.7,
             stagger: 0.12,
             ease: 'power3.out',
           }
@@ -86,8 +105,8 @@ function Product() {
           masterTl.fromTo(
             imageEl,
             { opacity: 0, x: isReverse ? 32 : -32, scale: 1.04 },
-            { opacity: 1, x: 0, scale: 1, duration: 0.8, ease: 'power3.out' },
-            '-=0.2'
+            { opacity: 1, x: 0, scale: 1, duration: 0.75, ease: 'power3.out' },
+            '-=0.25'
           );
         }
 
@@ -98,37 +117,13 @@ function Product() {
             {
               opacity: 1,
               y: 0,
-              duration: 0.7,
+              duration: 0.65,
               stagger: 0.1,
               ease: 'power3.out',
             },
-            '-=0.55'
+            '-=0.5'
           );
         }
-      });
-
-      ScrollTrigger.create({
-        trigger: sectionEl,
-        start: 'top 80%',
-        end: 'bottom 20%',
-        onEnter: () => {
-          lastDirection = 1;
-          masterTl.play();
-        },
-        onLeaveBack: () => {
-          lastDirection = -1;
-          masterTl.reverse();
-        },
-        onUpdate: (self) => {
-          if (self.direction !== lastDirection) {
-            lastDirection = self.direction;
-            if (self.direction === 1) {
-              masterTl.play();
-            } else if (self.direction === -1) {
-              masterTl.reverse();
-            }
-          }
-        },
       });
     }, pageRef);
 
@@ -156,7 +151,7 @@ function Product() {
             </p>
           </div>
 
-          <div className={styles.detailsList}>
+          <div ref={detailsListRef} className={styles.detailsList}>
             {DETAIL_ITEMS.map((item, index) => (
               <article
                 key={item.alt}
@@ -260,6 +255,66 @@ function Product() {
               ))}
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className={styles.objectSection} aria-labelledby="archive-object-title">
+        <div className={styles.objectInner}>
+          <div className={styles.objectHeader}>
+            <h2 id="archive-object-title" className={`${styles.objectTitle} montserrat-h1`}>
+              THE OBJECT
+            </h2>
+            <p className={`${styles.objectSubtitle} pretendard-acent-body-kr`}>
+              단 하나의 완결된 소장품으로 채워지는 SONEX의 전체 구성을 아카이브합니다.
+            </p>
+          </div>
+
+          <div className={styles.objectGrid}>
+            {OBJECT_IMAGES.map((item) => (
+              <div key={item.alt} className={styles.objectCard}>
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  className={styles.objectImage}
+                  width={302}
+                  height={277}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.bannerSection} aria-labelledby="archive-banner-title">
+        <div className={styles.bannerInner}>
+          <div className={styles.bannerText}>
+            <h2 id="archive-banner-title" className={`${styles.bannerTitle} montserrat-h1`}>
+              Form Follows Pure Sound
+            </h2>
+            <p className={`${styles.bannerSubtitle} pretendard-acent-body-kr`}>
+              정교한 설계의 기록이 완성한 SONEX만의 순수한 울림을 직접 마주하세요.
+            </p>
+          </div>
+
+          <Link to="/the-sound" className={`${styles.bannerButton} roboto-gnb-button`}>
+            <span>DISCOVER THE SOUND</span>
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden="true"
+              className={styles.bannerIcon}
+            >
+              <path
+                d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </Link>
         </div>
       </section>
     </div>

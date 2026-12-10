@@ -1,18 +1,714 @@
 .page {
+  width: 100%;
   min-height: 100vh;
-  padding-top: var(--header-height);
 }
 
-.inner {
+/* Main KV */
+.kvSection {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  height: 100vh;
+  margin: 0 auto;
+  background-image: url('../../../assets/images/thesound-kv.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--grid-margin);
+}
+
+.kvTitle {
+  margin: 0;
+  color: var(--main-font-color);
+  text-align: center;
+  user-select: none;
+}
+
+/* Engineering the Sound 섹션 */
+.engineeringSection {
+  width: 100%;
+  background-color: var(--bg-color);
+}
+
+.engineeringInner {
   width: 100%;
   max-width: var(--layout-max-width);
   margin: 0 auto;
-  padding: clamp(32px, 3.125vw, 60px) var(--layout-padding-x) 48px;
+  padding: 60px var(--grid-margin) 160px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
 }
 
-.title {
-  font-family: var(--font-title);
-  font-weight: 700;
-  font-size: clamp(28px, 2.5vw, 40px);
-  color: var(--color-text);
+.engineeringText {
+  width: 628px;
+  min-height: 223px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+  text-align: left;
+}
+
+.engineeringTitle {
+  margin: 0;
+  color: var(--main-font-color);
+  text-align: left;
+}
+
+.engineeringDesc {
+  margin: 0;
+  color: var(--main-font-color);
+  text-align: left;
+  word-break: keep-all;
+}
+
+.engineeringMedia {
+  width: 100%;
+  max-width: 628px;
+  aspect-ratio: 628 / 420;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.engineeringImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Anatomy of the Sound 섹션 */
+.anatomySection {
+  width: 100%;
+  background-color: var(--bg-color);
+  padding-bottom: 80px;
+  overflow: hidden;
+}
+
+.anatomyHeader {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: 0 var(--grid-margin);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 40px;
+  text-align: right;
+}
+
+.anatomyTitle {
+  margin: 0;
+  color: var(--main-font-color);
+  text-align: right;
+}
+
+.anatomySubtitle {
+  margin: 0;
+  color: var(--main-font-color);
+  text-align: right;
+  word-break: keep-all;
+}
+
+.anatomySliderViewport {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin: 60px auto 0;
+  padding-left: var(--grid-margin);
+  overflow: hidden;
+}
+
+.anatomyTrack {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--grid-gutter);
+  transition: transform 3.2s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.anatomySlide {
+  flex-shrink: 0;
+  height: 573px;
+  overflow: hidden;
+}
+
+.anatomySlideWide {
+  width: 845px;
+}
+
+.anatomySlideRegular {
+  width: 411px;
+}
+
+.anatomyImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.anatomyFooter {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin: 40px auto 0;
+  padding: 0 var(--grid-margin);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.anatomyDesc {
+  margin: 0;
+  max-width: 640px;
+  color: var(--main-font-color);
+  text-align: left;
+  word-break: keep-all;
+}
+
+.anatomyControls {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  flex-shrink: 0;
+}
+
+.anchorButton {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  border: none;
+  background-color: #DDDDDD;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.anchorButton:hover:not(:disabled) {
+  transform: scale(1.05);
+}
+
+.anchorButton:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.anchorIcon {
+  display: block;
+}
+
+/* Full-bleed Sound Banner 섹션 (1920 * 978 / 100vh) */
+.bannerSection {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-color: var(--main-font-color);
+  overflow: hidden;
+}
+
+.bannerSlide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.65s ease;
+}
+
+.bannerSlideActive {
+  opacity: 1;
+  z-index: 1;
+}
+
+.bannerSlideHidden {
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bannerImage {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bannerOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 65%);
+  pointer-events: none;
+}
+
+.bannerInner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--layout-max-width);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 320px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.bannerText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  text-align: left;
+}
+
+.bannerTitle {
+  margin: 0;
+  color: var(--bg-color);
+  text-align: left;
+  word-break: keep-all;
+}
+
+.bannerSubtitle {
+  margin: 0;
+  color: var(--bg-color);
+  text-align: left;
+}
+
+/* Precision in Every Frequency 섹션 */
+.freqSection {
+  width: 100%;
+  background-color: var(--bg-color);
+  padding-top: 160px;
+}
+
+.freqHeader {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: 0 var(--grid-margin);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.freqTitle {
+  margin: 0;
+  color: var(--main-font-color);
+  text-align: center;
+}
+
+.freqSubtitle {
+  margin: 0;
+  color: var(--main-font-color);
+  text-align: center;
+}
+
+.freqTabs {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin: 80px auto 0;
+  padding: 0 var(--grid-margin);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.freqTabBtn {
+  min-width: 213px;
+  height: 57px;
+  padding: 10px 20px;
+  border-radius: 100px;
+  border: 1px solid var(--main-font-color);
+  background-color: transparent;
+  color: var(--main-font-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.freqTabBtn:hover,
+.freqTabBtnActive {
+  background-color: var(--main-font-color);
+  border-color: transparent;
+  color: var(--bg-color);
+}
+
+.freqBox {
+  position: relative;
+  width: 100%;
+  margin-top: 80px;
+  background-color: var(--main-font-color);
+  overflow: hidden;
+}
+
+.freqWaveCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 450px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.freqBoxInner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--layout-max-width);
+  min-height: 660px;
+  margin: 0 auto;
+  padding: 80px var(--grid-margin) 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  text-align: center;
+}
+
+.freqMedia {
+  position: relative;
+  z-index: 2;
+  width: 284px;
+  height: 290px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.freqImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.freqContentText {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.freqContentHeading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.freqContentTitle,
+.freqContentSub,
+.freqContentDesc {
+  margin: 0;
+  color: var(--bg-color);
+  text-align: center;
+  word-break: keep-all;
+}
+
+/* The Art of Tuning 섹션 */
+.tuningSection {
+  width: 100%;
+  background-color: var(--bg-color);
+  padding: 160px 0;
+}
+
+.tuningInner {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: 0 var(--grid-margin);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.tuningLeft {
+  width: 628px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.tuningTextGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.tuningHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.tuningTitle,
+.tuningSubtitle,
+.tuningDesc {
+  margin: 0;
+  color: var(--main-font-color);
+  text-align: left;
+  word-break: keep-all;
+}
+
+.tuningTabs {
+  margin-top: 70px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.tuningTabBtn {
+  padding: 10px 30px;
+  border-radius: 100px;
+  border: 1px solid var(--main-font-color);
+  background-color: transparent;
+  color: var(--main-font-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.tuningTabBtn:hover,
+.tuningTabBtnActive {
+  background-color: var(--main-font-color);
+  border-color: transparent;
+  color: var(--bg-color);
+}
+
+.tuningRight {
+  width: 628px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.tuningChartBox {
+  width: 100%;
+  height: 280px;
+  background-color: #f4f4f4;
+  border: 1px solid #eaeaea;
+  overflow: hidden;
+}
+
+.tuningChartSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tuningChartGrid line {
+  stroke: #e8e8e8;
+  stroke-width: 1;
+}
+
+.tuningCurvePath {
+  fill: none;
+  stroke: var(--main-font-color);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tuningCurveDot {
+  fill: var(--main-font-color);
+}
+
+.tuningChartAxis {
+  margin-top: 12px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--main-font-color);
+}
+
+@media (max-width: 1919px) {
+  .engineeringText {
+    width: auto;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .kvTitle {
+    font-size: clamp(48px, 7.292vw, 140px);
+  }
+
+  .engineeringMedia {
+    max-width: clamp(320px, 32.708vw, 628px);
+  }
+
+  .anatomySlide {
+    height: clamp(320px, 29.844vw, 573px);
+  }
+
+  .anatomySlideWide {
+    width: clamp(320px, 44.01vw, 845px);
+  }
+
+  .anatomySlideRegular {
+    width: clamp(240px, 21.406vw, 411px);
+  }
+
+  .tuningLeft {
+    width: auto;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .tuningRight {
+    width: clamp(320px, 32.708vw, 628px);
+  }
+}
+
+@media (max-width: 1024px) {
+  .kvSection,
+  .engineeringInner,
+  .anatomyHeader,
+  .anatomyFooter,
+  .bannerInner,
+  .freqHeader,
+  .freqTabs,
+  .freqBoxInner,
+  .tuningInner {
+    padding-left: var(--layout-padding-x);
+    padding-right: var(--layout-padding-x);
+  }
+
+  .anatomySliderViewport {
+    padding-left: var(--layout-padding-x);
+  }
+
+  .engineeringInner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+  }
+
+  .engineeringMedia {
+    max-width: 100%;
+  }
+
+  .anatomyFooter {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .tuningInner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 48px;
+  }
+
+  .tuningRight {
+    width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .engineeringTitle,
+  .anatomyTitle {
+    font-size: 36px;
+  }
+
+  .engineeringDesc,
+  .anatomySubtitle {
+    font-size: 18px;
+  }
+
+  .anatomySlide {
+    height: 280px;
+  }
+
+  .anatomySlideWide,
+  .anatomySlideRegular {
+    width: calc(100vw - 48px);
+  }
+
+  .bannerTitle {
+    font-size: 36px;
+  }
+
+  .bannerSubtitle {
+    font-size: 18px;
+  }
+
+  .freqSection {
+    padding-top: 96px;
+  }
+
+  .freqTitle {
+    font-size: 36px;
+  }
+
+  .freqSubtitle {
+    font-size: 18px;
+  }
+
+  .freqTabs {
+    margin-top: 48px;
+    flex-direction: column;
+  }
+
+  .freqTabBtn {
+    width: 100%;
+  }
+
+  .freqBox {
+    margin-top: 48px;
+  }
+
+  .freqBoxInner {
+    padding-top: 56px;
+    padding-bottom: 64px;
+  }
+
+  .tuningSection {
+    padding: 96px 0;
+  }
+
+  .tuningTitle {
+    font-size: 36px;
+  }
+
+  .tuningSubtitle {
+    font-size: 18px;
+  }
+
+  .tuningTabs {
+    margin-top: 40px;
+  }
+
+  .tuningChartBox {
+    height: 220px;
+  }
 }
