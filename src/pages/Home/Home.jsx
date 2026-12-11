@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import heroKvVideo from '../../../assets/images/hero-kv-video.mp4';
 import mainAbout1 from '../../../assets/images/main-about-1.jpg';
 import mainAbout2 from '../../../assets/images/main-about-2.jpg';
 import mainAbout3 from '../../../assets/images/main-about-3.jpg';
@@ -70,6 +71,15 @@ function Home() {
   return (
     <div ref={pageRef} className={styles.page}>
       <section className={styles.kvSection} aria-label="SONEX Main Visual">
+        <video
+          className={styles.kvVideo}
+          src={heroKvVideo}
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-hidden="true"
+        />
         <div className={styles.kvUpper}>
           <div className={styles.kvUpperInner}>
             <h1 className={styles.visualTitleTop}>SONEX</h1>
