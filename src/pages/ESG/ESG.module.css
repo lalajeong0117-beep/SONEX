@@ -1,18 +1,405 @@
 .page {
+  width: 100%;
   min-height: 100vh;
-  padding-top: var(--header-height);
 }
 
-.inner {
+/* Main KV */
+.kvSection {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  height: 100vh;
+  margin: 0 auto;
+  background-color: var(--main-font-color);
+  background-image: url('../../../assets/images/esc-kv.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--grid-margin);
+}
+
+.kvTitle {
+  margin: 0;
+  color: var(--bg-color);
+  text-align: center;
+  user-select: none;
+}
+
+/* ESG Governance & Policies 섹션 */
+.governanceSection {
+  width: 100%;
+  background-color: var(--bg-color);
+  padding: 120px 0 0;
+}
+
+.governanceInner {
   width: 100%;
   max-width: var(--layout-max-width);
   margin: 0 auto;
-  padding: clamp(32px, 3.125vw, 60px) var(--layout-padding-x) 48px;
+  padding: 0 var(--grid-margin);
 }
 
-.title {
-  font-family: var(--font-title);
-  font-weight: 700;
-  font-size: clamp(28px, 2.5vw, 40px);
-  color: var(--color-text);
+.governanceTop {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.governanceText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+  text-align: left;
+}
+
+.governanceTitle,
+.governanceDesc {
+  margin: 0;
+  color: var(--main-font-color);
+  text-align: left;
+  word-break: keep-all;
+}
+
+.governanceMedia {
+  width: 100%;
+  height: 352px;
+  overflow: hidden;
+}
+
+.governanceImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.policyGrid {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.policyCard {
+  position: relative;
+  height: 322px;
+  overflow: hidden;
+}
+
+.policyBg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.policyOverlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.38);
+}
+
+.policyContent {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.policyTop {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.policyIcon {
+  display: block;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.policyHeading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.policyTitle,
+.policySub,
+.policyDesc {
+  margin: 0;
+  color: var(--bg-color);
+  text-align: left;
+  word-break: keep-all;
+}
+
+/* Circular Lifecycle 섹션 */
+.lifecycleSection {
+  width: 100%;
+  background-color: var(--bg-color);
+  padding: 160px 0 0;
+}
+
+.lifecycleInner {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: 0 var(--grid-margin);
+}
+
+.lifecycleTitle {
+  margin: 0;
+  color: var(--main-font-color);
+  text-align: left;
+}
+
+.lifecycleRows {
+  margin-top: 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.lifecycleRow {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  align-items: center;
+}
+
+.lifecycleMedia {
+  grid-column: 1 / span 7;
+  height: 411px;
+  overflow: hidden;
+}
+
+.lifecycleText {
+  grid-column: 9 / span 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  text-align: left;
+}
+
+.lifecycleRowReverse .lifecycleText {
+  grid-column: 1 / span 4;
+  grid-row: 1;
+}
+
+.lifecycleRowReverse .lifecycleMedia {
+  grid-column: 6 / span 7;
+  grid-row: 1;
+}
+
+.lifecycleImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lifecycleRowTitle,
+.lifecycleRowDesc {
+  margin: 0;
+  color: var(--main-font-color);
+  text-align: left;
+  word-break: keep-all;
+}
+
+/* ESG Resources 섹션 */
+.resourcesSection {
+  width: 100%;
+  background-color: var(--bg-color);
+  padding: 160px 0;
+}
+
+.resourcesInner {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: 0 var(--grid-margin);
+}
+
+.resourcesHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  text-align: center;
+}
+
+.resourcesTitle,
+.resourcesSubtitle {
+  margin: 0;
+  color: var(--main-font-color);
+  text-align: center;
+  word-break: keep-all;
+}
+
+.resourcesGrid {
+  margin-top: 120px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.resourceCard {
+  width: 100%;
+  min-height: 180px;
+  padding: 28px 32px;
+  border: 1px solid #d9d9d9;
+  border-radius: 10px;
+  background-color: transparent;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.25s ease;
+}
+
+.resourceCard:hover {
+  border-color: var(--main-font-color);
+}
+
+.resourceCardTop {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.resourceTitle {
+  font-weight: 600;
+  color: var(--main-font-color);
+  text-align: left;
+  word-break: keep-all;
+}
+
+.resourceIcon {
+  display: block;
+  width: 20px;
+  height: 12px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.resourceSub {
+  color: var(--main-font-color);
+  text-align: left;
+  word-break: keep-all;
+}
+
+@media (max-width: 1919px) {
+  .kvSection,
+  .governanceInner,
+  .lifecycleInner,
+  .resourcesInner {
+    padding-left: clamp(32px, 16.667vw, var(--grid-margin));
+    padding-right: clamp(32px, 16.667vw, var(--grid-margin));
+  }
+
+  .kvTitle {
+    font-size: clamp(48px, 7.292vw, 140px);
+  }
+
+  .lifecycleMedia {
+    height: auto;
+    aspect-ratio: 737 / 411;
+  }
+}
+
+@media (max-width: 1024px) {
+  .kvSection,
+  .governanceInner,
+  .lifecycleInner,
+  .resourcesInner {
+    padding-left: var(--layout-padding-x);
+    padding-right: var(--layout-padding-x);
+  }
+
+  .governanceTop {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .policyGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .lifecycleRow {
+    grid-template-columns: 1fr;
+    row-gap: 24px;
+  }
+
+  .lifecycleMedia,
+  .lifecycleText,
+  .lifecycleRowReverse .lifecycleMedia,
+  .lifecycleRowReverse .lifecycleText {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .governanceSection {
+    padding: 80px 0 0;
+  }
+
+  .governanceTitle,
+  .lifecycleTitle {
+    font-size: 36px;
+  }
+
+  .policyCard {
+    height: 280px;
+  }
+
+  .lifecycleSection {
+    padding: 96px 0 0;
+  }
+
+  .lifecycleRows {
+    margin-top: 48px;
+    gap: 48px;
+  }
+
+  .resourcesSection {
+    padding: 96px 0;
+  }
+
+  .resourcesTitle {
+    font-size: 36px;
+  }
+
+  .resourcesSubtitle {
+    font-size: 18px;
+  }
+
+  .resourcesGrid {
+    margin-top: 48px;
+    grid-template-columns: 1fr;
+  }
+
+  .resourceCard {
+    min-height: 150px;
+  }
 }

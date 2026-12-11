@@ -67,7 +67,9 @@ function Header() {
 
       if (computed.backgroundImage && computed.backgroundImage !== 'none') {
         const hasBrightKv =
-          location.pathname === '/' || location.pathname === '/the-sound';
+          location.pathname === '/' ||
+          location.pathname === '/the-sound' ||
+          location.pathname === '/experiences';
         setIsLightHeader(!hasBrightKv);
         return;
       }
@@ -80,7 +82,9 @@ function Header() {
     }
 
     setIsLightHeader(
-      location.pathname !== '/' && location.pathname !== '/the-sound'
+      location.pathname !== '/' &&
+        location.pathname !== '/the-sound' &&
+        location.pathname !== '/experiences'
     );
   }, [location.pathname]);
 

@@ -12,6 +12,17 @@ import sec03Image7 from '../../../assets/images/thesound-sec03-image7.jpg';
 import bannerImage1 from '../../../assets/images/thesound-banner-image1.jpg';
 import bannerImage2 from '../../../assets/images/thesound-banner-image2.jpg';
 import sec05Driver from '../../../assets/images/thesound-sec05-driver.png';
+import sec07Image1 from '../../../assets/images/the sound-sec07-image1.jpg';
+import sec07Image2 from '../../../assets/images/the sound-sec07-image2.jpg';
+import sec07Image2Sub from '../../../assets/images/the sound-sec07-image2-1.jpg';
+import sec07Image3 from '../../../assets/images/the sound-sec07-image3.jpg';
+import sec08Headphone from '../../../assets/images/thesound-sec08-headphone.png';
+import driverIcon from '../../../assets/images/icon/driver-icon.svg';
+import batteryIcon from '../../../assets/images/icon/battery-icon.svg';
+import frequencyIcon from '../../../assets/images/icon/frequency-icon.svg';
+import chargeIcon from '../../../assets/images/icon/charge-icon.svg';
+import bluetoothIcon from '../../../assets/images/icon/bluetooth-icon.svg';
+import scaleIcon from '../../../assets/images/icon/scale-icon.svg';
 import leftAnchorIcon from '../../../assets/images/icon/left- anchor.svg';
 import rightAnchorIcon from '../../../assets/images/icon/right-anchor.svg';
 import styles from './TheSound.module.css';
@@ -135,6 +146,51 @@ const TUNING_TABS = [
 
 const TUNING_XS = [0, 104.6, 209.3, 314, 418.6, 523.3, 628];
 
+const SPECIFICATION_ITEMS = [
+  {
+    id: 'driver',
+    icon: driverIcon,
+    title: 'Driver',
+    subtitle: '40mm 커스텀 다이내믹 드라이버',
+    iconGap: 39,
+  },
+  {
+    id: 'battery',
+    icon: batteryIcon,
+    title: 'Battery Life',
+    subtitle: '최대 50시간 연속 재생 배터리',
+    iconGap: 49,
+  },
+  {
+    id: 'frequency',
+    icon: frequencyIcon,
+    title: 'Frequency Response',
+    subtitle: '4Hz – 40kHz 초광대역 주파수 응답',
+    iconGap: 39,
+  },
+  {
+    id: 'charging',
+    icon: chargeIcon,
+    title: 'Charging Port',
+    subtitle: 'USB-C 고속 충전 및 10분 급속 충전',
+    iconGap: 39,
+  },
+  {
+    id: 'bluetooth',
+    icon: bluetoothIcon,
+    title: 'Bluetooth',
+    subtitle: '블루투스 5.4 및 무손실 코덱 지원',
+    iconGap: 39,
+  },
+  {
+    id: 'weight',
+    icon: scaleIcon,
+    title: 'Weight',
+    subtitle: '장시간 착용이 편한 245g 초경량 무게',
+    iconGap: 39,
+  },
+];
+
 function buildTuningCurvePath(ys) {
   const pts = TUNING_XS.map((x, i) => ({ x, y: ys[i] }));
   let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
@@ -163,6 +219,11 @@ function TheSound() {
   const anatomyHeaderRef = useRef(null);
   const anatomyFooterRef = useRef(null);
   const bannerSectionRef = useRef(null);
+  const signalHeaderRef = useRef(null);
+  const signalRowRefs = useRef([]);
+  const specSectionRef = useRef(null);
+  const specContentRef = useRef(null);
+  const specMediaRef = useRef(null);
   const waveCanvasRef = useRef(null);
   const waveParamsRef = useRef({ ...WAVE_PRESETS[0] });
   const tuningPathRef = useRef(null);
@@ -283,6 +344,67 @@ function TheSound() {
             }
           },
         });
+      }
+
+      if (signalHeaderRef.current) {
+        gsap.fromTo(
+          signalHeaderRef.current.children,
+          { opacity: 0, y: 28 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.85,
+            stagger: 0.12,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: signalHeaderRef.current,
+              start: 'top 82%',
+              toggleActions: 'play none none reverse',
+            },
+          }
+        );
+      }
+
+      signalRowRefs.current.forEach((rowEl) => {
+        if (!rowEl) return;
+        gsap.fromTo(
+          rowEl,
+          { opacity: 0, y: 36 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.9,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: rowEl,
+              start: 'top 82%',
+              toggleActions: 'play none none reverse',
+            },
+          }
+        );
+      });
+
+      if (specSectionRef.current && specContentRef.current && specMediaRef.current) {
+        const specTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: specSectionRef.current,
+            start: 'top 78%',
+            toggleActions: 'play none none reverse',
+          },
+        });
+
+        specTl
+          .fromTo(
+            specContentRef.current,
+            { opacity: 0, y: 28 },
+            { opacity: 1, y: 0, duration: 0.85, ease: 'power3.out' }
+          )
+          .fromTo(
+            specMediaRef.current,
+            { opacity: 0, y: 36 },
+            { opacity: 1, y: 0, duration: 0.95, ease: 'power3.out' },
+            '-=0.55'
+          );
       }
     }, pageRef);
 
@@ -750,6 +872,181 @@ function TheSound() {
               <span>MID</span>
               <span>HIGH</span>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.signalSection} aria-labelledby="sound-signal-title">
+        <div className={styles.signalInner}>
+          <div ref={signalHeaderRef} className={styles.signalHeader}>
+            <h2 id="sound-signal-title" className={`${styles.signalTitle} montserrat-h1`}>
+              Pure Signal Architecture
+            </h2>
+            <p className={`${styles.signalSubtitle} pretendard-acent-body-kr`}>
+              원음의 손실 없는 순수한 전달
+            </p>
+          </div>
+
+          <div className={styles.signalRows}>
+            <div
+              ref={(el) => {
+                signalRowRefs.current[0] = el;
+              }}
+              className={`${styles.signalRow} ${styles.signalRowFirst}`}
+            >
+              <div className={styles.signalMediaSingleTall}>
+                <img
+                  src={sec07Image1}
+                  alt="40 mm custom bio-cellulose driver"
+                  className={styles.signalImage}
+                  width={628}
+                  height={889}
+                />
+              </div>
+
+              <div className={styles.signalText}>
+                <div className={styles.signalTextHeader}>
+                  <p className={styles.signalMetric}>
+                    <span className={styles.signalMetricStrong}>40</span>{' '}
+                    <span className={styles.signalMetricUnit}>mm</span>
+                  </p>
+                  <p className={`${styles.signalTextSub} pretendard-acent-body-kr`}>
+                    커스텀 바이오 셀룰로오스 드라이버
+                  </p>
+                </div>
+                <p className={`${styles.signalTextDesc} pretendard-body-kr`}>
+                  초경량 바이오 셀룰로오스 진동판은 불필요한 잔향을 억제하고 미세한 소리의 입자까지 정교하게 포착합니다. 저음역대의 깊이 있는 울림부터 고음역대의 투명한 선명함까지 왜곡 없이 균형 잡힌 사운드를 구현합니다. 원음이 지닌 본연의 질감과 공간감을 손실 없이 그대로 전달합니다.
+                </p>
+              </div>
+            </div>
+
+            <div
+              ref={(el) => {
+                signalRowRefs.current[1] = el;
+              }}
+              className={`${styles.signalRow} ${styles.signalRowSecond}`}
+            >
+              <div className={styles.signalText}>
+                <div className={styles.signalTextHeader}>
+                  <p className={styles.signalMetric}>
+                    <span className={styles.signalMetricStrong}>24-bit</span>{' '}
+                    <span className={styles.signalMetricUnit}>/ 96kHz</span>
+                  </p>
+                  <p className={`${styles.signalTextSub} pretendard-acent-body-kr`}>
+                    초고해상도 무손실 오디오 전송
+                  </p>
+                </div>
+                <p className={`${styles.signalTextDesc} pretendard-body-kr`}>
+                  고대역폭 무선 전송 프로토콜을 통해 스튜디오 마스터링 수준의 고해상도 음원을 압축 손실 없이 온전히 전달합니다. 일반 스트리밍에서는 놓치기 쉬운 섬세한 배음과 깊은 공간의 여운까지 정밀하게 복원합니다. 언제 어디서나 아티스트가 녹음실에서 마주한 순수한 원음의 감동을 경험할 수 있습니다.
+                </p>
+              </div>
+
+              <div className={styles.signalMediaPair}>
+                <div className={styles.signalMediaPairItem}>
+                  <img
+                    src={sec07Image2}
+                    alt="SONEX lossless audio detail"
+                    className={styles.signalImage}
+                    width={302}
+                    height={584}
+                  />
+                </div>
+                <div className={styles.signalMediaPairItem}>
+                  <img
+                    src={sec07Image2Sub}
+                    alt="SONEX studio listening experience"
+                    className={styles.signalImage}
+                    width={302}
+                    height={584}
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div
+              ref={(el) => {
+                signalRowRefs.current[2] = el;
+              }}
+              className={`${styles.signalRow} ${styles.signalRowThird}`}
+            >
+              <div className={styles.signalMediaSingleWide}>
+                <img
+                  src={sec07Image3}
+                  alt="SONEX ultra-low harmonic distortion design"
+                  className={styles.signalImage}
+                  width={628}
+                  height={419}
+                />
+              </div>
+
+              <div className={styles.signalText}>
+                <div className={styles.signalTextHeader}>
+                  <p className={styles.signalMetric}>
+                    <span className={styles.signalMetricUnit}>&lt;</span>{' '}
+                    <span className={styles.signalMetricStrong}>0.05</span>{' '}
+                    <span className={styles.signalMetricUnit}>%</span>
+                  </p>
+                  <p className={`${styles.signalTextSub} pretendard-acent-body-kr`}>
+                    전 음역대 초저왜곡 하모닉 설계
+                  </p>
+                </div>
+                <p className={`${styles.signalTextDesc} pretendard-body-kr`}>
+                  전 주파수 대역에 걸쳐 총고조파 왜곡률을 0.05% 미만으로 정밀하게 제어하여 신호의 변형을 극소화합니다. 볼륨을 높여도 소리가 뭉개지거나 거칠어지지 않고, 모든 음역대가 맑고 단단한 윤곽을 유지합니다. 불필요한 착색을 덜어낸 순수한 음향 밸런스로 원음 본연의 투명함을 선사합니다.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        ref={specSectionRef}
+        className={styles.specSection}
+        aria-labelledby="sound-spec-title"
+      >
+        <div className={styles.specInner}>
+          <div ref={specContentRef} className={styles.specContent}>
+            <h2 id="sound-spec-title" className={`${styles.specTitle} montserrat-h1`}>
+              Our Specifications
+            </h2>
+
+            <div className={styles.specGrid}>
+              {SPECIFICATION_ITEMS.map((item) => (
+                <div
+                  key={item.id}
+                  className={styles.specItem}
+                  style={{ '--spec-icon-gap': `${item.iconGap}px` }}
+                >
+                  <div className={styles.specIconBox} aria-hidden="true">
+                    <img
+                      src={item.icon}
+                      alt=""
+                      className={styles.specIcon}
+                      width={36}
+                      height={36}
+                    />
+                  </div>
+                  <div className={styles.specItemText}>
+                    <h3 className={`${styles.specItemTitle} roboto-spec-title`}>
+                      {item.title}
+                    </h3>
+                    <p className={`${styles.specItemSub} pretendard-body-kr`}>
+                      {item.subtitle}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div ref={specMediaRef} className={styles.specMedia}>
+            <img
+              src={sec08Headphone}
+              alt="SONEX headphone specifications"
+              className={styles.specImage}
+              width={411}
+              height={665}
+            />
           </div>
         </div>
       </section>

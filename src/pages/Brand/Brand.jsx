@@ -91,6 +91,9 @@ function Brand() {
   const pageRef = useRef(null);
   const storySectionRef = useRef(null);
   const heritageThumbRef = useRef(null);
+  const designSectionRef = useRef(null);
+  const designTitleRef = useRef(null);
+  const designCardRefs = useRef([]);
   const quoteSectionRef = useRef(null);
   const quoteEnRef = useRef(null);
   const quoteKoRef = useRef(null);
@@ -141,6 +144,89 @@ function Brand() {
           }
         );
       });
+
+      const designSection = designSectionRef.current;
+      const designTitle = designTitleRef.current;
+      const designCards = designCardRefs.current.filter(Boolean);
+
+      if (designSection && designTitle && designCards.length > 0) {
+        const designImages = designCards.map((card) =>
+          card.querySelector(`.${styles.designImage}`)
+        );
+        const designDividers = designCards.map((card) =>
+          card.querySelector(`.${styles.designDivider}`)
+        );
+        const designTexts = designCards.map((card) =>
+          card.querySelector(`.${styles.designCardText}`)
+        );
+
+        gsap.set(designTitle, { opacity: 0, y: 28 });
+        gsap.set(designCards, { opacity: 0, y: 28 });
+        gsap.set(designImages, { scale: 1.08 });
+        gsap.set(designDividers, { scaleX: 0, transformOrigin: 'left center' });
+        gsap.set(designTexts, { opacity: 0, y: 18 });
+
+        const designTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: designSection,
+            start: 'top top',
+            end: '+=600',
+            pin: true,
+            anticipatePin: 1,
+            toggleActions: 'play none none reverse',
+          },
+        });
+
+        designTl
+          .to(designTitle, {
+            opacity: 1,
+            y: 0,
+            duration: 0.7,
+            ease: 'power3.out',
+          })
+          .to(
+            designCards,
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.75,
+              stagger: 0.16,
+              ease: 'power3.out',
+            },
+            '-=0.35'
+          )
+          .to(
+            designImages,
+            {
+              scale: 1,
+              duration: 0.9,
+              stagger: 0.16,
+              ease: 'power2.out',
+            },
+            '<'
+          )
+          .to(
+            designDividers,
+            {
+              scaleX: 1,
+              duration: 0.65,
+              stagger: 0.16,
+              ease: 'power2.out',
+            },
+            '-=0.65'
+          )
+          .to(
+            designTexts,
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.6,
+              stagger: 0.16,
+              ease: 'power2.out',
+            },
+            '-=0.45'
+          );
+      }
 
       if (quoteSection && quoteEn && quoteKo && quoteAuthor) {
         gsap.set([quoteEn, quoteKo, quoteAuthor], { opacity: 0, y: 36 });
@@ -344,15 +430,29 @@ function Brand() {
         </div>
       </section>
 
-      <section className={styles.designSection} aria-labelledby="brand-design-title">
+      <section
+        ref={designSectionRef}
+        className={styles.designSection}
+        aria-labelledby="brand-design-title"
+      >
         <div className={styles.designInner}>
-          <h2 id="brand-design-title" className={`${styles.designTitle} montserrat-h1`}>
+          <h2
+            ref={designTitleRef}
+            id="brand-design-title"
+            className={`${styles.designTitle} montserrat-h1`}
+          >
             Behind the Design
           </h2>
 
           <div className={styles.designGrid}>
-            {DESIGN_CARDS.map((card) => (
-              <article key={card.title} className={styles.designCard}>
+            {DESIGN_CARDS.map((card, index) => (
+              <article
+                key={card.title}
+                ref={(el) => {
+                  designCardRefs.current[index] = el;
+                }}
+                className={styles.designCard}
+              >
                 <div className={styles.designImageWrap}>
                   <img
                     src={card.image}
