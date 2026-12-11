@@ -249,7 +249,8 @@
 
 /* Precision in Every Curve 섹션 (1920 * 100vh) */
 .foldSection {
-  position: relative;
+  position: sticky;
+  top: 0;
   width: 100%;
   height: 100vh;
   background-color: var(--main-font-color);
@@ -294,6 +295,7 @@
   align-items: center;
   gap: 109px;
   transition: opacity 0.45s ease, transform 0.45s ease;
+  will-change: opacity, transform;
 }
 
 .foldSlideReversed {
@@ -534,6 +536,13 @@
 
 .contactCircleBtn:hover .contactCircleIcon {
   filter: none;
+}
+
+/* Fold 스크롤 핀 래퍼 */
+.foldPinWrap {
+  position: relative;
+  width: 100%;
+  height: calc(100vh + 900px);
 }
 
 @media (max-width: 1919px) {

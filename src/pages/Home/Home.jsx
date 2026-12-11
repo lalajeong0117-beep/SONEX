@@ -33,6 +33,8 @@ const PRODUCT_ITEMS = [
 function Home() {
   const pageRef = useRef(null);
   const foldSectionRef = useRef(null);
+  const foldFirstRef = useRef(null);
+  const foldSecondRef = useRef(null);
   const [activeProductIndex, setActiveProductIndex] = useState(0);
   const [activeFoldStep, setActiveFoldStep] = useState(0);
   const activeProduct = PRODUCT_ITEMS[activeProductIndex];
@@ -45,6 +47,8 @@ function Home() {
       container: pageRef.current,
       foldSection: foldSectionRef.current,
       onFoldStepChange: setActiveFoldStep,
+      foldFirst: foldFirstRef.current,
+      foldSecond: foldSecondRef.current,
     });
     return cleanup;
   }, []);
@@ -210,82 +214,81 @@ function Home() {
         </div>
       </section>
 
-      <section
-        ref={foldSectionRef}
-        className={styles.foldSection}
-        aria-labelledby="home-fold-title"
-      >
-        <div className={styles.foldBgText} aria-hidden="true">
-          BEST
-          <br />
-          QUALITY
-        </div>
-
-        <div className={styles.foldInner}>
-          <div
-            className={`${styles.foldSlide} ${
-              activeFoldStep === 0 ? styles.foldSlideActive : styles.foldSlideHidden
-            }`}
-            aria-hidden={activeFoldStep !== 0}
-          >
-            <div className={styles.foldMedia}>
-              <img
-                src={mainIvoryFold}
-                alt="SONEX folding architecture detail"
-                className={styles.foldImage}
-              />
-            </div>
-
-            <div className={styles.foldContent}>
-              <h2 id="home-fold-title" className={`${styles.foldTitle} montserrat-h1`}>
-                Precision in
-                <br />
-                Every Curve
-              </h2>
-              <p className={`${styles.foldDesc} pretendard-body-kr`}>
-                불필요한 유격 없이 하나의 선으로 맞물리는 폴딩 아키텍처. 착용 시에는 머리를
-                감싸는 최적의 장력을 유지하고, 접었을 때는 가장 콤팩트한 부피로 수납되는
-                인체공학적 설계를 구현했습니다.
-              </p>
-            </div>
+      <div ref={foldSectionRef} className={styles.foldPinWrap}>
+        <section
+          className={styles.foldSection}
+          aria-labelledby="home-fold-title"
+        >
+          <div className={styles.foldBgText} aria-hidden="true">
+            BEST
+            <br />
+            QUALITY
           </div>
 
-          <div
-            className={`${styles.foldSlide} ${styles.foldSlideReversed} ${
-              activeFoldStep === 1 ? styles.foldSlideActive : styles.foldSlideHidden
-            }`}
-            aria-hidden={activeFoldStep !== 1}
-          >
-            <div className={styles.foldContent}>
-              <h2 className={`${styles.foldTitle} montserrat-h1`}>
-                The Heart of
-                <br />
-                Sound
-              </h2>
-              <p className={`${styles.foldDesc} pretendard-body-kr`}>
-                모든 소리의 중심에는 정교하게 설계된 드라이버가 있습니다. SONEX는 진동판과
-                내부 음향 구조를 세밀하게 조율하여 작은 소리까지 섬세하게 표현하고,
-                선명한 고음부터 깊은 저음까지 균형 잡힌 사운드를 구현합니다.
-              </p>
-              <Link
-                to="/the-sound"
-                className={`${styles.foldButton} roboto-gnb-button`}
-                tabIndex={activeFoldStep === 1 ? 0 : -1}
-              >
-                Explore The Sound
-              </Link>
+          <div className={styles.foldInner}>
+            <div
+              ref={foldFirstRef}
+              className={`${styles.foldSlide}`}
+              aria-hidden={activeFoldStep !== 0}
+            >
+              <div className={styles.foldMedia}>
+                <img
+                  src={mainIvoryFold}
+                  alt="SONEX folding architecture detail"
+                  className={styles.foldImage}
+                />
+              </div>
+
+              <div className={styles.foldContent}>
+                <h2 id="home-fold-title" className={`${styles.foldTitle} montserrat-h1`}>
+                  Precision in
+                  <br />
+                  Every Curve
+                </h2>
+                <p className={`${styles.foldDesc} pretendard-body-kr`}>
+                  불필요한 유격 없이 하나의 선으로 맞물리는 폴딩 아키텍처. 착용 시에는 머리를
+                  감싸는 최적의 장력을 유지하고, 접었을 때는 가장 콤팩트한 부피로 수납되는
+                  인체공학적 설계를 구현했습니다.
+                </p>
+              </div>
             </div>
 
-            <div className={styles.foldMedia}>
-              <img
-                src={mainSonexDriver}
-                alt="SONEX acoustic driver unit"
-                className={styles.foldDriverImage}
-              />
+            <div
+              className={`${styles.foldSlide} ${styles.foldSlideReversed}`}
+              aria-hidden={activeFoldStep !== 1}
+              ref={foldSecondRef}
+            >
+              <div className={styles.foldContent}>
+                <h2 className={`${styles.foldTitle} montserrat-h1`}>
+                  The Heart of
+                  <br />
+                  Sound
+                </h2>
+                <p className={`${styles.foldDesc} pretendard-body-kr`}>
+                  모든 소리의 중심에는 정교하게 설계된 드라이버가 있습니다. SONEX는 진동판과
+                  내부 음향 구조를 세밀하게 조율하여 작은 소리까지 섬세하게 표현하고,
+                  선명한 고음부터 깊은 저음까지 균형 잡힌 사운드를 구현합니다.
+                </p>
+                <Link
+                  to="/the-sound"
+                  className={`${styles.foldButton} roboto-gnb-button`}
+                  tabIndex={activeFoldStep === 1 ? 0 : -1}
+                >
+                  Explore The Sound
+                </Link>
+              </div>
+
+              <div className={styles.foldMedia}>
+                <img
+                  src={mainSonexDriver}
+                  alt="SONEX acoustic driver unit"
+                  className={styles.foldDriverImage}
+                />
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <section className={styles.contactSection} aria-labelledby="home-contact-title">
         <div className={styles.contactInner}>

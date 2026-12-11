@@ -1,7 +1,4 @@
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
 
 /**
  * Home 페이지 GSAP ScrollTrigger 애니메이션 초기화.
@@ -10,33 +7,48 @@ gsap.registerPlugin(ScrollTrigger);
 export function initHomeAnimations({
   container,
   foldSection,
+  foldFirst,
+  foldSecond,
   onFoldStepChange,
 }) {
-  if (!container || !foldSection || !onFoldStepChange) {
+  if (!container || !foldSection || !foldFirst || !foldSecond || !onFoldStepChange) {
     return () => {};
   }
 
-  let currentStep = 0;
+  gsap.set(foldFirst, { opacity: 1, y: 0, pointerEvents: 'auto', visibility: 'visible' });
+  gsap.set(foldSecond, { opacity: 0, y: 36, pointerEvents: 'none', visibility: 'visible' });
 
-  const updateStepByProgress = (progress) => {
-    const nextStep = progress >= 0.5 ? 1 : 0;
-    if (nextStep !== currentStep) {
-      currentStep = nextStep;
-      onFoldStepChange(nextStep);
-    }
+  const clamp = (value) => Math.max(0, Math.min(1, value));
+
+  const updateFold = () => {
+    const rect = foldSection.getBoundingClientRect();
+    const pinDistance = 900;
+    const progress = clamp(-rect.top / pinDistance);
+
+    const firstOpacity = 1 - clamp((progress - 0.18) / 0.38);
+    const secondOpacity = clamp((progress - 0.38) / 0.42);
+
+    gsap.set(foldFirst, {
+      opacity: firstOpacity,
+      y: -24 * (1 - firstOpacity),
+      pointerEvents: secondOpacity < 0.5 ? 'auto' : 'none',
+    });
+
+    gsap.set(foldSecond, {
+      opacity: secondOpacity,
+      y: 36 * (1 - secondOpacity),
+      pointerEvents: secondOpacity > 0.5 ? 'auto' : 'none',
+    });
+
+    onFoldStepChange(secondOpacity > 0.5 ? 1 : 0);
   };
 
-  const ctx = gsap.context(() => {
-    ScrollTrigger.create({
-      trigger: foldSection,
-      start: 'top top',
-      end: '+=900',
-      pin: true,
-      anticipatePin: 1,
-      scrub: true,
-      onUpdate: (self) => updateStepByProgress(self.progress),
-    });
-  }, container);
+  window.addEventListener('scroll', updateFold, { passive: true });
+  window.addEventListener('resize', updateFold);
+  updateFold();
 
-  return () => ctx.revert();
+  return () => {
+    window.removeEventListener('scroll', updateFold);
+    window.removeEventListener('resize', updateFold);
+  };
 }
