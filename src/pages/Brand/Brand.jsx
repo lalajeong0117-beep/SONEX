@@ -170,7 +170,7 @@ function Brand() {
           scrollTrigger: {
             trigger: designSection,
             start: 'top top',
-            end: '+=600',
+            end: '+=1200',
             pin: true,
             anticipatePin: 1,
             toggleActions: 'play none none reverse',
@@ -181,7 +181,7 @@ function Brand() {
           .to(designTitle, {
             opacity: 1,
             y: 0,
-            duration: 0.7,
+            duration: 1.8,
             ease: 'power3.out',
           })
           .to(
@@ -189,18 +189,18 @@ function Brand() {
             {
               opacity: 1,
               y: 0,
-              duration: 0.75,
-              stagger: 0.16,
+              duration: 2,
+              stagger: 0.32,
               ease: 'power3.out',
             },
-            '-=0.35'
+            '-=0.8'
           )
           .to(
             designImages,
             {
               scale: 1,
-              duration: 0.9,
-              stagger: 0.16,
+              duration: 2.2,
+              stagger: 0.32,
               ease: 'power2.out',
             },
             '<'
@@ -209,22 +209,22 @@ function Brand() {
             designDividers,
             {
               scaleX: 1,
-              duration: 0.65,
-              stagger: 0.16,
+              duration: 1.6,
+              stagger: 0.32,
               ease: 'power2.out',
             },
-            '-=0.65'
+            '-=1.1'
           )
           .to(
             designTexts,
             {
               opacity: 1,
               y: 0,
-              duration: 0.6,
-              stagger: 0.16,
+              duration: 1.5,
+              stagger: 0.32,
               ease: 'power2.out',
             },
-            '-=0.45'
+            '-=1'
           );
       }
 

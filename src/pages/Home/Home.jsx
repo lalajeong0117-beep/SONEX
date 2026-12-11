@@ -34,7 +34,6 @@ function Home() {
   const pageRef = useRef(null);
   const foldSectionRef = useRef(null);
   const [activeProductIndex, setActiveProductIndex] = useState(0);
-  const [slideDirection, setSlideDirection] = useState(null);
   const [activeFoldStep, setActiveFoldStep] = useState(0);
   const activeProduct = PRODUCT_ITEMS[activeProductIndex];
   const prevProduct =
@@ -51,20 +50,17 @@ function Home() {
   }, []);
 
   const handlePrevProduct = () => {
-    setSlideDirection('prev');
     setActiveProductIndex(
       (prev) => (prev - 1 + PRODUCT_ITEMS.length) % PRODUCT_ITEMS.length
     );
   };
 
   const handleNextProduct = () => {
-    setSlideDirection('next');
     setActiveProductIndex((prev) => (prev + 1) % PRODUCT_ITEMS.length);
   };
 
   const handleSelectProduct = (index) => {
     if (index === activeProductIndex) return;
-    setSlideDirection(index > activeProductIndex ? 'next' : 'prev');
     setActiveProductIndex(index);
   };
 
@@ -80,11 +76,6 @@ function Home() {
           playsInline
           aria-hidden="true"
         />
-        <div className={styles.kvUpper}>
-          <div className={styles.kvUpperInner}>
-            <h1 className={styles.visualTitleTop}>SONEX</h1>
-          </div>
-        </div>
       </section>
 
       <section className={styles.aboutSection} aria-labelledby="home-about-title">
@@ -167,12 +158,7 @@ function Home() {
                 key={`${activeProduct.name}-${activeProductIndex}`}
                 src={activeProduct.image}
                 alt={`SONEX ${activeProduct.name}`}
-                className={`${styles.productImage} ${slideDirection === 'prev'
-                    ? styles.productImageFromLeft
-                    : slideDirection === 'next'
-                      ? styles.productImageFromRight
-                      : ''
-                  }`}
+                className={`${styles.productImage} ${styles.productImageFadeUp}`}
                 width={411}
                 height={600}
               />

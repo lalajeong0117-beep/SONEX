@@ -25,36 +25,6 @@
   pointer-events: none;
 }
 
-/* 상단 영역: 좌측 상단 인용문 + 우측 상단 솔리드 SONEX */
-.kvUpper {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-}
-
-.kvUpperInner {
-  position: relative;
-  width: 100%;
-  max-width: var(--layout-max-width);
-  margin: 0 auto;
-  padding: 91px var(--layout-padding-x) 0;
-  display: flex;
-  justify-content: flex-end;
-  align-items: flex-start;
-}
-
-.visualTitleTop {
-  margin: 56px 0 0;
-  font-family: var(--font-title);
-  font-weight: 700;
-  font-size: 300px;
-  line-height: 0.725;
-  letter-spacing: 0.03em;
-  color: #000000;
-  user-select: none;
-  white-space: nowrap;
-}
-
 /* ABOUT US 섹션 (메인 KV 하단으로부터 80px, 좌 295px / 우 296px 여백, 사진 하단 아래 OUR PRODUCT까지 120px) */
 .aboutSection {
   width: 100%;
@@ -231,33 +201,20 @@
   object-fit: contain;
 }
 
-.productImageFromLeft {
-  animation: productSlideFromLeft 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.productImageFadeUp {
+  animation: productFadeUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.productImageFromRight {
-  animation: productSlideFromRight 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-@keyframes productSlideFromLeft {
+@keyframes productFadeUp {
   from {
-    opacity: 0.4;
-    transform: translateX(-220px) scale(0.45);
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+    filter: blur(2px);
   }
   to {
     opacity: 1;
-    transform: translateX(0) scale(1);
-  }
-}
-
-@keyframes productSlideFromRight {
-  from {
-    opacity: 0.4;
-    transform: translateX(220px) scale(0.45);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0) scale(1);
+    transform: translateY(0) scale(1);
+    filter: blur(0);
   }
 }
 
@@ -635,15 +592,6 @@
 
 /* 1920px 미만 데스크톱 / 노트북 비례 반응형 */
 @media (max-width: 1760px) {
-  .kvUpperInner {
-    padding-top: clamp(48px, 4.74vw, 91px);
-  }
-
-  .visualTitleTop {
-    margin-top: clamp(24px, 2.917vw, 56px);
-    font-size: clamp(120px, 15.625vw, 300px);
-  }
-
   .aboutGallery {
     margin-top: 50px;
   }
@@ -760,14 +708,6 @@
 
   .visualTitleTop {
     font-size: clamp(68px, 20vw, 112px);
-  }
-
-  .aboutTextKo,
-  .aboutTextEn,
-  .productDesc {
-    font-size: var(--font-size-body);
-    white-space: normal;
-    word-break: keep-all;
   }
 
   .aboutSection {

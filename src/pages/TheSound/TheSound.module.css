@@ -127,7 +127,7 @@
   display: flex;
   align-items: flex-start;
   gap: var(--grid-gutter);
-  transition: transform 3.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 4.8s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
