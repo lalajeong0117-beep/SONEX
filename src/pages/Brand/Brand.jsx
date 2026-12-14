@@ -106,6 +106,9 @@ function Brand() {
   const valuePathRefs = useRef([]);
   const valueDotRefs = useRef([]);
   const valueLabelRefs = useRef([]);
+  const resonanceTitleRef = useRef(null);
+  const resonanceDescRef = useRef(null);
+  const resonanceCardRefs = useRef([]);
   const [activeStoryIndex, setActiveStoryIndex] = useState(0);
   const [activeSwatchIndex, setActiveSwatchIndex] = useState(0);
 
@@ -178,15 +181,22 @@ function Brand() {
         gsap.set(designDividers, { scaleX: 0, transformOrigin: 'left center' });
         gsap.set(designTexts, { opacity: 0, y: 18 });
 
+        const isDesktopPin = window.innerWidth >= 768;
         const designTl = gsap.timeline({
-          scrollTrigger: {
-            trigger: designSection,
-            start: 'top top',
-            end: '+=1200',
-            pin: true,
-            anticipatePin: 1,
-            toggleActions: 'play none none reverse',
-          },
+          scrollTrigger: isDesktopPin
+            ? {
+                trigger: designSection,
+                start: 'top top',
+                end: '+=1200',
+                pin: true,
+                anticipatePin: 1,
+                toggleActions: 'play none none reverse',
+              }
+            : {
+                trigger: designSection,
+                start: 'top 78%',
+                once: true,
+              },
         });
 
         designTl
@@ -243,15 +253,22 @@ function Brand() {
       if (quoteSection && quoteEn && quoteKo && quoteAuthor) {
         gsap.set([quoteEn, quoteKo, quoteAuthor], { opacity: 0, y: 36 });
 
+        const isDesktopPin = window.innerWidth >= 768;
         const quoteTl = gsap.timeline({
-          scrollTrigger: {
-            trigger: quoteSection,
-            start: 'top top',
-            end: '+=500',
-            pin: true,
-            anticipatePin: 1,
-            toggleActions: 'play none none reverse',
-          },
+          scrollTrigger: isDesktopPin
+            ? {
+                trigger: quoteSection,
+                start: 'top top',
+                end: '+=500',
+                pin: true,
+                anticipatePin: 1,
+                toggleActions: 'play none none reverse',
+              }
+            : {
+                trigger: quoteSection,
+                start: 'top 78%',
+                once: true,
+              },
         });
 
         quoteTl
@@ -287,66 +304,150 @@ function Brand() {
         dots.every(Boolean) &&
         labels.every(Boolean)
       ) {
-        const pathLengths = paths.map((pathEl) => pathEl.getTotalLength());
+        const resonanceHeaderTargets = [
+          resonanceTitleRef.current,
+          resonanceDescRef.current,
+        ].filter(Boolean);
+        const resonanceCards = resonanceCardRefs.current.filter(Boolean);
 
-        paths.forEach((pathEl, index) => {
-          const len = pathLengths[index];
-          gsap.set(pathEl, {
-            strokeDasharray: len,
-            strokeDashoffset: len,
+        mm.add('(min-width: 1280px)', () => {
+          const pathLengths = paths.map((pathEl) => pathEl.getTotalLength());
+
+          paths.forEach((pathEl, index) => {
+            const len = pathLengths[index];
+            gsap.set(pathEl, {
+              strokeDasharray: len,
+              strokeDashoffset: len,
+            });
+            const startPt = pathEl.getPointAtLength(0);
+            gsap.set(dots[index], {
+              attr: { cx: startPt.x, cy: startPt.y },
+              opacity: 0,
+            });
           });
-          const startPt = pathEl.getPointAtLength(0);
-          gsap.set(dots[index], {
-            attr: { cx: startPt.x, cy: startPt.y },
-            opacity: 0,
+
+          gsap.set(labels, { opacity: 0, y: 24 });
+          if (resonanceHeaderTargets.length > 0) {
+            gsap.set(resonanceHeaderTargets, { opacity: 0, y: 28 });
+          }
+          if (resonanceCards.length > 0) {
+            gsap.set(resonanceCards, { opacity: 0, y: 28 });
+          }
+
+          const valueTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: valueSection,
+              start: 'top 40%',
+              once: true,
+            },
           });
-        });
 
-        gsap.set(labels, { opacity: 0, y: 24 });
+          [0, 1, 2].forEach((index) => {
+            const pathEl = paths[index];
+            const dotEl = dots[index];
+            const labelEl = labels[index];
+            const len = pathLengths[index];
+            const state = { progress: 0 };
+            const stepStart = index * 0.7;
 
-        const valueTl = gsap.timeline({
-          scrollTrigger: {
-            trigger: valueSection,
-            start: 'top 40%',
-            once: true,
-          },
-        });
-
-        [0, 1, 2].forEach((index) => {
-          const pathEl = paths[index];
-          const dotEl = dots[index];
-          const labelEl = labels[index];
-          const len = pathLengths[index];
-          const state = { progress: 0 };
-          const stepStart = index * 0.7;
-
-          valueTl
-            .to(dotEl, { opacity: 1, duration: 0.2, ease: 'power1.out' }, stepStart)
-            .to(
-              state,
-              {
-                progress: 1,
-                duration: 1.2,
-                ease: 'power1.inOut',
-                onUpdate: () => {
-                  const pt = pathEl.getPointAtLength(state.progress * len);
-                  pathEl.style.strokeDashoffset = `${len * (1 - state.progress)}`;
-                  dotEl.setAttribute('cx', String(pt.x));
-                  dotEl.setAttribute('cy', String(pt.y));
+            valueTl
+              .to(dotEl, { opacity: 1, duration: 0.2, ease: 'power1.out' }, stepStart)
+              .to(
+                state,
+                {
+                  progress: 1,
+                  duration: 1.2,
+                  ease: 'power1.inOut',
+                  onUpdate: () => {
+                    const pt = pathEl.getPointAtLength(state.progress * len);
+                    pathEl.style.strokeDashoffset = `${len * (1 - state.progress)}`;
+                    dotEl.setAttribute('cx', String(pt.x));
+                    dotEl.setAttribute('cy', String(pt.y));
+                  },
                 },
-              },
-              stepStart + 0.15
-            )
-            .to(
-              labelEl,
+                stepStart + 0.15
+              )
+              .to(
+                labelEl,
+                {
+                  opacity: 1,
+                  y: 0,
+                  duration: 0.6,
+                  ease: 'power2.out',
+                },
+                stepStart + 1.0
+              );
+          });
+
+          if (resonanceHeaderTargets.length > 0) {
+            valueTl.to(resonanceHeaderTargets, {
+              opacity: 1,
+              y: 0,
+              duration: 0.85,
+              stagger: 0.14,
+              ease: 'power3.out',
+            });
+          }
+
+          if (resonanceCards.length > 0) {
+            valueTl.to(
+              resonanceCards,
               {
                 opacity: 1,
                 y: 0,
-                duration: 0.6,
-                ease: 'power2.out',
+                duration: 0.8,
+                stagger: 0.12,
+                ease: 'power3.out',
               },
-              stepStart + 1.0
+              '-=0.2'
             );
+          }
+        });
+
+        mm.add('(max-width: 1279px)', () => {
+          gsap.set(labels, { opacity: 0, y: 24 });
+          if (resonanceHeaderTargets.length > 0) {
+            gsap.set(resonanceHeaderTargets, { opacity: 0, y: 28 });
+          }
+          if (resonanceCards.length > 0) {
+            gsap.set(resonanceCards, { opacity: 0, y: 28 });
+          }
+
+          const valueTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: valueSection,
+              start: 'top 78%',
+              once: true,
+            },
+          });
+
+          valueTl.to(labels, {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            stagger: 0.18,
+            ease: 'power3.out',
+          });
+
+          if (resonanceHeaderTargets.length > 0) {
+            valueTl.to(resonanceHeaderTargets, {
+              opacity: 1,
+              y: 0,
+              duration: 0.7,
+              stagger: 0.12,
+              ease: 'power3.out',
+            });
+          }
+
+          if (resonanceCards.length > 0) {
+            valueTl.to(resonanceCards, {
+              opacity: 1,
+              y: 0,
+              duration: 0.75,
+              stagger: 0.12,
+              ease: 'power3.out',
+            });
+          }
         });
       }
 
@@ -629,19 +730,26 @@ function Brand() {
 
       <section className={styles.resonanceSection} aria-labelledby="brand-resonance-title">
         <div className={styles.resonanceInner}>
-          <h2 id="brand-resonance-title" className={`${styles.resonanceTitle} montserrat-h1`}>
+          <h2
+            ref={resonanceTitleRef}
+            id="brand-resonance-title"
+            className={`${styles.resonanceTitle} montserrat-h1`}
+          >
             Resonance Beyond Time
           </h2>
-          <p className={`${styles.resonanceDesc} pretendard-body-kr`}>
+          <p ref={resonanceDescRef} className={`${styles.resonanceDesc} pretendard-body-kr`}>
             SONEX는 단기적인 유행을 넘어 오래도록 곁에 머무는 사운드 오브제를 만들며,
             <br />
             지속 가능한 내일의 청취 문화를 선도합니다.
           </p>
 
           <div className={styles.resonanceGrid}>
-            {RESONANCE_CARDS.map((card) => (
+            {RESONANCE_CARDS.map((card, index) => (
               <article
                 key={card.title}
+                ref={(el) => {
+                  resonanceCardRefs.current[index] = el;
+                }}
                 className={`${styles.resonanceCard} ${styles[`resonanceCard_${card.size}`]}`}
               >
                 <img

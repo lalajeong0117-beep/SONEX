@@ -68,6 +68,9 @@
 
 .aboutTextEn {
   text-align: left;
+  font-size: 18px;
+  line-height: 162.5%;
+  white-space: normal;
 }
 
 .aboutGallery {
@@ -699,6 +702,10 @@
 
   .aboutGrid {
     margin-top: 32px;
+  }
+
+  .aboutTextEn {
+    font-size: 14px;
   }
 
   .aboutGallery {

@@ -1082,6 +1082,10 @@
     grid-template-columns: 1fr;
     row-gap: 32px;
   }
+
+  .specMedia {
+    display: none;
+  }
 }
 
 /* Mobile (Small) (320px ~ 479px) */
@@ -1162,9 +1166,5 @@
   .specInner {
     padding-top: 56px;
     padding-bottom: 48px;
-  }
-
-  .specMedia {
-    display: none;
   }
 }

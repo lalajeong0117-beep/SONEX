@@ -96,9 +96,9 @@ function Home() {
               전달하며 누구나 자연스럽고 깊이 몰입할 수 있는 새로운 청취의 기준을 만들어갑니다.
             </p>
             <p className={`${styles.aboutTextEn} roboto-body-en`}>
-              SONEX believes great sound begins with thoughtful design. By uniting precise acoustic<br className={styles.desktopBreak} />
-              engineering with human-centered form, we deliver subtle details and natural, deeply<br className={styles.desktopBreak} />
-              immersive listening experiences.
+              SONEX believes great sound begins with thoughtful design. By uniting<br className={styles.desktopBreak} />
+              precise acoustic engineering with human-centered form, we deliver<br className={styles.desktopBreak} />
+              subtle details and natural, deeply immersive listening experiences.
             </p>
           </div>
         </div>
