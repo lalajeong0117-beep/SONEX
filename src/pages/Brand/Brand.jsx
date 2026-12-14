@@ -5,6 +5,9 @@ import brandSec02Headphone from '../../../assets/images/brand-sec02-headphone.pn
 import brandSec02Headphone2 from '../../../assets/images/brand-sec02-headphone2.png';
 import brandSec02Headphone3 from '../../../assets/images/brand-sec02-headphone3.png';
 import brandSec02Headphone4 from '../../../assets/images/brand-sec02-headphone4.png';
+import brandSec03Image1 from '../../../assets/images/brand-sec03-image1.jpg';
+import brandSec03Image2 from '../../../assets/images/brand-sec03-image2.jpg';
+import brandSec03Image3 from '../../../assets/images/brand-sec03-image3.jpg';
 import sliverMetal from '../../../assets/images/sliver-metal.png';
 import goldMetal from '../../../assets/images/gold-metal.png';
 import gunMetal from '../../../assets/images/gun-metal.png';
@@ -28,17 +31,17 @@ const DESIGN_CARDS = [
   {
     title: 'Design Concept',
     description: '편안함과 심미성의 균형에서 시작한 디자인',
-    image: '/assets/images/brand-sec03-image1.jpg',
+    image: brandSec03Image1,
   },
   {
     title: 'Form Study',
     description: '부드러운 곡선으로 완성한 균형 잡힌 형태',
-    image: '/assets/images/brand-sec03-image2.jpg',
+    image: brandSec03Image2,
   },
   {
     title: 'Detail Refinement',
     description: '작은 디테일까지 고려한 섬세한 설계',
-    image: '/assets/images/brand-sec03-image3.jpg',
+    image: brandSec03Image3,
   },
 ];
 
@@ -181,7 +184,7 @@ function Brand() {
           .to(designTitle, {
             opacity: 1,
             y: 0,
-            duration: 1.8,
+            duration: 1.4,
             ease: 'power3.out',
           })
           .to(
@@ -189,18 +192,18 @@ function Brand() {
             {
               opacity: 1,
               y: 0,
-              duration: 2,
-              stagger: 0.32,
+              duration: 1.5,
+              stagger: 0.24,
               ease: 'power3.out',
             },
-            '-=0.8'
+            '-=0.7'
           )
           .to(
             designImages,
             {
               scale: 1,
-              duration: 2.2,
-              stagger: 0.32,
+              duration: 1.65,
+              stagger: 0.24,
               ease: 'power2.out',
             },
             '<'
@@ -209,22 +212,22 @@ function Brand() {
             designDividers,
             {
               scaleX: 1,
-              duration: 1.6,
-              stagger: 0.32,
+              duration: 1.2,
+              stagger: 0.24,
               ease: 'power2.out',
             },
-            '-=1.1'
+            '-=0.9'
           )
           .to(
             designTexts,
             {
               opacity: 1,
               y: 0,
-              duration: 1.5,
-              stagger: 0.32,
+              duration: 1.15,
+              stagger: 0.24,
               ease: 'power2.out',
             },
-            '-=1'
+            '-=0.85'
           );
       }
 
@@ -306,26 +309,35 @@ function Brand() {
           const labelEl = labels[index];
           const len = pathLengths[index];
           const state = { progress: 0 };
+          const stepStart = index * 0.7;
 
           valueTl
-            .to(dotEl, { opacity: 1, duration: 0.2, ease: 'power1.out' })
-            .to(state, {
-              progress: 1,
-              duration: 1.2,
-              ease: 'power1.inOut',
-              onUpdate: () => {
-                const pt = pathEl.getPointAtLength(state.progress * len);
-                pathEl.style.strokeDashoffset = `${len * (1 - state.progress)}`;
-                dotEl.setAttribute('cx', String(pt.x));
-                dotEl.setAttribute('cy', String(pt.y));
+            .to(dotEl, { opacity: 1, duration: 0.2, ease: 'power1.out' }, stepStart)
+            .to(
+              state,
+              {
+                progress: 1,
+                duration: 1.2,
+                ease: 'power1.inOut',
+                onUpdate: () => {
+                  const pt = pathEl.getPointAtLength(state.progress * len);
+                  pathEl.style.strokeDashoffset = `${len * (1 - state.progress)}`;
+                  dotEl.setAttribute('cx', String(pt.x));
+                  dotEl.setAttribute('cy', String(pt.y));
+                },
               },
-            })
-            .to(labelEl, {
-              opacity: 1,
-              y: 0,
-              duration: 0.6,
-              ease: 'power2.out',
-            });
+              stepStart + 0.15
+            )
+            .to(
+              labelEl,
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.6,
+                ease: 'power2.out',
+              },
+              stepStart + 1.0
+            );
         });
       }
 
