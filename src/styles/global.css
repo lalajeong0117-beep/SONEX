@@ -107,6 +107,7 @@ h6 {
 
 html {
   scroll-behavior: auto;
+  overflow-x: clip;
 }
 
 html.lenis,

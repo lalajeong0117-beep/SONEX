@@ -186,7 +186,7 @@ function Header() {
       }`}
       onMouseLeave={handleCloseMenu}
     >
-      <header className={`${styles.header} ${isLightHeader ? styles.headerLight : ''}`}>
+      <header className={styles.header}>
         <div ref={headerInnerRef} className={styles.inner}>
           <Link to="/" className={`${styles.logo} roboto-gnb-button`} onClick={handleCloseAllMenus}>
             SONEX

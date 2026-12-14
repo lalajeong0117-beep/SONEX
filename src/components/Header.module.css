@@ -2,7 +2,9 @@
   position: fixed;
   top: 0;
   left: 0;
+  right: 0;
   width: 100%;
+  max-width: 100vw;
   z-index: 1000;
   transition: transform 0.3s ease;
 }
@@ -94,6 +96,7 @@
 
 .mobileMenuButton {
   display: none;
+  flex-shrink: 0;
   flex-direction: column;
   justify-content: center;
   align-items: center;
@@ -105,7 +108,7 @@
 .mobileMenuLine {
   display: block;
   width: 22px;
-  height: 1.5px;
+  height: 2px;
   background-color: var(--color-text);
   transition: transform 0.2s ease;
 }
@@ -219,6 +222,10 @@
 
   .utility {
     gap: 10px;
+  }
+
+  .utilityButton {
+    display: none;
   }
 
   .utilityLabel {
