@@ -23,6 +23,7 @@ function Header() {
   const [columnOffsets, setColumnOffsets] = useState([]);
   const [isHeaderHidden, setIsHeaderHidden] = useState(false);
   const [isLightHeader, setIsLightHeader] = useState(false);
+  const [isOverKv, setIsOverKv] = useState(true);
   const headerWrapperRef = useRef(null);
   const headerInnerRef = useRef(null);
   const gnbItemRefs = useRef([]);
@@ -89,26 +90,32 @@ function Header() {
     );
   }, [location.pathname]);
 
-  const isInHomeKvSection = useCallback(() => {
-    if (location.pathname !== '/') return false;
+  const isInKvSection = useCallback(() => {
     const kvEl = document.querySelector('main section');
     if (kvEl) {
       return kvEl.getBoundingClientRect().bottom > 60;
     }
     return window.scrollY < window.innerHeight - 60;
-  }, [location.pathname]);
+  }, []);
+
+  const isInHomeKvSection = useCallback(() => {
+    if (location.pathname !== '/') return false;
+    return isInKvSection();
+  }, [location.pathname, isInKvSection]);
 
   useEffect(() => {
     lastScrollY.current = window.scrollY;
     const inHomeKv = isInHomeKvSection();
     wasInHomeKv.current = inHomeKv;
     setIsHeaderHidden(inHomeKv);
+    setIsOverKv(isInKvSection());
     detectHeaderContrast();
-  }, [location.pathname, detectHeaderContrast, isInHomeKvSection]);
+  }, [location.pathname, detectHeaderContrast, isInHomeKvSection, isInKvSection]);
 
   useEffect(() => {
     const handleScroll = () => {
       const currentY = window.scrollY;
+      setIsOverKv(isInKvSection());
 
       if (location.pathname === '/') {
         const inHomeKv = isInHomeKvSection();
@@ -140,7 +147,7 @@ function Header() {
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [location.pathname, isMegaMenuOpen, isMobileMenuOpen, detectHeaderContrast, isInHomeKvSection]);
+  }, [location.pathname, isMegaMenuOpen, isMobileMenuOpen, detectHeaderContrast, isInHomeKvSection, isInKvSection]);
 
   useEffect(() => {
     setIsMegaMenuOpen(false);
@@ -186,7 +193,15 @@ function Header() {
       }`}
       onMouseLeave={handleCloseMenu}
     >
-      <header className={styles.header}>
+      <header
+        className={`${styles.header} ${
+          !isOverKv || isMegaMenuOpen || isMobileMenuOpen
+            ? styles.headerSolid
+            : isLightHeader
+              ? styles.headerLight
+              : ''
+        }`}
+      >
         <div ref={headerInnerRef} className={styles.inner}>
           <Link to="/" className={`${styles.logo} roboto-gnb-button`} onClick={handleCloseAllMenus}>
             SONEX
