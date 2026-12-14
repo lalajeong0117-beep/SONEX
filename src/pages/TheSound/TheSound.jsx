@@ -210,6 +210,25 @@ function buildTuningCurvePath(ys) {
   return d;
 }
 
+function getPointOnPathAtX(pathEl, targetX) {
+  const totalLen = pathEl.getTotalLength();
+  let low = 0;
+  let high = totalLen;
+  let pt = pathEl.getPointAtLength(0);
+
+  for (let i = 0; i < 18; i += 1) {
+    const mid = (low + high) * 0.5;
+    pt = pathEl.getPointAtLength(mid);
+    if (pt.x < targetX) {
+      low = mid;
+    } else {
+      high = mid;
+    }
+  }
+
+  return pt;
+}
+
 function TheSound() {
   const pageRef = useRef(null);
   const kvTitleRef = useRef(null);
@@ -241,10 +260,18 @@ function TheSound() {
   });
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const [trackOffset, setTrackOffset] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
   const [activeBannerIndex, setActiveBannerIndex] = useState(0);
   const [activeFreqTabIndex, setActiveFreqTabIndex] = useState(0);
   const [activeTuningTabIndex, setActiveTuningTabIndex] = useState(0);
   const slideRefs = useRef([]);
+  const dragStateRef = useRef({
+    active: false,
+    pointerId: null,
+    startX: 0,
+    startOffset: 0,
+    currentOffset: 0,
+  });
   const activeFreqTab = FREQUENCY_TABS[activeFreqTabIndex];
   const activeTuningTab = TUNING_TABS[activeTuningTabIndex];
 
@@ -532,7 +559,6 @@ function TheSound() {
       y5: preset.ys[5],
       y6: preset.ys[6],
       dotX: preset.dotX,
-      dotY: preset.dotY,
       duration: 0.75,
       ease: 'power2.out',
       onUpdate: () => {
@@ -549,10 +575,13 @@ function TheSound() {
               state.y6,
             ])
           );
-        }
-        if (tuningDotRef.current) {
-          tuningDotRef.current.setAttribute('cx', state.dotX.toFixed(1));
-          tuningDotRef.current.setAttribute('cy', state.dotY.toFixed(1));
+
+          if (tuningDotRef.current) {
+            const pt = getPointOnPathAtX(tuningPathRef.current, state.dotX);
+            state.dotY = pt.y;
+            tuningDotRef.current.setAttribute('cx', pt.x.toFixed(1));
+            tuningDotRef.current.setAttribute('cy', pt.y.toFixed(1));
+          }
         }
       },
     });
@@ -571,6 +600,83 @@ function TheSound() {
     if (firstEl && targetEl) {
       setTrackOffset(-(targetEl.offsetLeft - firstEl.offsetLeft));
     }
+  };
+
+  const handleSliderPointerDown = (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+
+    const firstEl = slideRefs.current[0];
+    const currentEl = slideRefs.current[activeSlideIndex];
+    const baseOffset =
+      firstEl && currentEl ? -(currentEl.offsetLeft - firstEl.offsetLeft) : trackOffset;
+
+    dragStateRef.current = {
+      active: true,
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      startOffset: baseOffset,
+      currentOffset: baseOffset,
+    };
+
+    setIsDragging(true);
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+  };
+
+  const handleSliderPointerMove = (e) => {
+    const drag = dragStateRef.current;
+    if (!drag.active || drag.pointerId !== e.pointerId) return;
+
+    const firstEl = slideRefs.current[0];
+    const lastEl = slideRefs.current[ANATOMY_SLIDES.length - 1];
+    const minOffset = firstEl && lastEl ? -(lastEl.offsetLeft - firstEl.offsetLeft) : 0;
+
+    let nextOffset = drag.startOffset + (e.clientX - drag.startX);
+    if (nextOffset > 0) {
+      nextOffset *= 0.3;
+    } else if (nextOffset < minOffset) {
+      nextOffset = minOffset + (nextOffset - minOffset) * 0.3;
+    }
+
+    drag.currentOffset = nextOffset;
+    setTrackOffset(nextOffset);
+  };
+
+  const handleSliderPointerEnd = (e) => {
+    const drag = dragStateRef.current;
+    if (!drag.active || drag.pointerId !== e.pointerId) return;
+
+    drag.active = false;
+    setIsDragging(false);
+
+    if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+
+    const firstEl = slideRefs.current[0];
+    if (!firstEl) {
+      goToSlide(activeSlideIndex);
+      return;
+    }
+
+    const deltaX = e.clientX - drag.startX;
+    let nearestIndex = activeSlideIndex;
+    let minDistance = Infinity;
+
+    slideRefs.current.forEach((slideEl, idx) => {
+      if (!slideEl) return;
+      const slideOffset = -(slideEl.offsetLeft - firstEl.offsetLeft);
+      const dist = Math.abs(drag.currentOffset - slideOffset);
+      if (dist < minDistance) {
+        minDistance = dist;
+        nearestIndex = idx;
+      }
+    });
+
+    if (nearestIndex === activeSlideIndex && Math.abs(deltaX) > 50) {
+      nearestIndex = deltaX < 0 ? activeSlideIndex + 1 : activeSlideIndex - 1;
+    }
+
+    goToSlide(nearestIndex);
   };
 
   return (
@@ -622,9 +728,19 @@ function TheSound() {
           </p>
         </div>
 
-        <div className={styles.anatomySliderViewport}>
+        <div
+          className={`${styles.anatomySliderViewport} ${
+            isDragging ? styles.anatomySliderViewportDragging : ''
+          }`}
+          onPointerDown={handleSliderPointerDown}
+          onPointerMove={handleSliderPointerMove}
+          onPointerUp={handleSliderPointerEnd}
+          onPointerCancel={handleSliderPointerEnd}
+        >
           <div
-            className={styles.anatomyTrack}
+            className={`${styles.anatomyTrack} ${
+              isDragging ? styles.anatomyTrackDragging : ''
+            }`}
             style={{ transform: `translate3d(${trackOffset}px, 0, 0)` }}
           >
             {ANATOMY_SLIDES.map((slide, index) => (
@@ -643,6 +759,7 @@ function TheSound() {
                   className={styles.anatomyImage}
                   width={slide.wide ? 845 : 411}
                   height={573}
+                  draggable={false}
                 />
               </div>
             ))}

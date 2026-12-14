@@ -139,7 +139,7 @@
   }
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1023px) {
   .inner {
     height: auto;
     flex-direction: column;
@@ -160,5 +160,29 @@
 
   .policyList {
     flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 767px) {
+  .inner {
+    gap: 24px;
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .infoLine,
+  .policyList {
+    gap: 8px 14px;
+  }
+}
+
+@media (max-width: 479px) {
+  .inner {
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+
+  .socialList {
+    gap: 16px;
   }
 }

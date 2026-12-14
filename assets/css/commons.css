@@ -239,3 +239,132 @@
     line-height: 140%;
     letter-spacing: -0.015em;
 }
+
+/* ==========================================================================
+   Responsive Typography (Tablet 768-1023 / Phablet 480-767 / Small 320-479)
+   ========================================================================== */
+
+@media (max-width: 1023px) {
+    .montserrat-hero-kv {
+        font-size: 88px;
+    }
+
+    .montserrat-h1 {
+        font-size: 44px;
+    }
+
+    .montserrat-h2 {
+        font-size: 32px;
+    }
+
+    .roboto-section-label,
+    .montserrat-section-label {
+        font-size: 24px;
+    }
+
+    .roboto-spec-title,
+    .montserrat-spec-title {
+        font-size: 20px;
+    }
+
+    .roboto-acent-body-en,
+    .pretendard-acent-body-kr {
+        font-size: 20px;
+    }
+
+    .pretendard-sec-title-kr {
+        font-size: 24px;
+    }
+
+    .pretendard-body-kr,
+    .pretendard-body-ko,
+    .pretendard-spec-dec {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 767px) {
+    .montserrat-hero-kv {
+        font-size: 52px;
+    }
+
+    .montserrat-h1 {
+        font-size: 34px;
+    }
+
+    .montserrat-h2 {
+        font-size: 26px;
+    }
+
+    .roboto-section-label,
+    .montserrat-section-label {
+        font-size: 20px;
+    }
+
+    .roboto-spec-title,
+    .montserrat-spec-title {
+        font-size: 18px;
+    }
+
+    .roboto-acent-body-en,
+    .pretendard-acent-body-kr {
+        font-size: 17px;
+    }
+
+    .pretendard-sec-title-kr {
+        font-size: 20px;
+    }
+
+    .pretendard-body-point {
+        font-size: 17px;
+    }
+
+    .pretendard-body-kr,
+    .pretendard-body-ko,
+    .pretendard-spec-dec {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 479px) {
+    .montserrat-hero-kv {
+        font-size: 38px;
+    }
+
+    .montserrat-h1 {
+        font-size: 28px;
+    }
+
+    .montserrat-h2 {
+        font-size: 22px;
+    }
+
+    .roboto-section-label,
+    .montserrat-section-label {
+        font-size: 18px;
+    }
+
+    .roboto-spec-title,
+    .montserrat-spec-title {
+        font-size: 17px;
+    }
+
+    .roboto-acent-body-en,
+    .pretendard-acent-body-kr {
+        font-size: 15px;
+    }
+
+    .pretendard-sec-title-kr {
+        font-size: 18px;
+    }
+
+    .pretendard-body-point {
+        font-size: 16px;
+    }
+
+    .pretendard-body-kr,
+    .pretendard-body-ko,
+    .pretendard-spec-dec {
+        font-size: 14px;
+    }
+}

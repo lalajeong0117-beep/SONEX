@@ -1,3 +1,6 @@
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import sec02Image1 from '../../../assets/images/esg-sec02-image1.jpg';
 import sec02Image2 from '../../../assets/images/esg-sec02-image2.jpg';
 import sec02Image3 from '../../../assets/images/esg-sec02-image3.jpg';
@@ -13,6 +16,8 @@ import policyPdf from '../../../assets/pdf/SONEX 지속 가능 경영 방침 (20
 import environmentPdf from '../../../assets/pdf/SONEX 환경 관리 가이드라인.pdf';
 import maintenancePdf from '../../../assets/pdf/SONEX 제품 유지보수 가이드.pdf';
 import styles from './ESG.module.css';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const extraPdfs = import.meta.glob('../../../assets/pdf/*포장*.pdf', {
   eager: true,
@@ -109,16 +114,155 @@ const ESG_RESOURCES = [
 ];
 
 function ESG() {
+  const pageRef = useRef(null);
+  const kvTitleRef = useRef(null);
+  const governanceTopRef = useRef(null);
+  const governanceTextRef = useRef(null);
+  const governanceImageRef = useRef(null);
+  const lifecycleTitleRef = useRef(null);
+  const lifecycleRowRefs = useRef([]);
+  const resourcesHeaderRef = useRef(null);
+  const resourcesGridRef = useRef(null);
+  const resourceCardRefs = useRef([]);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      if (kvTitleRef.current) {
+        gsap.fromTo(
+          kvTitleRef.current,
+          { opacity: 0, y: 32 },
+          { opacity: 1, y: 0, duration: 1.0, ease: 'power3.out' }
+        );
+      }
+
+      if (governanceTopRef.current && governanceTextRef.current && governanceImageRef.current) {
+        const govTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: governanceTopRef.current,
+            start: 'top 80%',
+            once: true,
+          },
+        });
+
+        govTl
+          .fromTo(
+            governanceTextRef.current.children,
+            { opacity: 0, y: 28 },
+            { opacity: 1, y: 0, duration: 0.85, stagger: 0.14, ease: 'power3.out' }
+          )
+          .fromTo(
+            governanceImageRef.current,
+            { opacity: 0, scale: 1.06 },
+            { opacity: 1, scale: 1, duration: 1.0, ease: 'power3.out' },
+            '-=0.65'
+          );
+      }
+
+      if (lifecycleTitleRef.current) {
+        gsap.fromTo(
+          lifecycleTitleRef.current,
+          { opacity: 0, y: 28 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.85,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: lifecycleTitleRef.current,
+              start: 'top 84%',
+              once: true,
+            },
+          }
+        );
+      }
+
+      lifecycleRowRefs.current.forEach((rowEl, index) => {
+        if (!rowEl) return;
+        const imageEl = rowEl.querySelector('[data-lifecycle-image]');
+        const textEl = rowEl.querySelector('[data-lifecycle-text]');
+        const isReverse = LIFECYCLE_ROWS[index]?.reverse;
+
+        const rowTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: rowEl,
+            start: 'top 82%',
+            once: true,
+          },
+        });
+
+        if (imageEl) {
+          rowTl.fromTo(
+            imageEl,
+            { opacity: 0, x: isReverse ? 32 : -32, scale: 1.04 },
+            { opacity: 1, x: 0, scale: 1, duration: 0.85, ease: 'power3.out' }
+          );
+        }
+
+        if (textEl) {
+          rowTl.fromTo(
+            textEl.children,
+            { opacity: 0, y: 24 },
+            { opacity: 1, y: 0, duration: 0.75, stagger: 0.12, ease: 'power3.out' },
+            '-=0.55'
+          );
+        }
+      });
+
+      if (resourcesHeaderRef.current) {
+        gsap.fromTo(
+          resourcesHeaderRef.current.children,
+          { opacity: 0, y: 28 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            stagger: 0.12,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: resourcesHeaderRef.current,
+              start: 'top 82%',
+              once: true,
+            },
+          }
+        );
+      }
+
+      const resourceCards = resourceCardRefs.current.filter(Boolean);
+      if (resourcesGridRef.current && resourceCards.length > 0) {
+        gsap.fromTo(
+          resourceCards,
+          { opacity: 0, y: 24 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.7,
+            stagger: 0.1,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: resourcesGridRef.current,
+              start: 'top 84%',
+              once: true,
+            },
+          }
+        );
+      }
+    }, pageRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <div className={styles.page}>
+    <div ref={pageRef} className={styles.page}>
       <section className={styles.kvSection} aria-label="ESG Key Visual">
-        <h1 className={`${styles.kvTitle} montserrat-hero-kv`}>Sound of Future</h1>
+        <h1 ref={kvTitleRef} className={`${styles.kvTitle} montserrat-hero-kv`}>
+          Sound of Future
+        </h1>
       </section>
 
       <section className={styles.governanceSection} aria-labelledby="esg-governance-title">
         <div className={styles.governanceInner}>
-          <div className={styles.governanceTop}>
-            <div className={styles.governanceText}>
+          <div ref={governanceTopRef} className={styles.governanceTop}>
+            <div ref={governanceTextRef} className={styles.governanceText}>
               <h2 id="esg-governance-title" className={`${styles.governanceTitle} montserrat-h1`}>
                 ESG Governance
                 <br />
@@ -131,6 +275,7 @@ function ESG() {
 
             <div className={styles.governanceMedia}>
               <img
+                ref={governanceImageRef}
                 src={sec02Image1}
                 alt="SONEX ESG forest sustainability"
                 className={styles.governanceImage}
@@ -177,20 +322,28 @@ function ESG() {
 
       <section className={styles.lifecycleSection} aria-labelledby="esg-lifecycle-title">
         <div className={styles.lifecycleInner}>
-          <h2 id="esg-lifecycle-title" className={`${styles.lifecycleTitle} montserrat-h1`}>
+          <h2
+            ref={lifecycleTitleRef}
+            id="esg-lifecycle-title"
+            className={`${styles.lifecycleTitle} montserrat-h1`}
+          >
             Circular Lifecycle
           </h2>
 
           <div className={styles.lifecycleRows}>
-            {LIFECYCLE_ROWS.map((row) => (
+            {LIFECYCLE_ROWS.map((row, index) => (
               <div
                 key={row.id}
+                ref={(el) => {
+                  lifecycleRowRefs.current[index] = el;
+                }}
                 className={`${styles.lifecycleRow} ${
                   row.reverse ? styles.lifecycleRowReverse : ''
                 }`}
               >
                 <div className={styles.lifecycleMedia}>
                   <img
+                    data-lifecycle-image
                     src={row.image}
                     alt={row.alt}
                     className={styles.lifecycleImage}
@@ -198,7 +351,7 @@ function ESG() {
                     height={411}
                   />
                 </div>
-                <div className={styles.lifecycleText}>
+                <div data-lifecycle-text className={styles.lifecycleText}>
                   <h3 className={`${styles.lifecycleRowTitle} roboto-spec-title`}>
                     {row.title}
                   </h3>
@@ -214,7 +367,7 @@ function ESG() {
 
       <section className={styles.resourcesSection} aria-labelledby="esg-resources-title">
         <div className={styles.resourcesInner}>
-          <div className={styles.resourcesHeader}>
+          <div ref={resourcesHeaderRef} className={styles.resourcesHeader}>
             <h2 id="esg-resources-title" className={`${styles.resourcesTitle} montserrat-h1`}>
               ESG Resources
             </h2>
@@ -223,11 +376,14 @@ function ESG() {
             </p>
           </div>
 
-          <div className={styles.resourcesGrid}>
-            {ESG_RESOURCES.map((item) =>
+          <div ref={resourcesGridRef} className={styles.resourcesGrid}>
+            {ESG_RESOURCES.map((item, index) =>
               item.pdf ? (
                 <a
                   key={item.id}
+                  ref={(el) => {
+                    resourceCardRefs.current[index] = el;
+                  }}
                   href={item.pdf}
                   download={item.fileName}
                   className={styles.resourceCard}
@@ -252,6 +408,9 @@ function ESG() {
               ) : (
                 <button
                   key={item.id}
+                  ref={(el) => {
+                    resourceCardRefs.current[index] = el;
+                  }}
                   type="button"
                   className={styles.resourceCard}
                   onClick={() => window.alert('해당 PDF 파일이 준비 중입니다.')}

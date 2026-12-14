@@ -1,8 +1,12 @@
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 /**
- * Home 페이지 GSAP ScrollTrigger 애니메이션 초기화.
- * Precision in Every Curve / The Heart of Sound 섹션을 핀 고정하고 스크롤에 따라 콘텐츠를 전환합니다.
+ * Home 페이지 GSAP ScrollTrigger 및 스크롤 애니메이션 초기화.
+ * - ABOUT US / OUR PRODUCT / Beyond The Sound 섹션 스크롤 등장 효과
+ * - Precision in Every Curve / The Heart of Sound 섹션 핀 고정 및 콘텐츠 전환
  */
 export function initHomeAnimations({
   container,
@@ -10,6 +14,7 @@ export function initHomeAnimations({
   foldFirst,
   foldSecond,
   onFoldStepChange,
+  styles,
 }) {
   if (!container || !foldSection || !foldFirst || !foldSecond || !onFoldStepChange) {
     return () => {};
@@ -47,7 +52,182 @@ export function initHomeAnimations({
   window.addEventListener('resize', updateFold);
   updateFold();
 
+  const ctx = gsap.context(() => {
+    if (!styles) return;
+
+    const aboutSection = container.querySelector(`.${styles.aboutSection}`);
+    const aboutTitle = container.querySelector(`.${styles.aboutTitle}`);
+    const aboutTexts = container.querySelectorAll(
+      `.${styles.aboutTextKo}, .${styles.aboutTextEn}`
+    );
+    const aboutImages = container.querySelectorAll(`.${styles.aboutImageItem}`);
+
+    if (aboutSection && aboutTitle) {
+      gsap.fromTo(
+        [aboutTitle, ...aboutTexts],
+        { opacity: 0, y: 28 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.85,
+          stagger: 0.12,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: aboutSection,
+            start: 'top 80%',
+            once: true,
+          },
+        }
+      );
+    }
+
+    if (aboutImages.length > 0) {
+      gsap.fromTo(
+        aboutImages,
+        { opacity: 0, y: 32, scale: 0.98 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.85,
+          stagger: 0.14,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: aboutImages[0],
+            start: 'top 84%',
+            once: true,
+          },
+        }
+      );
+    }
+
+    const productSection = container.querySelector(`.${styles.productSection}`);
+    const productTitle = container.querySelector(`.${styles.productTitle}`);
+    const productDesc = container.querySelector(`.${styles.productDesc}`);
+    const productShowcase = container.querySelector(`.${styles.productShowcase}`);
+    const productLeftBox = container.querySelector(`.${styles.productSideBoxLeft}`);
+    const productRightBox = container.querySelector(`.${styles.productSideBoxRight}`);
+    const productMedia = container.querySelector(`.${styles.productMedia}`);
+
+    if (productSection && productTitle) {
+      gsap.fromTo(
+        [productTitle, productDesc].filter(Boolean),
+        { opacity: 0, y: 28 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.85,
+          stagger: 0.14,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: productSection,
+            start: 'top 80%',
+            once: true,
+          },
+        }
+      );
+    }
+
+    if (productShowcase) {
+      const showcaseTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: productShowcase,
+          start: 'top 80%',
+          once: true,
+        },
+      });
+
+      if (productMedia) {
+        showcaseTl.fromTo(
+          productMedia,
+          { opacity: 0, y: 24, scale: 0.96 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: 'power3.out' }
+        );
+      }
+      if (productLeftBox) {
+        showcaseTl.fromTo(
+          productLeftBox,
+          { opacity: 0, x: -40 },
+          { opacity: 1, x: 0, duration: 0.85, ease: 'power3.out' },
+          '-=0.65'
+        );
+      }
+      if (productRightBox) {
+        showcaseTl.fromTo(
+          productRightBox,
+          { opacity: 0, x: 40 },
+          { opacity: 1, x: 0, duration: 0.85, ease: 'power3.out' },
+          '<'
+        );
+      }
+    }
+
+    const contactSection = container.querySelector(`.${styles.contactSection}`);
+    const contactTitle = container.querySelector(`.${styles.contactTitle}`);
+    const contactDesc = container.querySelector(`.${styles.contactDesc}`);
+    const contactFields = container.querySelectorAll(`.${styles.contactField}`);
+    const contactCircleBtn = container.querySelector(`.${styles.contactCircleBtn}`);
+    const contactHalfImage = container.querySelector(`.${styles.contactHalfImage}`);
+
+    if (contactSection && contactTitle) {
+      gsap.fromTo(
+        [contactTitle, contactDesc].filter(Boolean),
+        { opacity: 0, y: 28 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.85,
+          stagger: 0.12,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: contactSection,
+            start: 'top 80%',
+            once: true,
+          },
+        }
+      );
+    }
+
+    if (contactFields.length > 0) {
+      gsap.fromTo(
+        [...contactFields, contactCircleBtn].filter(Boolean),
+        { opacity: 0, y: 24 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.75,
+          stagger: 0.1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: contactFields[0],
+            start: 'top 84%',
+            once: true,
+          },
+        }
+      );
+    }
+
+    if (contactHalfImage) {
+      gsap.fromTo(
+        contactHalfImage,
+        { opacity: 0, x: 40 },
+        {
+          opacity: 1,
+          x: 0,
+          duration: 1.0,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: contactSection,
+            start: 'top 75%',
+            once: true,
+          },
+        }
+      );
+    }
+  }, container);
+
   return () => {
+    ctx.revert();
     window.removeEventListener('scroll', updateFold);
     window.removeEventListener('resize', updateFold);
   };

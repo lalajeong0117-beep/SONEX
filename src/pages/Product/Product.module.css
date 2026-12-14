@@ -303,6 +303,16 @@
   border-radius: 10px;
   border: 1px solid #F2F2F2;
   overflow: hidden;
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.objectCard:hover {
+  border-color: #D4D4D4;
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.06);
 }
 
 .objectImage {
@@ -310,6 +320,11 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.objectCard:hover .objectImage {
+  transform: scale(1.06);
 }
 
 /* Form Follows Pure Sound 배너 (1920 * 445) */
@@ -388,6 +403,7 @@
 }
 
 @media (max-width: 1919px) {
+
   .kvSection,
   .detailsInner,
   .colorInner,
@@ -418,7 +434,24 @@
   }
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1279px) {
+  .kvSection {
+    height: 30vh;
+  }
+}
+
+/* 태블릿 반응형 (768px ~ 1023px) */
+@media (max-width: 1023px) {
+
+  .kvSection,
+  .detailsInner,
+  .colorInner,
+  .objectInner,
+  .bannerInner {
+    padding-left: var(--layout-padding-x);
+    padding-right: var(--layout-padding-x);
+  }
+
   .detailsSection {
     height: auto;
     overflow: visible;
@@ -461,6 +494,7 @@
   }
 }
 
+/* Mobile (Large) / Phablet (480px ~ 767px) */
 @media (max-width: 767px) {
   .detailsInner {
     padding-top: 72px;
@@ -468,47 +502,52 @@
   }
 
   .detailsTitle {
-    font-size: 36px;
+    font-size: 34px;
   }
 
   .detailsSubtitle {
-    font-size: 18px;
+    font-size: 17px;
   }
 
   .detailsList {
-    gap: 56px;
+    gap: 48px;
   }
 
   .detailText {
-    gap: 24px;
+    gap: 20px;
   }
 
   .detailTitle {
-    font-size: 22px;
+    font-size: 20px;
+  }
+
+  .colorInner {
+    padding-top: 72px;
+    padding-bottom: 72px;
   }
 
   .colorTitle {
-    font-size: 36px;
+    font-size: 34px;
   }
 
   .colorSubtitle {
-    font-size: 18px;
+    font-size: 17px;
   }
 
   .colorList {
     width: 100%;
-    margin-top: 40px;
+    margin-top: 32px;
   }
 
   .colorItem {
     width: 100%;
-    height: 68px;
-    padding: 16px 20px;
-    font-size: 24px;
+    height: 60px;
+    padding: 14px 18px;
+    font-size: 20px;
   }
 
   .colorMedia {
-    height: 400px;
+    height: 360px;
   }
 
   .objectInner {
@@ -516,31 +555,160 @@
     padding-bottom: 72px;
   }
 
+  .objectHeader {
+    gap: 24px;
+  }
+
   .objectTitle {
-    font-size: 36px;
+    font-size: 34px;
   }
 
   .objectSubtitle {
-    font-size: 18px;
+    font-size: 17px;
   }
 
   .objectGrid {
-    margin-top: 40px;
-    grid-template-columns: 1fr;
+    margin-top: 36px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bannerInner {
+    padding-top: 64px;
+    padding-bottom: 64px;
+    min-height: 0;
   }
 
   .bannerTitle {
-    font-size: 36px;
+    font-size: 34px;
     white-space: normal;
   }
 
   .bannerSubtitle {
-    font-size: 18px;
+    font-size: 17px;
   }
 
   .bannerButton {
-    width: 240px;
-    height: 234px;
+    width: 210px;
+    height: 204px;
     align-self: center;
+  }
+}
+
+/* Mobile (Small) (320px ~ 479px) */
+@media (max-width: 479px) {
+  .kvSection {
+    height: 20vh;
+  }
+
+  .kvTitle {
+    font-size: 38px;
+  }
+
+  .detailsInner,
+  .colorInner,
+  .objectInner {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+
+  .detailsHeader,
+  .detailText,
+  .objectHeader,
+  .bannerText {
+    align-items: center;
+    text-align: center;
+  }
+
+  .detailsTitle,
+  .detailsSubtitle,
+  .detailTitle,
+  .detailDesc,
+  .objectTitle,
+  .objectSubtitle,
+  .bannerTitle,
+  .bannerSubtitle {
+    text-align: center;
+  }
+
+  .detailsTitle,
+  .colorTitle,
+  .objectTitle,
+  .bannerTitle {
+    font-size: 28px;
+  }
+
+  .detailsSubtitle,
+  .colorSubtitle,
+  .objectSubtitle,
+  .bannerSubtitle {
+    font-size: 15px;
+  }
+
+  .colorInner {
+    align-items: center;
+    gap: 0;
+  }
+
+  .colorLeft,
+  .colorRight {
+    display: contents;
+  }
+
+  .colorHeader {
+    order: 1;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+  }
+
+  .colorTitle,
+  .colorSubtitle {
+    text-align: center;
+  }
+
+  .colorMedia {
+    order: 2;
+    height: 280px;
+    margin-top: 28px;
+  }
+
+  .colorDots {
+    order: 3;
+    flex-direction: row;
+    justify-content: center;
+    margin-top: 16px;
+  }
+
+  .colorList {
+    order: 4;
+    width: 100%;
+    align-items: center;
+    margin-top: 24px;
+  }
+
+  .colorItem {
+    height: 52px;
+    padding: 12px 16px;
+    font-size: 18px;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .objectGrid {
+    margin-top: 28px;
+    grid-template-columns: 1fr;
+  }
+
+  .bannerInner {
+    align-items: center;
+    padding-top: 48px;
+    padding-bottom: 48px;
+    gap: 32px;
+  }
+
+  .bannerButton {
+    width: 180px;
+    height: 176px;
+    font-size: 12px;
   }
 }

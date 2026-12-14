@@ -4,7 +4,7 @@
   left: 0;
   width: 100%;
   height: var(--mega-menu-height);
-  background-color: #fff;
+  background-color: var(--bg-color);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -59,7 +59,7 @@
   color: #2C2C2C;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1023px) {
   .megaMenu {
     display: none;
   }

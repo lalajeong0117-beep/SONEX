@@ -92,6 +92,7 @@ const STORY_ITEMS = [
 
 function Brand() {
   const pageRef = useRef(null);
+  const kvTitleRef = useRef(null);
   const storySectionRef = useRef(null);
   const heritageThumbRef = useRef(null);
   const designSectionRef = useRef(null);
@@ -120,6 +121,14 @@ function Brand() {
     let currentStep = 0;
 
     const ctx = gsap.context(() => {
+      if (kvTitleRef.current) {
+        gsap.fromTo(
+          kvTitleRef.current,
+          { opacity: 0, y: 32 },
+          { opacity: 1, y: 0, duration: 1.0, ease: 'power3.out' }
+        );
+      }
+
       const mm = gsap.matchMedia();
 
       mm.add('(min-width: 768px)', () => {
@@ -350,7 +359,7 @@ function Brand() {
   return (
     <div ref={pageRef} className={styles.page}>
       <section className={styles.kvSection} aria-label="The SONEX Brand Visual">
-        <h1 className={styles.kvTitle}>The SONEX</h1>
+        <h1 ref={kvTitleRef} className={styles.kvTitle}>The SONEX</h1>
       </section>
 
       <section

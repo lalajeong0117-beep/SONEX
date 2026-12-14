@@ -121,6 +121,13 @@
   margin: 60px auto 0;
   padding-left: var(--grid-margin);
   overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.anatomySliderViewportDragging {
+  cursor: grabbing;
 }
 
 .anatomyTrack {
@@ -129,6 +136,10 @@
   gap: var(--grid-gutter);
   transition: transform 4.8s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
+}
+
+.anatomyTrackDragging {
+  transition: none;
 }
 
 .anatomySlide {
@@ -150,6 +161,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
 }
 
 .anatomyFooter {
@@ -859,7 +872,14 @@
   }
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1279px) {
+  .kvSection {
+    height: 30vh;
+  }
+}
+
+/* 태블릿 반응형 (768px ~ 1023px) */
+@media (max-width: 1023px) {
   .kvSection,
   .engineeringInner,
   .anatomyHeader,
@@ -946,19 +966,30 @@
   }
 }
 
+/* Mobile (Large) / Phablet (480px ~ 767px) */
 @media (max-width: 767px) {
+  .engineeringSection {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+
   .engineeringTitle,
   .anatomyTitle {
-    font-size: 36px;
+    font-size: 34px;
   }
 
   .engineeringDesc,
   .anatomySubtitle {
-    font-size: 18px;
+    font-size: 17px;
+  }
+
+  .anatomySection {
+    padding-top: 72px;
+    padding-bottom: 72px;
   }
 
   .anatomySlide {
-    height: 280px;
+    height: 260px;
   }
 
   .anatomySlideWide,
@@ -967,27 +998,27 @@
   }
 
   .bannerTitle {
-    font-size: 36px;
+    font-size: 34px;
   }
 
   .bannerSubtitle {
-    font-size: 18px;
+    font-size: 17px;
   }
 
   .freqSection {
-    padding-top: 96px;
+    padding-top: 80px;
   }
 
   .freqTitle {
-    font-size: 36px;
+    font-size: 34px;
   }
 
   .freqSubtitle {
-    font-size: 18px;
+    font-size: 17px;
   }
 
   .freqTabs {
-    margin-top: 48px;
+    margin-top: 40px;
     flex-direction: column;
   }
 
@@ -996,58 +1027,144 @@
   }
 
   .freqBox {
-    margin-top: 48px;
-  }
-
-  .freqBoxInner {
-    padding-top: 56px;
-    padding-bottom: 64px;
-  }
-
-  .tuningSection {
-    padding: 96px 0 0;
-  }
-
-  .tuningTitle {
-    font-size: 36px;
-  }
-
-  .tuningSubtitle {
-    font-size: 18px;
-  }
-
-  .tuningTabs {
     margin-top: 40px;
   }
 
+  .freqBoxInner {
+    padding-top: 48px;
+    padding-bottom: 56px;
+  }
+
+  .tuningSection {
+    padding: 80px 0 0;
+  }
+
+  .tuningTitle {
+    font-size: 34px;
+  }
+
+  .tuningSubtitle {
+    font-size: 17px;
+  }
+
+  .tuningTabs {
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+
   .tuningChartBox {
-    height: 220px;
+    height: 200px;
   }
 
   .signalSection {
-    padding: 96px 0;
+    padding: 80px 0;
   }
 
   .signalTitle {
-    font-size: 36px;
+    font-size: 34px;
   }
 
   .signalSubtitle {
-    font-size: 18px;
+    font-size: 17px;
   }
 
   .signalRows {
-    margin-top: 48px;
-    gap: 64px;
+    margin-top: 40px;
+    gap: 48px;
   }
 
   .specTitle {
-    font-size: 36px;
+    font-size: 34px;
   }
 
   .specGrid {
-    margin-top: 48px;
+    margin-top: 40px;
     grid-template-columns: 1fr;
-    row-gap: 36px;
+    row-gap: 32px;
+  }
+}
+
+/* Mobile (Small) (320px ~ 479px) */
+@media (max-width: 479px) {
+  .kvSection {
+    height: 20vh;
+  }
+
+  .kvTitle {
+    font-size: 38px;
+  }
+
+  .engineeringSection,
+  .anatomySection,
+  .signalSection {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+
+  .engineeringTitle,
+  .anatomyTitle,
+  .bannerTitle,
+  .freqTitle,
+  .tuningTitle,
+  .signalTitle,
+  .specTitle {
+    font-size: 28px;
+  }
+
+  .engineeringDesc,
+  .anatomySubtitle,
+  .bannerSubtitle,
+  .freqSubtitle,
+  .tuningSubtitle,
+  .signalSubtitle {
+    font-size: 15px;
+  }
+
+  .anatomySlide {
+    height: 220px;
+  }
+
+  .anatomySlideWide,
+  .anatomySlideRegular {
+    width: calc(100vw - 32px);
+  }
+
+  .bannerImage {
+    object-position: 28% center;
+  }
+
+  .freqSection {
+    padding-top: 56px;
+  }
+
+  .freqWaveCanvas {
+    height: 304px;
+  }
+
+  .freqBoxInner {
+    min-height: 500px;
+    padding-top: 36px;
+    padding-bottom: 44px;
+  }
+
+  .freqMedia {
+    height: 232px;
+  }
+
+  .tuningSection {
+    padding-top: 56px;
+  }
+
+  .tuningChartBox {
+    height: 170px;
+  }
+
+  .specInner {
+    padding-top: 56px;
+    padding-bottom: 48px;
+  }
+
+  .specMedia {
+    display: none;
   }
 }

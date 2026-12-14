@@ -60,10 +60,14 @@ const DETAIL_ITEMS = [
 
 function Product() {
   const pageRef = useRef(null);
+  const kvTitleRef = useRef(null);
   const detailsSectionRef = useRef(null);
   const detailsHeaderRef = useRef(null);
   const detailsListRef = useRef(null);
   const detailRowRefs = useRef([]);
+  const objectHeaderRef = useRef(null);
+  const objectGridRef = useRef(null);
+  const objectCardRefs = useRef([]);
   const [activeColorIndex, setActiveColorIndex] = useState(0);
 
   useEffect(() => {
@@ -74,6 +78,14 @@ function Product() {
     if (!sectionEl) return undefined;
 
     const ctx = gsap.context(() => {
+      if (kvTitleRef.current) {
+        gsap.fromTo(
+          kvTitleRef.current,
+          { opacity: 0, y: 32 },
+          { opacity: 1, y: 0, duration: 1.0, ease: 'power3.out' }
+        );
+      }
+
       const masterTl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionEl,
@@ -96,16 +108,15 @@ function Product() {
         );
       }
 
-      rows.forEach((rowEl, index) => {
+      rows.forEach((rowEl) => {
         const imageEl = rowEl.querySelector('[data-detail-image]');
         const textEl = rowEl.querySelector('[data-detail-text]');
-        const isReverse = DETAIL_ITEMS[index]?.reverse;
 
         if (imageEl) {
           masterTl.fromTo(
             imageEl,
-            { opacity: 0, x: isReverse ? 32 : -32, scale: 1.04 },
-            { opacity: 1, x: 0, scale: 1, duration: 0.75, ease: 'power3.out' },
+            { opacity: 0, y: 28 },
+            { opacity: 1, y: 0, duration: 0.75, ease: 'power3.out' },
             '-=0.25'
           );
         }
@@ -125,6 +136,46 @@ function Product() {
           );
         }
       });
+
+      if (objectHeaderRef.current) {
+        gsap.fromTo(
+          objectHeaderRef.current.children,
+          { opacity: 0, y: 28 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.85,
+            stagger: 0.14,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: objectHeaderRef.current,
+              start: 'top 82%',
+              once: true,
+            },
+          }
+        );
+      }
+
+      const objectCards = objectCardRefs.current.filter(Boolean);
+      if (objectGridRef.current && objectCards.length > 0) {
+        gsap.fromTo(
+          objectCards,
+          { opacity: 0, y: 32, scale: 0.96 },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.8,
+            stagger: 0.12,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: objectGridRef.current,
+              start: 'top 82%',
+              once: true,
+            },
+          }
+        );
+      }
     }, pageRef);
 
     return () => ctx.revert();
@@ -133,7 +184,7 @@ function Product() {
   return (
     <div ref={pageRef} className={styles.page}>
       <section className={styles.kvSection} aria-label="The Archive Visual">
-        <h1 className={`${styles.kvTitle} montserrat-hero-kv`}>THE ARCHIVE</h1>
+        <h1 ref={kvTitleRef} className={`${styles.kvTitle} montserrat-hero-kv`}>THE ARCHIVE</h1>
       </section>
 
       <section
@@ -260,7 +311,7 @@ function Product() {
 
       <section className={styles.objectSection} aria-labelledby="archive-object-title">
         <div className={styles.objectInner}>
-          <div className={styles.objectHeader}>
+          <div ref={objectHeaderRef} className={styles.objectHeader}>
             <h2 id="archive-object-title" className={`${styles.objectTitle} montserrat-h1`}>
               THE OBJECT
             </h2>
@@ -269,9 +320,15 @@ function Product() {
             </p>
           </div>
 
-          <div className={styles.objectGrid}>
-            {OBJECT_IMAGES.map((item) => (
-              <div key={item.alt} className={styles.objectCard}>
+          <div ref={objectGridRef} className={styles.objectGrid}>
+            {OBJECT_IMAGES.map((item, index) => (
+              <div
+                key={item.alt}
+                ref={(el) => {
+                  objectCardRefs.current[index] = el;
+                }}
+                className={styles.objectCard}
+              >
                 <img
                   src={item.src}
                   alt={item.alt}

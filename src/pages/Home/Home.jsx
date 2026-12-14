@@ -49,6 +49,7 @@ function Home() {
       onFoldStepChange: setActiveFoldStep,
       foldFirst: foldFirstRef.current,
       foldSecond: foldSecondRef.current,
+      styles,
     });
     return cleanup;
   }, []);

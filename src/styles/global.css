@@ -34,7 +34,7 @@
   --grid-gutter: 24px;
 
   /* Header & Mega Menu 레이아웃 변수 */
-  --header-height: 100px;
+  --header-height: 60px;
 
   /* Mega Menu 배경(#FFF 50%) 및 크기(1920*539) */
   --color-mega-menu-bg: rgba(255, 255, 255, 0.5);
@@ -55,10 +55,11 @@
   }
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1023px) {
   :root {
-    --header-height: 84px;
+    --header-height: 60px;
     --layout-padding-x: 32px;
+    --grid-margin: 32px;
     --gnb-column-gap: 28px;
     --font-size-body: 18px;
   }
@@ -66,10 +67,23 @@
 
 @media (max-width: 767px) {
   :root {
-    --header-height: 72px;
+    --header-height: 60px;
     --layout-padding-x: 24px;
+    --grid-margin: 24px;
     --layout-grid-gap: 16px;
+    --grid-gutter: 16px;
     --font-size-body: 16px;
+  }
+}
+
+@media (max-width: 479px) {
+  :root {
+    --header-height: 60px;
+    --layout-padding-x: 16px;
+    --grid-margin: 16px;
+    --layout-grid-gap: 12px;
+    --grid-gutter: 12px;
+    --font-size-body: 14px;
   }
 }
 

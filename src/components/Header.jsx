@@ -27,6 +27,7 @@ function Header() {
   const headerInnerRef = useRef(null);
   const gnbItemRefs = useRef([]);
   const lastScrollY = useRef(0);
+  const wasInHomeKv = useRef(true);
   const location = useLocation();
 
   const updateColumnOffsets = useCallback(() => {
@@ -88,17 +89,44 @@ function Header() {
     );
   }, [location.pathname]);
 
+  const isInHomeKvSection = useCallback(() => {
+    if (location.pathname !== '/') return false;
+    const kvEl = document.querySelector('main section');
+    if (kvEl) {
+      return kvEl.getBoundingClientRect().bottom > 60;
+    }
+    return window.scrollY < window.innerHeight - 60;
+  }, [location.pathname]);
+
   useEffect(() => {
     lastScrollY.current = window.scrollY;
-    setIsHeaderHidden(false);
+    const inHomeKv = isInHomeKvSection();
+    wasInHomeKv.current = inHomeKv;
+    setIsHeaderHidden(inHomeKv);
     detectHeaderContrast();
-  }, [location.pathname, detectHeaderContrast]);
+  }, [location.pathname, detectHeaderContrast, isInHomeKvSection]);
 
   useEffect(() => {
     const handleScroll = () => {
       const currentY = window.scrollY;
 
-      if (currentY <= 10 || isMegaMenuOpen || isMobileMenuOpen) {
+      if (location.pathname === '/') {
+        const inHomeKv = isInHomeKvSection();
+
+        if (isMegaMenuOpen || isMobileMenuOpen) {
+          setIsHeaderHidden(false);
+        } else if (inHomeKv) {
+          setIsHeaderHidden(true);
+        } else if (wasInHomeKv.current) {
+          setIsHeaderHidden(false);
+        } else if (currentY > lastScrollY.current + 4) {
+          setIsHeaderHidden(true);
+        } else if (currentY < lastScrollY.current - 4) {
+          setIsHeaderHidden(false);
+        }
+
+        wasInHomeKv.current = inHomeKv;
+      } else if (currentY <= 10 || isMegaMenuOpen || isMobileMenuOpen) {
         setIsHeaderHidden(false);
       } else if (currentY > lastScrollY.current + 4) {
         setIsHeaderHidden(true);
@@ -112,7 +140,7 @@ function Header() {
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [isMegaMenuOpen, isMobileMenuOpen, detectHeaderContrast]);
+  }, [location.pathname, isMegaMenuOpen, isMobileMenuOpen, detectHeaderContrast, isInHomeKvSection]);
 
   useEffect(() => {
     setIsMegaMenuOpen(false);

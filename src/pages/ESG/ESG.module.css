@@ -96,12 +96,24 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.policyCard:hover .policyBg {
+  transform: scale(1.06);
 }
 
 .policyOverlay {
   position: absolute;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.38);
+  background-color: rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.policyCard:hover .policyOverlay {
+  opacity: 1;
 }
 
 .policyContent {
@@ -115,6 +127,16 @@
   justify-content: space-between;
   align-items: flex-start;
   text-align: left;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.policyCard:hover .policyContent {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .policyTop {
@@ -129,6 +151,11 @@
   width: 32px;
   height: 32px;
   object-fit: contain;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.policyCard:hover .policyIcon {
+  transform: translateY(-3px);
 }
 
 .policyHeading {
@@ -211,6 +238,11 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lifecycleMedia:hover .lifecycleImage {
+  transform: scale(1.04);
 }
 
 .lifecycleRowTitle,
@@ -272,11 +304,16 @@
   text-align: left;
   text-decoration: none;
   cursor: pointer;
-  transition: border-color 0.25s ease;
+  transition:
+    border-color 0.3s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .resourceCard:hover {
   border-color: var(--main-font-color);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
 }
 
 .resourceCardTop {
@@ -300,6 +337,11 @@
   height: 12px;
   object-fit: contain;
   flex-shrink: 0;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.resourceCard:hover .resourceIcon {
+  transform: translateY(3px);
 }
 
 .resourceSub {
@@ -327,7 +369,22 @@
   }
 }
 
-@media (max-width: 1024px) {
+@media (hover: none) {
+  .policyOverlay,
+  .policyContent {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 1279px) {
+  .kvSection {
+    height: 30vh;
+  }
+}
+
+/* 태블릿 반응형 (768px ~ 1023px) */
+@media (max-width: 1023px) {
   .kvSection,
   .governanceInner,
   .lifecycleInner,
@@ -359,47 +416,117 @@
   }
 }
 
+/* Mobile (Large) / Phablet (480px ~ 767px) */
 @media (max-width: 767px) {
   .governanceSection {
     padding: 80px 0 0;
   }
 
+  .governanceMedia {
+    height: auto;
+    aspect-ratio: 628 / 352;
+  }
+
   .governanceTitle,
   .lifecycleTitle {
-    font-size: 36px;
+    font-size: 34px;
   }
 
   .policyCard {
-    height: 280px;
+    height: 260px;
   }
 
   .lifecycleSection {
-    padding: 96px 0 0;
+    padding: 88px 0 0;
   }
 
   .lifecycleRows {
-    margin-top: 48px;
-    gap: 48px;
+    margin-top: 40px;
+    gap: 40px;
   }
 
   .resourcesSection {
-    padding: 96px 0;
+    padding: 88px 0;
   }
 
   .resourcesTitle {
-    font-size: 36px;
+    font-size: 34px;
   }
 
   .resourcesSubtitle {
-    font-size: 18px;
+    font-size: 17px;
   }
 
   .resourcesGrid {
-    margin-top: 48px;
+    margin-top: 40px;
     grid-template-columns: 1fr;
   }
 
   .resourceCard {
-    min-height: 150px;
+    min-height: 140px;
+    padding: 24px;
+  }
+}
+
+/* Mobile (Small) (320px ~ 479px) */
+@media (max-width: 479px) {
+  .kvSection {
+    height: 20vh;
+  }
+
+  .kvTitle {
+    font-size: 38px;
+  }
+
+  .governanceSection {
+    padding: 56px 0 0;
+  }
+
+  .governanceText {
+    gap: 24px;
+  }
+
+  .governanceTitle,
+  .lifecycleTitle,
+  .resourcesTitle {
+    font-size: 28px;
+  }
+
+  .policyCard {
+    height: 220px;
+  }
+
+  .policyContent {
+    padding: 20px 18px;
+  }
+
+  .lifecycleSection {
+    padding: 64px 0 0;
+  }
+
+  .lifecycleRows {
+    margin-top: 32px;
+    gap: 32px;
+  }
+
+  .resourcesSection {
+    padding: 64px 0;
+  }
+
+  .resourcesHeader {
+    gap: 20px;
+  }
+
+  .resourcesSubtitle {
+    font-size: 15px;
+  }
+
+  .resourcesGrid {
+    margin-top: 32px;
+  }
+
+  .resourceCard {
+    min-height: 120px;
+    padding: 20px;
   }
 }
