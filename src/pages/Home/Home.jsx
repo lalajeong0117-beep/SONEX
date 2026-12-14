@@ -37,6 +37,9 @@ function Home() {
   const foldSecondRef = useRef(null);
   const [activeProductIndex, setActiveProductIndex] = useState(0);
   const [activeFoldStep, setActiveFoldStep] = useState(0);
+  const [productDragX, setProductDragX] = useState(0);
+  const [isProductDragging, setIsProductDragging] = useState(false);
+  const productDragRef = useRef({ active: false, pointerId: null, startX: 0 });
   const activeProduct = PRODUCT_ITEMS[activeProductIndex];
   const prevProduct =
     PRODUCT_ITEMS[(activeProductIndex - 1 + PRODUCT_ITEMS.length) % PRODUCT_ITEMS.length];
@@ -69,6 +72,46 @@ function Home() {
     setActiveProductIndex(index);
   };
 
+  const handleProductPointerDown = (e) => {
+    if (window.innerWidth > 767) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+
+    productDragRef.current = {
+      active: true,
+      pointerId: e.pointerId,
+      startX: e.clientX,
+    };
+    setIsProductDragging(true);
+    setProductDragX(0);
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+  };
+
+  const handleProductPointerMove = (e) => {
+    const drag = productDragRef.current;
+    if (!drag.active || drag.pointerId !== e.pointerId) return;
+    setProductDragX(e.clientX - drag.startX);
+  };
+
+  const handleProductPointerEnd = (e) => {
+    const drag = productDragRef.current;
+    if (!drag.active || drag.pointerId !== e.pointerId) return;
+
+    const deltaX = e.clientX - drag.startX;
+    drag.active = false;
+    setIsProductDragging(false);
+    setProductDragX(0);
+
+    if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+
+    if (deltaX <= -40) {
+      handleNextProduct();
+    } else if (deltaX >= 40) {
+      handlePrevProduct();
+    }
+  };
+
   return (
     <div ref={pageRef} className={styles.page}>
       <section className={styles.kvSection} aria-label="SONEX Main Visual">
@@ -91,13 +134,17 @@ function Home() {
 
           <div className={styles.aboutGrid}>
             <p className={`${styles.aboutTextKo} pretendard-body-ko`}>
-              SONEX는 좋은 소리가 세심한 설계와 깊은 고민에서 비롯된다고 믿습니다.<br className={styles.desktopBreak} />
-              정밀한 음향 기술과 사용자 중심의 디자인을 바탕으로, 일상의 작은 울림까지 섬세하게<br className={styles.desktopBreak} />
+              SONEX는 좋은 소리가 세심한 설계와 깊은 고민에서 비롯된다고 믿습니다.{' '}
+              <br className={styles.desktopBreak} />
+              정밀한 음향 기술과 사용자 중심의 디자인을 바탕으로, 일상의 작은 울림까지 섬세하게{' '}
+              <br className={styles.desktopBreak} />
               전달하며 누구나 자연스럽고 깊이 몰입할 수 있는 새로운 청취의 기준을 만들어갑니다.
             </p>
             <p className={`${styles.aboutTextEn} roboto-body-en`}>
-              SONEX believes great sound begins with thoughtful design. By uniting<br className={styles.desktopBreak} />
-              precise acoustic engineering with human-centered form, we deliver<br className={styles.desktopBreak} />
+              SONEX believes great sound begins with thoughtful design. By uniting{' '}
+              <br className={styles.desktopBreak} />
+              precise acoustic engineering with human-centered form, we deliver{' '}
+              <br className={styles.desktopBreak} />
               subtle details and natural, deeply immersive listening experiences.
             </p>
           </div>
@@ -151,14 +198,32 @@ function Home() {
                   className={styles.productSideIcon}
                 />
               </button>
-              <img
-                src={prevProduct.image}
-                alt={`SONEX ${prevProduct.name}`}
-                className={styles.productSideImage}
-              />
+              <button
+                type="button"
+                className={styles.productSideImageBtn}
+                onClick={handlePrevProduct}
+                aria-label={`Select ${prevProduct.name}`}
+              >
+                <img
+                  src={prevProduct.image}
+                  alt={`SONEX ${prevProduct.name}`}
+                  className={styles.productSideImage}
+                />
+              </button>
             </div>
 
-            <div className={styles.productMedia}>
+            <div
+              className={styles.productMedia}
+              onPointerDown={handleProductPointerDown}
+              onPointerMove={handleProductPointerMove}
+              onPointerUp={handleProductPointerEnd}
+              onPointerCancel={handleProductPointerEnd}
+              style={
+                isProductDragging
+                  ? { transform: `translateX(${productDragX * 0.35}px)`, transition: 'none' }
+                  : undefined
+              }
+            >
               <img
                 key={`${activeProduct.name}-${activeProductIndex}`}
                 src={activeProduct.image}
@@ -166,15 +231,23 @@ function Home() {
                 className={`${styles.productImage} ${styles.productImageFadeUp}`}
                 width={411}
                 height={600}
+                draggable={false}
               />
             </div>
 
             <div className={`${styles.productSideBox} ${styles.productSideBoxRight}`}>
-              <img
-                src={nextProduct.image}
-                alt={`SONEX ${nextProduct.name}`}
-                className={styles.productSideImage}
-              />
+              <button
+                type="button"
+                className={styles.productSideImageBtn}
+                onClick={handleNextProduct}
+                aria-label={`Select ${nextProduct.name}`}
+              >
+                <img
+                  src={nextProduct.image}
+                  alt={`SONEX ${nextProduct.name}`}
+                  className={styles.productSideImage}
+                />
+              </button>
               <button
                 type="button"
                 className={`${styles.mainProductRightBtn} roboto-gnb-button`}

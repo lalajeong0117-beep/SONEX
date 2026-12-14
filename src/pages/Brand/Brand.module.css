@@ -639,8 +639,21 @@
   }
 }
 
+@media (hover: none) {
+  .resonanceOverlay,
+  .resonanceCardText {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* 태블릿 반응형 (768px ~ 1023px) */
 @media (max-width: 1023px) {
+  .resonanceOverlay,
+  .resonanceCardText {
+    opacity: 1;
+    transform: none;
+  }
 
   .kvSection,
   .storyInner,

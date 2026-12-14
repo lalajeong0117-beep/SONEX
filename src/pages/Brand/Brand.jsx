@@ -94,6 +94,7 @@ function Brand() {
   const pageRef = useRef(null);
   const kvTitleRef = useRef(null);
   const storySectionRef = useRef(null);
+  const storyTitleRef = useRef(null);
   const heritageThumbRef = useRef(null);
   const designSectionRef = useRef(null);
   const designTitleRef = useRef(null);
@@ -132,6 +133,24 @@ function Brand() {
         );
       }
 
+      if (storyTitleRef.current) {
+        gsap.fromTo(
+          storyTitleRef.current,
+          { opacity: 0, y: 28 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.85,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: storySection,
+              start: 'top 78%',
+              once: true,
+            },
+          }
+        );
+      }
+
       const mm = gsap.matchMedia();
 
       mm.add('(min-width: 768px)', () => {
@@ -160,26 +179,34 @@ function Brand() {
         );
       });
 
+      mm.add('(max-width: 767px)', () => {
+        const storyRows = storySection.querySelectorAll(`.${styles.storyRow}`);
+        if (storyRows.length === 0) return;
+
+        gsap.set(storyRows, { opacity: 0, y: 24 });
+
+        gsap.to(storyRows, {
+          opacity: 1,
+          y: 0,
+          duration: 0.7,
+          stagger: 0.22,
+          delay: 0.25,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: storySection,
+            start: 'top 78%',
+            once: true,
+          },
+        });
+      });
+
       const designSection = designSectionRef.current;
       const designTitle = designTitleRef.current;
       const designCards = designCardRefs.current.filter(Boolean);
 
       if (designSection && designTitle && designCards.length > 0) {
-        const designImages = designCards.map((card) =>
-          card.querySelector(`.${styles.designImage}`)
-        );
-        const designDividers = designCards.map((card) =>
-          card.querySelector(`.${styles.designDivider}`)
-        );
-        const designTexts = designCards.map((card) =>
-          card.querySelector(`.${styles.designCardText}`)
-        );
-
         gsap.set(designTitle, { opacity: 0, y: 28 });
-        gsap.set(designCards, { opacity: 0, y: 28 });
-        gsap.set(designImages, { scale: 1.08 });
-        gsap.set(designDividers, { scaleX: 0, transformOrigin: 'left center' });
-        gsap.set(designTexts, { opacity: 0, y: 18 });
+        gsap.set(designCards, { opacity: 0, y: 32 });
 
         const isDesktopPin = window.innerWidth >= 768;
         const designTl = gsap.timeline({
@@ -203,7 +230,7 @@ function Brand() {
           .to(designTitle, {
             opacity: 1,
             y: 0,
-            duration: 1.4,
+            duration: 0.85,
             ease: 'power3.out',
           })
           .to(
@@ -211,42 +238,11 @@ function Brand() {
             {
               opacity: 1,
               y: 0,
-              duration: 1.5,
-              stagger: 0.24,
+              duration: 0.85,
+              stagger: 0.22,
               ease: 'power3.out',
             },
-            '-=0.7'
-          )
-          .to(
-            designImages,
-            {
-              scale: 1,
-              duration: 1.65,
-              stagger: 0.24,
-              ease: 'power2.out',
-            },
-            '<'
-          )
-          .to(
-            designDividers,
-            {
-              scaleX: 1,
-              duration: 1.2,
-              stagger: 0.24,
-              ease: 'power2.out',
-            },
-            '-=0.9'
-          )
-          .to(
-            designTexts,
-            {
-              opacity: 1,
-              y: 0,
-              duration: 1.15,
-              stagger: 0.24,
-              ease: 'power2.out',
-            },
-            '-=0.85'
+            '-=0.45'
           );
       }
 
@@ -469,7 +465,11 @@ function Brand() {
         aria-labelledby="brand-story-title"
       >
         <div className={styles.storyInner}>
-          <h2 id="brand-story-title" className={`${styles.storyTitle} montserrat-h1`}>
+          <h2
+            ref={storyTitleRef}
+            id="brand-story-title"
+            className={`${styles.storyTitle} montserrat-h1`}
+          >
             Our Brand Story
           </h2>
 

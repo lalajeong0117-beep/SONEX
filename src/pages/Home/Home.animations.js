@@ -24,6 +24,10 @@ export function initHomeAnimations({
   gsap.set(foldSecond, { opacity: 0, y: 36, pointerEvents: 'none', visibility: 'visible' });
 
   const clamp = (value) => Math.max(0, Math.min(1, value));
+  let lastFoldStep = 0;
+
+  const foldFirstText = styles ? foldFirst.querySelector(`.${styles.foldContent}`) : null;
+  const foldSecondText = styles ? foldSecond.querySelector(`.${styles.foldContent}`) : null;
 
   const updateFold = () => {
     const rect = foldSection.getBoundingClientRect();
@@ -32,6 +36,7 @@ export function initHomeAnimations({
 
     const firstOpacity = 1 - clamp((progress - 0.18) / 0.38);
     const secondOpacity = clamp((progress - 0.38) / 0.42);
+    const nextFoldStep = secondOpacity > 0.5 ? 1 : 0;
 
     gsap.set(foldFirst, {
       opacity: firstOpacity,
@@ -45,7 +50,23 @@ export function initHomeAnimations({
       pointerEvents: secondOpacity > 0.5 ? 'auto' : 'none',
     });
 
-    onFoldStepChange(secondOpacity > 0.5 ? 1 : 0);
+    if (nextFoldStep === 1 && lastFoldStep !== 1 && foldSecondText) {
+      gsap.fromTo(
+        foldSecondText.children,
+        { opacity: 0, y: 24 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.75,
+          stagger: 0.12,
+          ease: 'power3.out',
+          overwrite: 'auto',
+        }
+      );
+    }
+
+    lastFoldStep = nextFoldStep;
+    onFoldStepChange(nextFoldStep);
   };
 
   window.addEventListener('scroll', updateFold, { passive: true });
@@ -54,6 +75,25 @@ export function initHomeAnimations({
 
   const ctx = gsap.context(() => {
     if (!styles) return;
+
+    if (foldFirstText) {
+      gsap.fromTo(
+        foldFirstText.children,
+        { opacity: 0, y: 28 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.85,
+          stagger: 0.14,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: foldSection,
+            start: 'top 75%',
+            once: true,
+          },
+        }
+      );
+    }
 
     const aboutSection = container.querySelector(`.${styles.aboutSection}`);
     const aboutTitle = container.querySelector(`.${styles.aboutTitle}`);
@@ -169,19 +209,19 @@ export function initHomeAnimations({
     const contactCircleBtn = container.querySelector(`.${styles.contactCircleBtn}`);
     const contactHalfImage = container.querySelector(`.${styles.contactHalfImage}`);
 
-    if (contactSection && contactTitle) {
+    if (contactTitle) {
       gsap.fromTo(
         [contactTitle, contactDesc].filter(Boolean),
-        { opacity: 0, y: 28 },
+        { opacity: 0, y: 32 },
         {
           opacity: 1,
           y: 0,
           duration: 0.85,
-          stagger: 0.12,
+          stagger: 0.14,
           ease: 'power3.out',
           scrollTrigger: {
-            trigger: contactSection,
-            start: 'top 80%',
+            trigger: contactTitle,
+            start: 'top 85%',
             once: true,
           },
         }

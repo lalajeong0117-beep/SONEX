@@ -36,11 +36,11 @@
   /* Header & Mega Menu 레이아웃 변수 */
   --header-height: 60px;
 
-  /* Mega Menu 배경(#FFF 50%) 및 크기(1920*539) */
+  /* Mega Menu 배경(#FFF 50%) 및 크기(1920*150) */
   --color-mega-menu-bg: rgba(255, 255, 255, 0.5);
-  --mega-menu-height: 539px;
-  --mega-menu-padding-top: 60px;
-  --mega-menu-item-gap: 15px;
+  --mega-menu-height: 150px;
+  --mega-menu-padding-top: 28px;
+  --mega-menu-item-gap: 14px;
   --mega-menu-font-size: 20px;
   --mega-menu-font-weight: 300;
   --gnb-column-widths: 112px 96px 136px 114px;
