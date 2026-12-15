@@ -26,7 +26,9 @@ export function initHomeAnimations({
   const clamp = (value) => Math.max(0, Math.min(1, value));
   let lastFoldStep = 0;
 
+  const foldFirstMedia = styles ? foldFirst.querySelector(`.${styles.foldMedia}`) : null;
   const foldFirstText = styles ? foldFirst.querySelector(`.${styles.foldContent}`) : null;
+  const foldSecondMedia = styles ? foldSecond.querySelector(`.${styles.foldMedia}`) : null;
   const foldSecondText = styles ? foldSecond.querySelector(`.${styles.foldContent}`) : null;
 
   const updateFold = () => {
@@ -50,10 +52,15 @@ export function initHomeAnimations({
       pointerEvents: secondOpacity > 0.5 ? 'auto' : 'none',
     });
 
-    if (nextFoldStep === 1 && lastFoldStep !== 1 && foldSecondText) {
+    if (nextFoldStep === 1 && lastFoldStep !== 1 && (foldSecondMedia || foldSecondText)) {
+      const secondTargets = [
+        foldSecondMedia,
+        ...(foldSecondText ? Array.from(foldSecondText.children) : []),
+      ].filter(Boolean);
+
       gsap.fromTo(
-        foldSecondText.children,
-        { opacity: 0, y: 24 },
+        secondTargets,
+        { opacity: 0, y: 28 },
         {
           opacity: 1,
           y: 0,
@@ -76,10 +83,15 @@ export function initHomeAnimations({
   const ctx = gsap.context(() => {
     if (!styles) return;
 
-    if (foldFirstText) {
+    const firstTargets = [
+      foldFirstMedia,
+      ...(foldFirstText ? Array.from(foldFirstText.children) : []),
+    ].filter(Boolean);
+
+    if (firstTargets.length > 0) {
       gsap.fromTo(
-        foldFirstText.children,
-        { opacity: 0, y: 28 },
+        firstTargets,
+        { opacity: 0, y: 32 },
         {
           opacity: 1,
           y: 0,
@@ -88,7 +100,7 @@ export function initHomeAnimations({
           ease: 'power3.out',
           scrollTrigger: {
             trigger: foldSection,
-            start: 'top 75%',
+            start: 'top 78%',
             once: true,
           },
         }

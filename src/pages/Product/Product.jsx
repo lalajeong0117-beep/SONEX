@@ -65,6 +65,11 @@ function Product() {
   const detailsHeaderRef = useRef(null);
   const detailsListRef = useRef(null);
   const detailRowRefs = useRef([]);
+  const colorSectionRef = useRef(null);
+  const colorHeaderRef = useRef(null);
+  const colorListRef = useRef(null);
+  const colorMediaRef = useRef(null);
+  const colorDotsRef = useRef(null);
   const objectHeaderRef = useRef(null);
   const objectGridRef = useRef(null);
   const objectCardRefs = useRef([]);
@@ -136,6 +141,61 @@ function Product() {
           );
         }
       });
+
+      if (colorSectionRef.current) {
+        const colorTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: colorSectionRef.current,
+            start: 'top 78%',
+            once: true,
+          },
+        });
+
+        if (colorHeaderRef.current) {
+          colorTl.fromTo(
+            colorHeaderRef.current.children,
+            { opacity: 0, y: 28 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.85,
+              stagger: 0.14,
+              ease: 'power3.out',
+            }
+          );
+        }
+
+        if (colorListRef.current) {
+          colorTl.fromTo(
+            colorListRef.current.children,
+            { opacity: 0, y: 24 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.7,
+              stagger: 0.1,
+              ease: 'power3.out',
+            },
+            '-=0.45'
+          );
+        }
+
+        const colorMediaTargets = [colorMediaRef.current, colorDotsRef.current].filter(Boolean);
+        if (colorMediaTargets.length > 0) {
+          colorTl.fromTo(
+            colorMediaTargets,
+            { opacity: 0, y: 28 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.85,
+              stagger: 0.1,
+              ease: 'power3.out',
+            },
+            '-=0.55'
+          );
+        }
+      }
 
       if (objectHeaderRef.current) {
         gsap.fromTo(
@@ -239,10 +299,14 @@ function Product() {
         </div>
       </section>
 
-      <section className={styles.colorSection} aria-labelledby="archive-color-title">
+      <section
+        ref={colorSectionRef}
+        className={styles.colorSection}
+        aria-labelledby="archive-color-title"
+      >
         <div className={styles.colorInner}>
           <div className={styles.colorLeft}>
-            <div className={styles.colorHeader}>
+            <div ref={colorHeaderRef} className={styles.colorHeader}>
               <h2 id="archive-color-title" className={`${styles.colorTitle} montserrat-h1`}>
                 Color Archive
               </h2>
@@ -251,7 +315,12 @@ function Product() {
               </p>
             </div>
 
-            <div className={styles.colorList} role="tablist" aria-label="Color Archive Options">
+            <div
+              ref={colorListRef}
+              className={styles.colorList}
+              role="tablist"
+              aria-label="Color Archive Options"
+            >
               {COLOR_ARCHIVE_ITEMS.map((item, index) => {
                 const isActive = index === activeColorIndex;
                 return (
@@ -273,7 +342,7 @@ function Product() {
           </div>
 
           <div className={styles.colorRight}>
-            <div className={styles.colorMedia}>
+            <div ref={colorMediaRef} className={styles.colorMedia}>
               {COLOR_ARCHIVE_ITEMS.map((item, index) => {
                 const isActive = index === activeColorIndex;
                 return (
@@ -292,7 +361,7 @@ function Product() {
               })}
             </div>
 
-            <div className={styles.colorDots} aria-hidden="true">
+            <div ref={colorDotsRef} className={styles.colorDots} aria-hidden="true">
               {COLOR_ARCHIVE_ITEMS.map((item, index) => (
                 <button
                   key={item.name}

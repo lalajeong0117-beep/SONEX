@@ -331,6 +331,7 @@
 .bannerSection {
   width: 100%;
   background-color: var(--main-font-color);
+  border-bottom: 1px solid var(--bg-color);
 }
 
 .bannerInner {

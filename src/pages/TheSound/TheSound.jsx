@@ -236,7 +236,9 @@ function TheSound() {
   const engineeringTextRef = useRef(null);
   const engineeringMediaRef = useRef(null);
   const anatomyHeaderRef = useRef(null);
+  const anatomyViewportRef = useRef(null);
   const anatomyFooterRef = useRef(null);
+  const anatomyControlsRef = useRef(null);
   const bannerSectionRef = useRef(null);
   const signalHeaderRef = useRef(null);
   const signalRowRefs = useRef([]);
@@ -591,6 +593,27 @@ function TheSound() {
     };
   }, [activeTuningTabIndex]);
 
+  const getAnatomyMinOffset = () => {
+    const firstEl = slideRefs.current[0];
+    const lastEl = slideRefs.current[ANATOMY_SLIDES.length - 1];
+    const viewportEl = anatomyViewportRef.current;
+    const controlsEl = anatomyControlsRef.current;
+    if (!firstEl || !lastEl) return 0;
+
+    const totalTrackWidth = lastEl.offsetLeft - firstEl.offsetLeft + lastEl.offsetWidth;
+    if (viewportEl && controlsEl) {
+      const viewportRect = viewportEl.getBoundingClientRect();
+      const paddingLeft = parseFloat(window.getComputedStyle(viewportEl).paddingLeft) || 0;
+      const controlsRect = controlsEl.getBoundingClientRect();
+      const visibleWidth = controlsRect.right - (viewportRect.left + paddingLeft);
+      if (visibleWidth > 0) {
+        return Math.min(0, visibleWidth - totalTrackWidth);
+      }
+    }
+
+    return -(lastEl.offsetLeft - firstEl.offsetLeft);
+  };
+
   const goToSlide = (nextIndex) => {
     const clamped = Math.max(0, Math.min(ANATOMY_SLIDES.length - 1, nextIndex));
     setActiveSlideIndex(clamped);
@@ -598,17 +621,16 @@ function TheSound() {
     const firstEl = slideRefs.current[0];
     const targetEl = slideRefs.current[clamped];
     if (firstEl && targetEl) {
-      setTrackOffset(-(targetEl.offsetLeft - firstEl.offsetLeft));
+      const minOffset = getAnatomyMinOffset();
+      const rawOffset = -(targetEl.offsetLeft - firstEl.offsetLeft);
+      setTrackOffset(Math.max(minOffset, rawOffset));
     }
   };
 
   const handleSliderPointerDown = (e) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
 
-    const firstEl = slideRefs.current[0];
-    const currentEl = slideRefs.current[activeSlideIndex];
-    const baseOffset =
-      firstEl && currentEl ? -(currentEl.offsetLeft - firstEl.offsetLeft) : trackOffset;
+    const baseOffset = trackOffset;
 
     dragStateRef.current = {
       active: true,
@@ -626,9 +648,7 @@ function TheSound() {
     const drag = dragStateRef.current;
     if (!drag.active || drag.pointerId !== e.pointerId) return;
 
-    const firstEl = slideRefs.current[0];
-    const lastEl = slideRefs.current[ANATOMY_SLIDES.length - 1];
-    const minOffset = firstEl && lastEl ? -(lastEl.offsetLeft - firstEl.offsetLeft) : 0;
+    const minOffset = getAnatomyMinOffset();
 
     let nextOffset = drag.startOffset + (e.clientX - drag.startX);
     if (nextOffset > 0) {
@@ -658,13 +678,14 @@ function TheSound() {
       return;
     }
 
+    const minOffset = getAnatomyMinOffset();
     const deltaX = e.clientX - drag.startX;
     let nearestIndex = activeSlideIndex;
     let minDistance = Infinity;
 
     slideRefs.current.forEach((slideEl, idx) => {
       if (!slideEl) return;
-      const slideOffset = -(slideEl.offsetLeft - firstEl.offsetLeft);
+      const slideOffset = Math.max(minOffset, -(slideEl.offsetLeft - firstEl.offsetLeft));
       const dist = Math.abs(drag.currentOffset - slideOffset);
       if (dist < minDistance) {
         minDistance = dist;
@@ -729,6 +750,7 @@ function TheSound() {
         </div>
 
         <div
+          ref={anatomyViewportRef}
           className={`${styles.anatomySliderViewport} ${
             isDragging ? styles.anatomySliderViewportDragging : ''
           }`}
@@ -771,7 +793,7 @@ function TheSound() {
             SONEX의 조형은 완벽한 착용감을 선사하는 동시에 최적의 어쿠스틱 공명 공간을 설계해 주어, 사운드 하나하나의 디테일에 온전히 몰입할 수 있게 해줍니다.
           </p>
 
-          <div className={styles.anatomyControls}>
+          <div ref={anatomyControlsRef} className={styles.anatomyControls}>
             <button
               type="button"
               className={styles.anchorButton}

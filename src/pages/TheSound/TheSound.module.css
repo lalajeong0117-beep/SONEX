@@ -702,6 +702,7 @@
 .specSection {
   width: 100%;
   background-color: var(--main-font-color);
+  border-bottom: 1px solid var(--bg-color);
 }
 
 .specInner {
@@ -921,6 +922,7 @@
     gap: 48px;
   }
 
+  .tuningLeft,
   .tuningRight {
     width: 100%;
   }
@@ -1018,12 +1020,19 @@
   }
 
   .freqTabs {
-    margin-top: 40px;
-    flex-direction: column;
+    margin-top: 32px;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 8px;
   }
 
   .freqTabBtn {
-    width: 100%;
+    width: auto;
+    min-width: 0;
+    flex: 1 1 0;
+    height: 42px;
+    padding: 6px 10px;
+    font-size: 13px;
   }
 
   .freqBox {
@@ -1039,6 +1048,20 @@
     padding: 80px 0 0;
   }
 
+  .tuningLeft,
+  .tuningTextGroup,
+  .tuningHeader {
+    width: 100%;
+    align-items: center;
+    text-align: center;
+  }
+
+  .tuningTitle,
+  .tuningSubtitle,
+  .tuningDesc {
+    text-align: center;
+  }
+
   .tuningTitle {
     font-size: 34px;
   }
@@ -1048,8 +1071,19 @@
   }
 
   .tuningTabs {
+    width: 100%;
     margin-top: 32px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .tuningTabBtn {
+    width: auto;
+    min-width: 0;
+    flex: 1 1 0;
+    height: 42px;
+    padding: 6px 10px;
+    font-size: 13px;
   }
 
   .tuningChartBox {
@@ -1141,6 +1175,16 @@
     padding-top: 56px;
   }
 
+  .freqTabs {
+    gap: 6px;
+  }
+
+  .freqTabBtn {
+    height: 36px;
+    padding: 4px 6px;
+    font-size: 11px;
+  }
+
   .freqWaveCanvas {
     height: 304px;
   }
@@ -1157,6 +1201,16 @@
 
   .tuningSection {
     padding-top: 56px;
+  }
+
+  .tuningTabs {
+    gap: 6px;
+  }
+
+  .tuningTabBtn {
+    height: 36px;
+    padding: 4px 6px;
+    font-size: 11px;
   }
 
   .tuningChartBox {
