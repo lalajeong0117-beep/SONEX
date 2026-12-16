@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sonex-headphone.vercel.app/sitemap.xml

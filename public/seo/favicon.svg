@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#303030" />
+      <stop offset="100%" stop-color="#1C1C1C" />
+    </linearGradient>
+    <linearGradient id="markGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FAFAFA" />
+      <stop offset="100%" stop-color="#E2E2E2" />
+    </linearGradient>
+  </defs>
+
+  <!-- Primary charcoal squircle badge (#2C2C2C family) -->
+  <rect
+    x="14"
+    y="14"
+    width="484"
+    height="484"
+    rx="116"
+    fill="url(#bgGrad)"
+    stroke="#525252"
+    stroke-width="8"
+  />
+
+  <!-- Concentric acoustic earcup ring -->
+  <circle
+    cx="256"
+    cy="256"
+    r="184"
+    fill="none"
+    stroke="#787878"
+    stroke-width="14"
+  />
+
+  <!-- Crisp geometric Montserrat-inspired 'S' with precision cut terminals -->
+  <g transform="translate(256 256) scale(0.92) translate(-256 -256)">
+    <path
+      fill="url(#markGrad)"
+      d="M 260 392
+         C 214 392 175 377 151 351
+         L 182 315
+         C 202 336 229 348 261 348
+         C 295 348 313 335 313 317
+         C 313 298 296 290 250 280
+         C 192 267 161 247 161 196
+         C 161 148 201 118 258 118
+         C 299 118 332 131 355 153
+         L 326 190
+         C 306 171 282 162 256 162
+         C 226 162 210 175 210 192
+         C 210 212 227 220 274 230
+         C 332 243 362 264 362 313
+         C 362 363 322 392 260 392 Z"
+    />
+  </g>
+</svg>
